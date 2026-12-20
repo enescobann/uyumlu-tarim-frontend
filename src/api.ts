@@ -1,0 +1,129 @@
+// Backend istemcisi. Tipler sema/openapi-v1.json'dan üretilir (npm run tipler); alan adlarını elle yazmayın.
+import type { components } from "./api-sema";
+
+type S = components["schemas"];
+export type Aralik = S["Aralik"];
+export type UygunlukOgesi = S["UygunlukOgesi"];
+export type Gosterge = S["Gosterge"];
+export type Tahmin = S["Tahmin"];
+export type Oneri = S["Oneri"];
+export type UrunCikti = S["UrunCikti"];
+export type Duyuru = S["Duyuru"];
+export type DuyuruGirdisi = S["DuyuruGirdisi"];
+export type FiyatNoktasi = S["FiyatNoktasi"];
+export type EkimTakvimi = S["EkimTakvimi"];
+export type Profil = S["Profil"];
+export type NiyetGirdisi = S["NiyetGirdisi"];
+export type NiyetCikti = S["NiyetCikti"];
+export type NiyetSonucu = S["NiyetSonucu"];
+export type OturumCevabi = S["OturumCevabi"];
+export type KomiteOturumCevabi = S["KomiteOturumCevabi"];
+export type IlOzeti = S["IlOzeti"];
+export type UrunDetayi = S["UrunDetayi"];
+export type TesvikOnerisi = S["TesvikOnerisi"];
+export type UretimGorunumu = S["UretimGorunumu"];
+export type Saglik = S["Saglik"];
+export type Profil_ = "dengeli" | "ekonomi" | "su";
+
+export interface Sayfa<T> {
+  ogeler: T[];
+  sonraki: string | null;
+}
+
+const TABAN = ((import.meta.env.VITE_API_ADRESI as string | undefined) ?? "").replace(/\/$/, "");
+
+export class ApiHatasi extends Error {
+  constructor(
+    public durum: number,
+    public kod: string,
+    mesaj: string,
+    public alanlar?: { alan: string; mesaj: string }[],
+  ) {
+    super(mesaj);
+  }
+  /** Sunucunun Türkçe iletisi (ekranda gösterilir) */
+  get mesaj(): string {
+    return this.message;
+  }
+}
+
+interface Secenek {
+  yontem?: string;
+  govde?: unknown;
+  belirtec?: string | null;
+  anahtar?: string;
+}
+
+async function istek<T>(yol: string, sec: Secenek = {}): Promise<T> {
+  const basliklar: Record<string, string> = { Accept: "application/json" };
+  if (sec.govde !== undefined) basliklar["Content-Type"] = "application/json";
+  if (sec.belirtec) basliklar["Authorization"] = `Bearer ${sec.belirtec}`;
+  if (sec.anahtar) basliklar["X-Api-Anahtari"] = sec.anahtar;
+  let cevap: Response;
+  try {
+    cevap = await fetch(TABAN + yol, {
+      method: sec.yontem ?? "GET",
+      headers: basliklar,
+      body: sec.govde !== undefined ? JSON.stringify(sec.govde) : undefined,
+    });
+  } catch {
+    throw new ApiHatasi(0, "baglanti_yok", "Sunucuya ulaşılamadı. Backend çalışıyor mu?");
+  }
+  if (cevap.status === 204) return undefined as T;
+  const veri = await cevap.json().catch(() => null);
+  if (!cevap.ok) {
+    const h = veri?.hata;
+    throw new ApiHatasi(cevap.status, h?.kod ?? "bilinmeyen", h?.mesaj ?? `Beklenmeyen hata (${cevap.status})`, h?.alanlar);
+  }
+  return veri as T;
+}
+
+function q(p: Record<string, string | number | undefined | null>): string {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(p)) if (v !== undefined && v !== null && v !== "") u.set(k, String(v));
+  const s = u.toString();
+  return s ? `?${s}` : "";
+}
+
+export const api = {
+  saglik: () => istek<Saglik>("/saglik"),
+  urunler: () => istek<Sayfa<UrunCikti>>("/v1/urunler"),
+  iller: () => istek<Sayfa<string>>("/v1/iller"),
+  uygunluk: (il: string, profil: Profil_, dekar?: number) =>
+    istek<Sayfa<UygunlukOgesi>>(`/v1/uygunluk${q({ il, profil, dekar })}`),
+  gosterge: (il: string, urun: string) => istek<Gosterge>(`/v1/gosterge${q({ il, urun })}`),
+  tahmin: (il: string, urun: string, dekar?: number) => istek<Tahmin>(`/v1/tahmin${q({ il, urun, dekar })}`),
+  fiyatlar: (urun: string) => istek<Sayfa<FiyatNoktasi>>(`/v1/fiyatlar/${encodeURIComponent(urun)}`),
+  oneriler: (il: string, urun: string) => istek<Sayfa<Oneri>>(`/v1/oneriler${q({ il, urun })}`),
+  ekimTakvimi: (il: string, urun: string) => istek<EkimTakvimi>(`/v1/ekim-takvimi${q({ il, urun })}`),
+  duyurular: (il: string) => istek<Sayfa<Duyuru>>(`/v1/duyurular${q({ il, limit: 20 })}`),
+
+  ciftciGiris: (telefon: string) =>
+    istek<{ mesaj: string; gelistirme_kodu?: string | null }>("/v1/ciftci/giris", { yontem: "POST", govde: { telefon } }),
+  ciftciDogrula: (telefon: string, kod: string) =>
+    istek<OturumCevabi>("/v1/ciftci/dogrula", { yontem: "POST", govde: { telefon, kod } }),
+  ciftciCikis: (b: string) => istek<unknown>("/v1/ciftci/cikis", { yontem: "POST", belirtec: b }),
+  profil: (b: string) => istek<Profil>("/v1/ciftci/profil", { belirtec: b }),
+  profilGuncelle: (b: string, govde: Profil) => istek<Profil>("/v1/ciftci/profil", { yontem: "PUT", govde, belirtec: b }),
+  niyetler: (b: string) => istek<Sayfa<NiyetCikti>>("/v1/ciftci/niyetler", { belirtec: b }),
+  niyetEkle: (b: string, govde: NiyetGirdisi) =>
+    istek<NiyetSonucu>("/v1/ciftci/niyetler", { yontem: "POST", govde, belirtec: b }),
+  niyetVazgec: (b: string, id: number) =>
+    istek<unknown>(`/v1/ciftci/niyetler/${id}`, { yontem: "DELETE", belirtec: b }),
+
+  komiteGiris: (kullanici_adi: string, sifre: string) =>
+    istek<KomiteOturumCevabi>("/v1/komite/giris", { yontem: "POST", govde: { kullanici_adi, sifre } }),
+  komiteCikis: (b: string) => istek<unknown>("/v1/komite/cikis", { yontem: "POST", belirtec: b }),
+  komiteOzet: (b: string) => istek<IlOzeti>("/v1/komite/ozet", { belirtec: b }),
+  komiteTesvik: (b: string) => istek<Sayfa<TesvikOnerisi>>("/v1/komite/tesvik-onerileri", { belirtec: b }),
+  komiteUrun: (b: string, urun: string) =>
+    istek<UrunDetayi>(`/v1/komite/urunler/${encodeURIComponent(urun)}`, { belirtec: b }),
+  komiteDuyurular: (b: string) => istek<Sayfa<Duyuru>>("/v1/komite/duyurular?limit=50", { belirtec: b }),
+  komiteDuyuruYayimla: (b: string, govde: DuyuruGirdisi) =>
+    istek<Duyuru>("/v1/komite/duyurular", { yontem: "POST", govde, belirtec: b }),
+  komiteDuyuruKaldir: (b: string, id: number) =>
+    istek<unknown>(`/v1/komite/duyurular/${id}`, { yontem: "DELETE", belirtec: b }),
+
+  uretimGorunumu: (anahtar: string, urun: string) =>
+    istek<UretimGorunumu>(`/v1/ticari/uretim-gorunumu${q({ urun })}`, { anahtar }),
+};
