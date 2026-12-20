@@ -3679,6 +3679,138 @@
     "title": "UygunlukEgrisi",
     "type": "object"
    },
+   "UygunlukGecmisi": {
+    "description": "Uygunluk puanının sezon içindeki gidişatı. Son nokta bugündür.",
+    "properties": {
+     "aciklama": {
+      "title": "Aciklama",
+      "type": "string"
+     },
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "noktalar": {
+      "items": {
+       "$ref": "#/components/schemas/UygunlukNoktasi"
+      },
+      "title": "Noktalar",
+      "type": "array"
+     },
+     "profil": {
+      "title": "Profil",
+      "type": "string"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "ad",
+     "profil",
+     "noktalar",
+     "aciklama"
+    ],
+    "title": "UygunlukGecmisi",
+    "type": "object"
+   },
+   "UygunlukNoktasi": {
+    "properties": {
+     "ihtiyac": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ülkenin ihtiyacı bileşeni, 0-100",
+      "title": "Ihtiyac"
+     },
+     "il_dengesi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İldeki ekim dengesi bileşeni, 0-100",
+      "title": "Il Dengesi"
+     },
+     "il_niyet_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İlde bu ürün için bildirilen alan (en az 3 çiftçi yoksa gizli)",
+      "title": "Il Niyet Dekar"
+     },
+     "karar": {
+      "enum": [
+       "cok_uygun",
+       "uygun",
+       "az_uygun",
+       "onerilmez",
+       "bilinmiyor"
+      ],
+      "title": "Karar",
+      "type": "string"
+     },
+     "katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Katsayi"
+     },
+     "tarih": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bu ana kadar verilmiş ekim talepleriyle hesaplandı",
+      "title": "Tarih"
+     },
+     "ulusal_uretim_degisimi": {
+      "description": "Niyetlere göre ulusal üretim değişimi (0,05 = %5)",
+      "title": "Ulusal Uretim Degisimi",
+      "type": "number"
+     }
+    },
+    "required": [
+     "tarih",
+     "katsayi",
+     "karar",
+     "ihtiyac",
+     "il_dengesi",
+     "ulusal_uretim_degisimi",
+     "il_niyet_dekar"
+    ],
+    "title": "UygunlukNoktasi",
+    "type": "object"
+   },
    "UygunlukOgesi": {
     "properties": {
      "ad": {
@@ -9279,6 +9411,157 @@
      }
     },
     "summary": "Doygunluk eğrisi: ülkede ekim alanı değişirse bu ürünün ildeki katsayısı ve fiyatı",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/uygunluk/gecmis": {
+   "get": {
+    "description": "Sezonun ilk talebinden bugüne 8 nokta. Her nokta o güne kadar verilmiş taleplerle yeniden hesaplanır; toprak-iklim\nve su bileşenleri sabittir. Sonradan iptal edilen ya da değiştirilen talepler bugünkü hâliyle sayılır (yaklaşık).",
+    "operationId": "uygunluk_gecmisi",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     },
+     {
+      "description": "dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla)",
+      "in": "query",
+      "name": "profil",
+      "required": false,
+      "schema": {
+       "default": "dengeli",
+       "description": "dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla)",
+       "enum": [
+        "dengeli",
+        "ekonomi",
+        "su"
+       ],
+       "title": "Profil",
+       "type": "string"
+      }
+     },
+     {
+      "description": "sulu ya da kuru",
+      "in": "query",
+      "name": "arazi",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "sulu",
+          "kuru"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "sulu ya da kuru",
+       "title": "Arazi"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UygunlukGecmisi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Puanın gidişatı: sezon boyunca ekim talepleri geldikçe bu ürünün ildeki uygunluğu",
     "tags": [
      "Piyasa (herkese açık)"
     ]

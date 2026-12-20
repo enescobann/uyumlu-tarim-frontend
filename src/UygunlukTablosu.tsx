@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import { api, type AraziTuru, type Profil_, type UygunlukOgesi } from "./api";
 import { ayAdi, durumE, isaretliYuzde, katsayiSinifi, PROFILLER, sayi, tl } from "./bicim";
 import { EgriGrafik, Kivilcim } from "./grafikler";
+import PuanGidisati from "./PuanGidisati";
 import { AnahtarDeger, CizgiGrafik, HataKutusu, Rozet, Yukleniyor, useVeri } from "./ortak";
 
 const HAL_URUNLERI = new Set(["domates", "patates", "sogan"]);
@@ -184,6 +185,7 @@ export function Ayrinti({ o, il, profil, egriYenile }: { o: UygunlukOgesi; il: s
   const son = (hal.veri?.ogeler ?? []).slice(-60);
   return (
     <div className="ayrinti">
+      <PuanGidisati il={il} urun={o.urun} profil={profil} yenile={egriYenile} />
       <div className="ayrinti-izgara">
         <div>
           <h3>Doygunluk eğrisi</h3>

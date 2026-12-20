@@ -2039,3 +2039,42 @@ code.satir-ici {
   flex: none;
   margin-top: 3px;
 }
+.puan-gidisati {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--kenarlik-ince);
+}
+.gidisat-ozet {
+  font-size: 1rem;
+  margin: 2px 0 6px;
+}
+.gidisat-svg {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  display: block;
+}
+.gidisat-eksen {
+  font-size: 11px;
+  fill: var(--metin-soluk);
+}
+.gidisat-bant-yazi {
+  font-size: 10px;
+  fill: var(--metin-ikincil);
+}
+.gidisat-son {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--metin-ana);
+}
+.gidisat-imlec {
+  stroke: var(--metin-soluk);
+  stroke-dasharray: 3 3;
+}
+.gidisat-svg g[tabindex]:focus {
+  outline: none;
+}
+.gidisat-ipucu {
+  min-height: 1.6em;
+  font-size: 0.9rem;
+}

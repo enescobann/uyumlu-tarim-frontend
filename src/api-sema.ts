@@ -829,6 +829,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/uygunluk/gecmis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Puanın gidişatı: sezon boyunca ekim talepleri geldikçe bu ürünün ildeki uygunluğu
+         * @description Sezonun ilk talebinden bugüne 8 nokta. Her nokta o güne kadar verilmiş taleplerle yeniden hesaplanır; toprak-iklim
+         *     ve su bileşenleri sabittir. Sonradan iptal edilen ya da değiştirilen talepler bugünkü hâliyle sayılır (yaklaşık).
+         */
+        get: operations["uygunluk_gecmisi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/yonetim/komite-uyeleri": {
         parameters: {
             query?: never;
@@ -2326,6 +2347,59 @@ export interface components {
             profil: string;
             /** Urun */
             urun: string;
+        };
+        /**
+         * UygunlukGecmisi
+         * @description Uygunluk puanının sezon içindeki gidişatı. Son nokta bugündür.
+         */
+        UygunlukGecmisi: {
+            /** Aciklama */
+            aciklama: string;
+            /** Ad */
+            ad: string;
+            /** Il */
+            il: string;
+            /** Noktalar */
+            noktalar: components["schemas"]["UygunlukNoktasi"][];
+            /** Profil */
+            profil: string;
+            /** Urun */
+            urun: string;
+        };
+        /** UygunlukNoktasi */
+        UygunlukNoktasi: {
+            /**
+             * Ihtiyac
+             * @description Ülkenin ihtiyacı bileşeni, 0-100
+             */
+            ihtiyac: number | null;
+            /**
+             * Il Dengesi
+             * @description İldeki ekim dengesi bileşeni, 0-100
+             */
+            il_dengesi: number | null;
+            /**
+             * Il Niyet Dekar
+             * @description İlde bu ürün için bildirilen alan (en az 3 çiftçi yoksa gizli)
+             */
+            il_niyet_dekar: number | null;
+            /**
+             * Karar
+             * @enum {string}
+             */
+            karar: "cok_uygun" | "uygun" | "az_uygun" | "onerilmez" | "bilinmiyor";
+            /** Katsayi */
+            katsayi: number | null;
+            /**
+             * Tarih
+             * @description Bu ana kadar verilmiş ekim talepleriyle hesaplandı
+             */
+            tarih: string | null;
+            /**
+             * Ulusal Uretim Degisimi
+             * @description Niyetlere göre ulusal üretim değişimi (0,05 = %5)
+             */
+            ulusal_uretim_degisimi: number;
         };
         /** UygunlukOgesi */
         UygunlukOgesi: {
@@ -6348,6 +6422,88 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UygunlukEgrisi"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    uygunluk_gecmisi: {
+        parameters: {
+            query: {
+                il: string;
+                /** @description /urunler listesindeki kod */
+                urun: string;
+                /** @description dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla) */
+                profil?: "dengeli" | "ekonomi" | "su";
+                /** @description sulu ya da kuru */
+                arazi?: ("sulu" | "kuru") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UygunlukGecmisi"];
                 };
             };
             /** @description Giriş gerekli ya da kimlik geçersiz */
