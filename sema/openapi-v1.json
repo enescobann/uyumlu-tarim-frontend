@@ -3603,6 +3603,18 @@
       "title": "Karar",
       "type": "string"
      },
+     "karar_notu": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Karar puan eşiğinden farklıysa nedeni (zarar ya da ilde yığılma)",
+      "title": "Karar Notu"
+     },
      "katsayi": {
       "anyOf": [
        {

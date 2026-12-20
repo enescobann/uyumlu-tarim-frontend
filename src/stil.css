@@ -1988,3 +1988,34 @@ code.satir-ici {
     grid-template-columns: 1fr;
   }
 }
+.puan-neden {
+  font-size: 0.9rem;
+  border-top: 1px dashed var(--kenarlik-ince);
+  padding-top: 6px;
+}
+.puan-neden summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.puan-neden summary .kucuk-yazi {
+  font-weight: 400;
+}
+.puan-satiri {
+  display: grid;
+  grid-template-columns: 130px 1fr 32px;
+  gap: 8px;
+  align-items: center;
+  margin: 5px 0;
+}
+.puan-cubugu {
+  height: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--kenarlik-ince);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.puan-cubugu span {
+  display: block;
+  height: 100%;
+  background: var(--vurgu-ikincil);
+}

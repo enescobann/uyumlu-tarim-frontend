@@ -2214,6 +2214,11 @@ export interface components {
              */
             karar: "cok_uygun" | "uygun" | "az_uygun" | "onerilmez" | "bilinmiyor";
             /**
+             * Karar Notu
+             * @description Karar puan eşiğinden farklıysa nedeni (zarar ya da ilde yığılma)
+             */
+            karar_notu?: string | null;
+            /**
              * Katsayi
              * @description Canlı uygunluk katsayısı 0-100 (seçilen profile göre); niyetler geldikçe değişir
              */

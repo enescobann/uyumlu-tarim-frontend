@@ -6,7 +6,7 @@ import { sayi } from "./bicim";
 import { Ayrinti } from "./UygunlukTablosu";
 
 export const KARAR: Record<string, { ad: string; sinif: string; kisa: string }> = {
-  cok_uygun: { ad: "Çok uygun", sinif: "karar-cok", kisa: "Gönül rahatlığıyla düşünebilirsiniz" },
+  cok_uygun: { ad: "Çok uygun", sinif: "karar-cok", kisa: "Bu yıl için güçlü bir seçenek" },
   uygun: { ad: "Uygun", sinif: "karar-uygun", kisa: "İyi bir seçenek" },
   az_uygun: { ad: "Az uygun", sinif: "karar-az", kisa: "Riskleri iyi tartın" },
   onerilmez: { ad: "Önerilmez", sinif: "karar-hayir", kisa: "Bu yıl için uygun değil" },
@@ -51,6 +51,45 @@ export function UyariSatiri({ u }: { u: Uyari }) {
   );
 }
 
+const BILESEN = [
+  { kod: "yer", ad: "Toprak-iklim", acik: "bölgenizde bu ürünün verimi ve iklim uyumu" },
+  { kod: "karlilik", ad: "Kazanç sırası", acik: "13 ürün içinde dönüm başı net kazançta yeri" },
+  { kod: "su_verimi", ad: "Su başına kazanç", acik: "bir ton suyla kazanılan para, 13 ürün içinde yeri" },
+] as const;
+
+/** Puanın neden yüksek/düşük olduğunu gösterir: puan ürünleri birbiriyle kıyaslar, mutlak "iyi" anlamına gelmez. */
+function PuanNeden({ o }: { o: UygunlukOgesi }) {
+  const b = o.bilesenler as Record<string, number | null | undefined>;
+  const degerler = BILESEN.map((x) => ({ ...x, d: b[x.kod] ?? null }));
+  const guclu = degerler.filter((x) => (x.d ?? 0) >= 67).map((x) => x.ad.toLowerCase());
+  const zayif = degerler.filter((x) => x.d != null && x.d < 34).map((x) => x.ad.toLowerCase());
+  return (
+    <details className="puan-neden">
+      <summary>
+        Puan neden {o.katsayi != null ? sayi(o.katsayi) : "—"}?{" "}
+        <span className="kucuk-yazi">
+          {guclu.length ? `Güçlü: ${guclu.join(", ")}` : ""}
+          {guclu.length && zayif.length ? " · " : ""}
+          {zayif.length ? `Zayıf: ${zayif.join(", ")}` : ""}
+        </span>
+      </summary>
+      {degerler.map((x) => (
+        <div key={x.kod} className="puan-satiri" title={x.acik}>
+          <span>{x.ad}</span>
+          <span className="puan-cubugu">
+            <span style={{ width: `${x.d ?? 0}%` }} />
+          </span>
+          <span className="sag">{x.d != null ? sayi(x.d) : "—"}</span>
+        </div>
+      ))}
+      <p className="kucuk-yazi">
+        Puan, bu üç ölçünün ağırlıklı ortalamasıdır ve ürünleri <strong>birbiriyle kıyaslar</strong>: 100, bu ilde en iyi ürün
+        demektir, kusursuz demek değildir. İldeki yığılma ve zarar riski puana değil karara yansır; uyarılar aşağıda.
+      </p>
+    </details>
+  );
+}
+
 function UrunKarti({ o, sira, il, profil, onceki }: { o: UygunlukOgesi; sira: number; il: string; profil: Profil_; onceki?: number | null }) {
   const [acik, setAcik] = useState(false);
   const k = KARAR[o.karar] ?? KARAR.bilinmiyor;
@@ -64,7 +103,7 @@ function UrunKarti({ o, sira, il, profil, onceki }: { o: UygunlukOgesi; sira: nu
         <span className="urun-sira">{sira}</span>
         <div className="urun-karti-ad">
           <h3>{o.ad}</h3>
-          <span className="kucuk-yazi">{k.kisa}</span>
+          <span className="kucuk-yazi">{o.karar_notu ?? (o.uyari_ayrintilari?.some((u) => u.seviye === "risk") && o.karar !== "onerilmez" ? "İyi seçenek ama riskleri var" : k.kisa)}</span>
         </div>
         <div className="urun-karti-karar">
           <span className={`karar-rozet ${k.sinif}`}>{k.ad}</span>
@@ -92,6 +131,7 @@ function UrunKarti({ o, sira, il, profil, onceki }: { o: UygunlukOgesi; sira: nu
         />
         <Gosterge simge="📈" ad="Bu yıl ilinizde" deger={ta.deger} sinif={ta.sinif} alt={ta.alt} />
       </div>
+      <PuanNeden o={o} />
       {uyarilar.length > 0 && (
         <ul className="uyari-satirlari">
           {uyarilar.slice(0, acik ? undefined : 2).map((u) => (
