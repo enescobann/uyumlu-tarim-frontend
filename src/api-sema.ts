@@ -1650,6 +1650,11 @@ export interface components {
             dekar: number;
             /** Id */
             id: number;
+            /**
+             * Il
+             * @description Arazinin ili (kayıtta boşsa profildeki il)
+             */
+            il?: string | null;
             /** Ilce */
             ilce: string | null;
             /** Sulu */
@@ -1668,12 +1673,18 @@ export interface components {
              */
             dekar: number;
             /**
+             * Il
+             * @description Arazinin ili; boşsa profildeki il (ikamet dışındaki araziler için)
+             */
+            il?: string | null;
+            /**
              * Ilce
              * @example Bucak
              */
             ilce?: string | null;
             /**
              * Sulu
+             * @description Sulanabilen arazi; sulama isteyen ürünler yalnız sulu araziye önerilir
              * @default false
              */
             sulu: boolean;
@@ -2100,6 +2111,21 @@ export interface components {
             /** Urun */
             urun: string;
         };
+        /** Uyari */
+        Uyari: {
+            /** Metin */
+            metin: string;
+            /**
+             * Seviye
+             * @enum {string}
+             */
+            seviye: "iyi" | "bilgi" | "dikkat" | "risk";
+            /**
+             * Tur
+             * @enum {string}
+             */
+            tur: "arazi" | "kalabalik" | "firsat" | "piyasa" | "kazanc" | "kuraklik" | "su" | "veri";
+        };
         /** UygunlukBilesenleri */
         UygunlukBilesenleri: {
             /**
@@ -2181,6 +2207,13 @@ export interface components {
              */
             kalabalik: "az" | "dengede" | "kalabalik" | "veri_yok";
             /**
+             * Karar
+             * @description Sade karar: çok uygun (≥70), uygun (≥50), az uygun (≥30), önerilmez (<30 ya da kuru arazide sulama isteyen ürün)
+             * @default bilinmiyor
+             * @enum {string}
+             */
+            karar: "cok_uygun" | "uygun" | "az_uygun" | "onerilmez" | "bilinmiyor";
+            /**
              * Katsayi
              * @description Canlı uygunluk katsayısı 0-100 (seçilen profile göre); niyetler geldikçe değişir
              */
@@ -2225,6 +2258,12 @@ export interface components {
              */
             su_verimi_tl_m3: number | null;
             /**
+             * Sulama Gerekir
+             * @description Ürün sulama ister: kuru (yağmura bağlı) arazide önerilmez
+             * @default false
+             */
+            sulama_gerekir: boolean;
+            /**
              * Sulama Ihtiyaci Mm
              * @description Net sulama ihtiyacı, 1991-2020 iklim normali (1 mm = 1 m³/da)
              */
@@ -2236,7 +2275,15 @@ export interface components {
             ulusal_uretim_degisimi: number;
             /** Urun */
             urun: string;
-            /** Uyarilar */
+            /**
+             * Uyari Ayrintilari
+             * @description Tür ve seviyesiyle uyarılar (ekranda simge ve renk için)
+             */
+            uyari_ayrintilari?: components["schemas"]["Uyari"][];
+            /**
+             * Uyarilar
+             * @description Uyarı metinleri (çiftçi dili); ayrıntılı biçimi uyari_ayrintilari
+             */
             uyarilar: string[];
             /**
              * Verim Kg Da
@@ -5738,6 +5785,8 @@ export interface operations {
                 /** @description dengeli, ekonomi ya da su */
                 profil?: "dengeli" | "ekonomi" | "su";
                 dekar?: number | null;
+                /** @description sulu ya da kuru: kuru arazide sulama isteyen ürünler önerilmez */
+                arazi?: ("sulu" | "kuru") | null;
             };
             header?: never;
             path?: never;

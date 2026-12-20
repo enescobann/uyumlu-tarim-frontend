@@ -2144,6 +2144,18 @@
       "title": "Id",
       "type": "integer"
      },
+     "il": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Arazinin ili (kayıtta boşsa profildeki il)",
+      "title": "Il"
+     },
      "ilce": {
       "anyOf": [
        {
@@ -2190,6 +2202,22 @@
       "title": "Dekar",
       "type": "number"
      },
+     "il": {
+      "anyOf": [
+       {
+        "examples": [
+         "Burdur"
+        ],
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Arazinin ili; boşsa profildeki il (ikamet dışındaki araziler için)",
+      "title": "Il"
+     },
      "ilce": {
       "anyOf": [
        {
@@ -2207,6 +2235,7 @@
      },
      "sulu": {
       "default": false,
+      "description": "Sulanabilen arazi; sulama isteyen ürünler yalnız sulu araziye önerilir",
       "title": "Sulu",
       "type": "boolean"
      }
@@ -3349,6 +3378,45 @@
     "title": "UrunDetayi",
     "type": "object"
    },
+   "Uyari": {
+    "properties": {
+     "metin": {
+      "title": "Metin",
+      "type": "string"
+     },
+     "seviye": {
+      "enum": [
+       "iyi",
+       "bilgi",
+       "dikkat",
+       "risk"
+      ],
+      "title": "Seviye",
+      "type": "string"
+     },
+     "tur": {
+      "enum": [
+       "arazi",
+       "kalabalik",
+       "firsat",
+       "piyasa",
+       "kazanc",
+       "kuraklik",
+       "su",
+       "veri"
+      ],
+      "title": "Tur",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tur",
+     "seviye",
+     "metin"
+    ],
+    "title": "Uyari",
+    "type": "object"
+   },
    "UygunlukBilesenleri": {
     "properties": {
      "karlilik": {
@@ -3522,6 +3590,19 @@
       "title": "Kalabalik",
       "type": "string"
      },
+     "karar": {
+      "default": "bilinmiyor",
+      "description": "Sade karar: çok uygun (≥70), uygun (≥50), az uygun (≥30), önerilmez (<30 ya da kuru arazide sulama isteyen ürün)",
+      "enum": [
+       "cok_uygun",
+       "uygun",
+       "az_uygun",
+       "onerilmez",
+       "bilinmiyor"
+      ],
+      "title": "Karar",
+      "type": "string"
+     },
      "katsayi": {
       "anyOf": [
        {
@@ -3630,6 +3711,12 @@
       "description": "Net gelir / sulama suyu",
       "title": "Su Verimi Tl M3"
      },
+     "sulama_gerekir": {
+      "default": false,
+      "description": "Ürün sulama ister: kuru (yağmura bağlı) arazide önerilmez",
+      "title": "Sulama Gerekir",
+      "type": "boolean"
+     },
      "sulama_ihtiyaci_mm": {
       "anyOf": [
        {
@@ -3651,7 +3738,16 @@
       "title": "Urun",
       "type": "string"
      },
+     "uyari_ayrintilari": {
+      "description": "Tür ve seviyesiyle uyarılar (ekranda simge ve renk için)",
+      "items": {
+       "$ref": "#/components/schemas/Uyari"
+      },
+      "title": "Uyari Ayrintilari",
+      "type": "array"
+     },
      "uyarilar": {
+      "description": "Uyarı metinleri (çiftçi dili); ayrıntılı biçimi uyari_ayrintilari",
       "items": {
        "type": "string"
       },
@@ -8426,6 +8522,28 @@
         }
        ],
        "title": "Dekar"
+      }
+     },
+     {
+      "description": "sulu ya da kuru: kuru arazide sulama isteyen ürünler önerilmez",
+      "in": "query",
+      "name": "arazi",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "sulu",
+          "kuru"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "sulu ya da kuru: kuru arazide sulama isteyen ürünler önerilmez",
+       "title": "Arazi"
       }
      }
     ],

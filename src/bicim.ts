@@ -50,9 +50,9 @@ export const DUYURU_TUR: Record<string, Etiket> = {
 export const duyuruE = (t: string) => DUYURU_TUR[t] ?? bilinmeyen(t);
 
 export const PROFILLER = [
-  { kod: "dengeli", ad: "Dengeli", aciklama: "Yer uygunluğu, net gelir ve su verimi birlikte" },
-  { kod: "ekonomi", ad: "Gelir öncelikli", aciklama: "Yer uygunluğu ve net gelir" },
-  { kod: "su", ad: "Su öncelikli", aciklama: "Kurak bölgede az su isteyen ürün öne çıkar" },
+  { kod: "dengeli", ad: "Dengeli", aciklama: "Toprak-iklim uyumu, kazanç ve su birlikte" },
+  { kod: "ekonomi", ad: "En çok kazanç", aciklama: "Toprak-iklim uyumu ve kazanç; su ikinci planda" },
+  { kod: "su", ad: "Su tasarrufu", aciklama: "Az su isteyen ürünler öne çıkar (kurak bölgeler için)" },
 ] as const;
 
 /** KODROTA modelinin kapsadığı ürünler (ticari üretim görünümü için) */

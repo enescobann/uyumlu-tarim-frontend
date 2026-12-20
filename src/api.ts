@@ -37,6 +37,8 @@ export type TopluNiyetCevabi = S["TopluNiyetCevabi"];
 export type Anlik = S["Anlik"];
 export type TestDurumu = S["TestDurumu"];
 export type Profil_ = "dengeli" | "ekonomi" | "su";
+export type AraziTuru = "sulu" | "kuru";
+export type Uyari = S["Uyari"];
 
 export interface Sayfa<T> {
   ogeler: T[];
@@ -108,8 +110,8 @@ export const api = {
   saglik: () => istek<Saglik>("/saglik"),
   urunler: () => istek<Sayfa<UrunCikti>>("/v1/urunler"),
   iller: () => istek<Sayfa<string>>("/v1/iller"),
-  uygunluk: (il: string, profil: Profil_, dekar?: number) =>
-    istek<Sayfa<UygunlukOgesi>>(`/v1/uygunluk${q({ il, profil, dekar })}`),
+  uygunluk: (il: string, profil: Profil_, dekar?: number, arazi?: AraziTuru) =>
+    istek<Sayfa<UygunlukOgesi>>(`/v1/uygunluk${q({ il, profil, dekar, arazi })}`),
   uygunlukEgrisi: (il: string, urun: string, profil: Profil_) =>
     istek<UygunlukEgrisi>(`/v1/uygunluk/egri${q({ il, urun, profil })}`),
   bolge: (il: string) => istek<BolgeBilgisi>(`/v1/bolge${q({ il })}`),

@@ -1499,3 +1499,492 @@ code.satir-ici {
   font-size: 12px;
   border-radius: var(--yaricap);
 }
+
+/* ---------- Revizyon: çiftçi ürün kartları, yapay zekâ kutuları, komisyon panosu ---------- */
+:root {
+  --yz: #4338ca;
+  --yz-acik: #eef0fd;
+}
+.yz-oneri,
+.yz-rapor {
+  background: linear-gradient(135deg, #ffffff 0%, var(--yz-acik) 100%);
+  border: 1px solid #c9cdf5;
+  border-left: 4px solid var(--yz);
+  padding: 16px 20px;
+  margin: 0 0 16px;
+  border-radius: 6px;
+}
+.yz-ust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.yz-rozet {
+  background: var(--yz);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.yz-rozet::before {
+  content: "✦ ";
+}
+.yz-metin {
+  font-size: 1.15rem;
+  margin: 4px 0 8px;
+}
+.yz-rapor h2 {
+  font-size: 1.3rem;
+  margin: 4px 0 10px;
+}
+.yz-ipuclari,
+.yz-eylemler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.yz-ipucu,
+.oneri-cip {
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--kenarlik-ince);
+}
+.yz-ipucu.iyi,
+.oneri-cip.iyi {
+  background: var(--iyi-acik);
+  border-color: #b7dcc4;
+  color: var(--iyi);
+}
+.yz-ipucu.kotu,
+.oneri-cip.kotu {
+  background: var(--kotu-acik);
+  border-color: #f4c2bd;
+  color: var(--kotu);
+}
+.yz-maddeler {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.yz-maddeler li {
+  margin: 4px 0;
+}
+.yz-maddeler li.kotu::marker {
+  color: var(--kotu);
+}
+.yz-maddeler li.iyi::marker {
+  color: var(--iyi);
+}
+.eylem-dugme {
+  border: 1px solid var(--kenarlik);
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.eylem-dugme.iyi {
+  border-color: var(--iyi);
+  color: var(--iyi);
+}
+.eylem-dugme.kotu {
+  border-color: var(--kotu);
+  color: var(--kotu);
+}
+.eylem-dugme:hover {
+  background: var(--bg-alt);
+}
+
+/* arazi seçimi */
+.arazi-secici {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: flex-end;
+  background: var(--bg-panel);
+  border: 1px solid var(--kenarlik-ince);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+}
+.arazi-secici-baslik {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--metin-soluk);
+  margin-bottom: 4px;
+}
+.filtre-seridi.aralikli {
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+.arazi-turu-secimi {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+.arazi-turu-secimi legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.tur-kutusu {
+  display: flex !important;
+  gap: 10px;
+  align-items: flex-start;
+  border: 2px solid var(--kenarlik);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.tur-kutusu.secili {
+  border-color: var(--vurgu-ikincil);
+  background: #eef6fa;
+}
+.tur-kutusu > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ürün kartları */
+.urun-kartlari {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.urun-karti {
+  background: var(--bg-panel);
+  border: 1px solid var(--kenarlik-ince);
+  border-top: 4px solid var(--kenarlik);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.urun-karti:has(.ayrinti) {
+  grid-column: 1 / -1;
+}
+.urun-karti.karar-cok {
+  border-top-color: var(--iyi);
+}
+.urun-karti.karar-uygun {
+  border-top-color: #5a9e6f;
+}
+.urun-karti.karar-az {
+  border-top-color: var(--orta);
+}
+.urun-karti.karar-hayir {
+  border-top-color: var(--kotu);
+  opacity: 0.92;
+}
+.urun-karti-ust {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.urun-sira {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--kenarlik-ince);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex: none;
+}
+.urun-karti-ad {
+  flex: 1;
+  min-width: 0;
+}
+.urun-karti-ad h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.urun-karti-karar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.karar-rozet {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--bg-alt);
+  color: var(--metin-ikincil);
+}
+.karar-rozet.kucuk {
+  font-size: 0.75rem;
+  padding: 1px 8px;
+}
+.karar-rozet.karar-cok {
+  background: var(--iyi);
+  color: #fff;
+}
+.karar-rozet.karar-uygun {
+  background: var(--iyi-acik);
+  color: var(--iyi);
+}
+.karar-rozet.karar-az {
+  background: var(--orta-acik);
+  color: var(--orta);
+}
+.karar-rozet.karar-hayir {
+  background: var(--kotu-acik);
+  color: var(--kotu);
+}
+.kart-gostergeler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.kart-gosterge {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-alt);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.kart-gosterge-simge {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  width: 22px;
+  text-align: center;
+  flex: none;
+}
+.kart-gosterge-ad {
+  font-size: 0.75rem;
+  color: var(--metin-soluk);
+}
+.kart-gosterge-deger {
+  font-weight: 700;
+}
+.kart-gosterge-deger.iyi {
+  color: var(--iyi);
+}
+.kart-gosterge-deger.orta {
+  color: var(--orta);
+}
+.kart-gosterge-deger.kotu {
+  color: var(--kotu);
+}
+.kart-gosterge-alt {
+  font-size: 0.78rem;
+  color: var(--metin-soluk);
+}
+.uyari-satirlari {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.uyari-satiri {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+}
+.uyari-isaret {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--metin-soluk);
+  margin-top: 1px;
+}
+.seviye-risk .uyari-isaret {
+  background: var(--kotu);
+}
+.seviye-dikkat .uyari-isaret {
+  background: var(--orta);
+}
+.seviye-iyi .uyari-isaret {
+  background: var(--iyi);
+}
+.seviye-bilgi {
+  color: var(--metin-soluk);
+}
+.urun-karti .metin-dugme {
+  align-self: flex-start;
+}
+.fark.dusus {
+  color: var(--kotu);
+}
+.fark.artis {
+  color: var(--iyi);
+}
+
+/* ana sayfa mini kartlar */
+.mini-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.mini-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--kenarlik-ince);
+  border-left: 4px solid var(--iyi);
+  padding: 12px 14px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.mini-kart strong {
+  font-size: 1.1rem;
+}
+.mini-kart .karar-rozet {
+  align-self: flex-start;
+}
+.mini-kart.karar-az {
+  border-left-color: var(--orta);
+}
+.mini-kart.karar-hayir {
+  border-left-color: var(--kotu);
+}
+.mini-kart:hover {
+  border-color: var(--kenarlik);
+}
+
+/* komisyon ürün durum panosu */
+.durum-panosu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.durum-karti {
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: var(--bg-panel);
+  border: 1px solid var(--kenarlik-ince);
+  border-left: 4px solid var(--kenarlik);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.durum-karti:hover,
+.durum-karti.secili {
+  border-color: var(--vurgu-ikincil);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.durum-karti.durum-kalabalik {
+  border-left-color: var(--kotu);
+}
+.durum-karti.durum-az {
+  border-left-color: var(--iyi);
+}
+.durum-karti.durum-dengede {
+  border-left-color: var(--vurgu-ikincil);
+}
+.durum-karti-ust {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+}
+.durum-deger {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.durum-cubuk {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #cfe8d8 0%, #cfe8d8 26.7%, #e3e8ee 26.7%, #e3e8ee 40%, #f6d3cf 40%, #f6d3cf 100%);
+}
+.durum-orta {
+  position: absolute;
+  left: 33.3%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--metin-ikincil);
+}
+.durum-nokta {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--metin-ana);
+  border: 2px solid #fff;
+}
+.durum-karti .oneri-cip {
+  align-self: flex-start;
+}
+
+/* komisyon öneri kartları */
+.oneri-kartlari {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.oneri-karti {
+  border: 1px solid var(--kenarlik-ince);
+  border-left: 4px solid var(--iyi);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-panel);
+}
+.oneri-karti.kotu {
+  border-left-color: var(--kotu);
+}
+.oneri-karti-ust,
+.oneri-karti-alt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.oneri-karti ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+}
+@media (max-width: 720px) {
+  .urun-kartlari {
+    grid-template-columns: 1fr;
+  }
+  .arazi-turu-secimi {
+    grid-template-columns: 1fr;
+  }
+}

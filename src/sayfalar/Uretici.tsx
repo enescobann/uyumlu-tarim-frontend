@@ -1,7 +1,7 @@
 // Üretici paneli: Ana sayfa, Ekim talebi (tablo + talep gönderme), Üretim geçmişim, Bilgilerim.
 // Teknolojiye yatkın olmayan kullanıcı için: büyük düğmeler, kısa cümleler, her adımda ne olacağı yazılı.
 import { createContext, useContext, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { ApiHatasi, api, type NiyetCikti, type ParselCikti, type Profil, type Profil_, type UygunlukOgesi } from "../api";
+import { ApiHatasi, api, type AraziTuru, type NiyetCikti, type ParselCikti, type Profil, type Profil_, type UygunlukOgesi } from "../api";
 import { ayAdi, durumE, ILLER, isaretliYuzde, katsayiSinifi, sayi, tarih, yuzde } from "../bicim";
 import { SicaklikGrafik, YagisGrafik } from "../grafikler";
 import { useAcikOturum } from "../oturum";
@@ -16,6 +16,7 @@ import {
   useVeri,
   type Yuk,
 } from "../ortak";
+import UrunKartlari, { KARAR, YapayZekaOnerisi } from "../UrunKartlari";
 import UygunlukTablosu, { ProfilSecici, useUygunluk } from "../UygunlukTablosu";
 import { TestCarpani, useTestKipi } from "./TestKipi";
 
@@ -37,7 +38,15 @@ function useUreticiVerisi() {
   useOturumHatasi(profil, parseller, niyetler);
   const arazi = (parseller.veri?.ogeler ?? []).reduce((t, p) => t + p.dekar, 0);
   const aktif = (niyetler.veri?.ogeler ?? []).filter((n) => n.durum === "aktif");
-  return { b, profil, parseller, niyetler, arazi, aktif };
+  // İl bazında arazi: ikamet dışındaki illerdeki araziler de (parselin ili boşsa profildeki il)
+  const ilArazileri: Record<string, { sulu: number; kuru: number }> = {};
+  for (const p of parseller.veri?.ogeler ?? []) {
+    const il = p.il ?? profil.veri?.il ?? "";
+    if (!il) continue;
+    ilArazileri[il] ??= { sulu: 0, kuru: 0 };
+    ilArazileri[il][p.sulu ? "sulu" : "kuru"] += p.dekar;
+  }
+  return { b, profil, parseller, niyetler, arazi, aktif, ilArazileri };
 }
 
 const UreticiBaglami = createContext<ReturnType<typeof useUreticiVerisi> | null>(null);
@@ -68,7 +77,9 @@ export function UreticiAnaSayfa() {
   const u = useUretici();
   const il = u.profil.veri?.il;
   const bolge = useVeri(il ? () => api.bolge(il) : null, [il]);
-  const uyg = useVeri(il ? () => api.uygunluk(il, "dengeli") : null, [il]);
+  const anaArazi = il ? u.ilArazileri[il] : undefined;
+  const anaTur: AraziTuru | undefined = anaArazi ? (anaArazi.sulu > 0 ? "sulu" : "kuru") : undefined;
+  const uyg = useVeri(il ? () => api.uygunluk(il, "dengeli", undefined, anaTur) : null, [il, anaTur]);
   const duyurular = useVeri(il ? () => api.duyurular(il) : null, [il]);
   if (u.profil.yukleniyor) return <Yukleniyor />;
   const p = u.profil.veri;
@@ -110,9 +121,26 @@ export function UreticiAnaSayfa() {
           simge={Simge.damla}
         />
       </div>
+      {il && uyg.veri && (
+        <>
+          <YapayZekaOnerisi ogeler={uyg.veri.ogeler} il={il} arazi={anaTur} />
+          <div className="mini-kartlar">
+            {uyg.veri.ogeler.slice(0, 3).map((o) => (
+              <a key={o.urun} className={`mini-kart ${(KARAR[o.karar] ?? KARAR.bilinmiyor).sinif}`} href="#/ekim-talebi">
+                <span className={`karar-rozet ${(KARAR[o.karar] ?? KARAR.bilinmiyor).sinif}`}>{(KARAR[o.karar] ?? KARAR.bilinmiyor).ad}</span>
+                <strong>{o.ad}</strong>
+                <span className="kucuk-yazi">
+                  {o.net_gelir_tl_da != null && o.net_gelir_tl_da > 0 ? `dönümde ~${sayi(Math.round(o.net_gelir_tl_da / 100) * 100)} TL net` : "kazanç belirsiz"} ·{" "}
+                  {o.sulama_gerekir ? "sulama ister" : "yağmurla yetişir"}
+                </span>
+              </a>
+            ))}
+          </div>
+        </>
+      )}
       {il && (
         <div className="iki-sutun">
-          <Panel baslik="Bölge iklim ve arazi özeti" sag={bolge.veri && <span className="etiket">{bolge.veri.bolge_kodu}</span>}>
+          <Panel baslik="Bölgenizin iklimi ve tarımı" sag={bolge.veri && <span className="etiket">{bolge.veri.bolge_kodu}</span>}>
             <HataKutusu hata={bolge.hata} />
             {bolge.yukleniyor && <Yukleniyor />}
             {bolge.veri && (
@@ -169,8 +197,8 @@ export function UreticiAnaSayfa() {
                 <ul className="sade-liste">
                   {(u.parseller.veri?.ogeler ?? []).map((x) => (
                     <li key={x.id}>
-                      <strong>{x.ad}</strong> · {sayi(x.dekar)} dönüm · {x.sulu ? "sulu" : "kuru"}
-                      {x.ilce ? ` · ${x.ilce}` : ""}
+                      <strong>{x.ad}</strong> · {sayi(x.dekar)} dönüm · {x.sulu ? "💧 sulu" : "☀ kuru"} · {x.il ?? il}
+                      {x.ilce ? ` / ${x.ilce}` : ""}
                     </li>
                   ))}
                 </ul>
@@ -238,22 +266,78 @@ export function UreticiAnaSayfa() {
 const kuraklikAdi = (k: number) => (k < 0.2 ? "kurak" : k < 0.5 ? "yarı kurak" : k < 0.65 ? "kuru-yarı nemli" : "nemli");
 
 // ---------- 2. Ekim talebi ----------
+/** Hangi ildeki, hangi tür arazi için bakılıyor (sekme değişince korunur). */
+function useAraziSecimi(u: Ureticiler) {
+  const profilIli = u.profil.veri?.il ?? "";
+  const iller = Array.from(new Set([profilIli, ...Object.keys(u.ilArazileri)].filter(Boolean)));
+  const [secim, setSecimHam] = useState<{ il: string; arazi: AraziTuru | "" }>(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem("ue_arazi_secimi") ?? "") as { il: string; arazi: AraziTuru | "" };
+    } catch {
+      return { il: "", arazi: "" };
+    }
+  });
+  const setSecim = (x: { il: string; arazi: AraziTuru | "" }) => (sessionStorage.setItem("ue_arazi_secimi", JSON.stringify(x)), setSecimHam(x));
+  const il = iller.includes(secim.il) ? secim.il : profilIli || iller[0] || "";
+  const a = u.ilArazileri[il] ?? { sulu: 0, kuru: 0 };
+  const arazi: AraziTuru | "" = secim.arazi && il === secim.il ? secim.arazi : a.sulu > 0 ? "sulu" : a.kuru > 0 ? "kuru" : "";
+  return { il, iller, arazi, a, setSecim };
+}
+
+function AraziSecici({ s, u }: { s: ReturnType<typeof useAraziSecimi>; u: Ureticiler }) {
+  return (
+    <div className="arazi-secici">
+      <div>
+        <span className="arazi-secici-baslik">Hangi araziniz için?</span>
+        <div className="secici" role="radiogroup" aria-label="İl">
+          {s.iller.map((x) => {
+            const a = u.ilArazileri[x];
+            return (
+              <button key={x} role="radio" aria-checked={s.il === x} className={s.il === x ? "secili" : ""} onClick={() => s.setSecim({ il: x, arazi: "" })}>
+                {x}
+                {a ? ` · ${sayi(a.sulu + a.kuru)} dönüm` : ""}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div>
+        <span className="arazi-secici-baslik">Arazi türü</span>
+        <div className="secici" role="radiogroup" aria-label="Arazi türü">
+          <button role="radio" aria-checked={s.arazi === "sulu"} className={s.arazi === "sulu" ? "secili" : ""} onClick={() => s.setSecim({ il: s.il, arazi: "sulu" })}>
+            💧 Sulu {s.a.sulu ? `· ${sayi(s.a.sulu)} dönüm` : ""}
+          </button>
+          <button role="radio" aria-checked={s.arazi === "kuru"} className={s.arazi === "kuru" ? "secili" : ""} onClick={() => s.setSecim({ il: s.il, arazi: "kuru" })}>
+            ☀ Kuru (yağmura bağlı) {s.a.kuru ? `· ${sayi(s.a.kuru)} dönüm` : ""}
+          </button>
+        </div>
+      </div>
+      <a className="kucuk-yazi" href="#/bilgilerim">
+        + Başka ilde arazi ekle
+      </a>
+    </div>
+  );
+}
+
 export function EkimTalebi({ gonder }: { gonder: boolean }) {
   const u = useUretici();
-  const il = u.profil.veri?.il;
+  const s = useAraziSecimi(u);
+  const il = s.il;
   const [profil, setProfil] = useState<Profil_>("dengeli");
   const [yenile, setYenile] = useState(0);
+  const [uzman, setUzman] = useState(false);
   const [onceki, setOnceki] = useState<Record<string, number | null> | undefined>();
-  const uyg = useUygunluk(il ?? "", profil, yenile);
-  if (u.profil.yukleniyor) return <Yukleniyor />;
+  const uyg = useUygunluk(il, profil, yenile, s.arazi || undefined);
+  if (u.profil.yukleniyor || u.parseller.yukleniyor) return <Yukleniyor />;
   if (!il) return <IlYokKutusu />;
-  const ogeler = (uyg.veri?.ogeler ?? []).filter(() => il);
+  const ogeler = uyg.veri?.ogeler ?? [];
 
   if (gonder && uyg.veri)
     return (
       <TalepFormu
         u={u}
         il={il}
+        a={s.a}
         ogeler={ogeler}
         bitti={(oncekiK) => {
           setOnceki(oncekiK);
@@ -267,40 +351,39 @@ export function EkimTalebi({ gonder }: { gonder: boolean }) {
     <>
       <div className="sayfa-ust">
         <div>
-          <h2>Ekim talebi · {il}</h2>
-          <p>
-            Ürünler, bölgenize en uygun olandan başlayarak sıralandı. Katsayı 100 üzerindendir; yüksek olan daha uygundur. Bir
-            satıra dokunursanız ayrıntıları görürsünüz.
-          </p>
+          <h2>Ne ekmeliyim? · {il}</h2>
+          <p>Ürünler arazinize en uygun olandan başlayarak sıralandı. Her kartta tek bir karar ve nedenleri var; ayrıntı için karta dokunun.</p>
         </div>
         <a className="dugme buyuk" href="#/ekim-talebi/gonder">
           Ekim talebi gönder →
         </a>
       </div>
-      {onceki && (
-        <div className="basari-kutusu">
-          Talebiniz alındı ve katsayılar güncellendi. Değişen ürünlerin yanında ▲▼ ile gösteriliyor.
+      <AraziSecici s={s} u={u} />
+      {onceki && <div className="basari-kutusu">Talebiniz alındı ve puanlar güncellendi. Değişen ürünlerde ▲▼ işareti var.</div>}
+      {uyg.veri && <YapayZekaOnerisi ogeler={ogeler} il={il} arazi={s.arazi || undefined} />}
+      <div className="filtre-seridi aralikli">
+        <div>
+          <span className="arazi-secici-baslik">Neye öncelik verelim?</span>
+          <ProfilSecici profil={profil} setProfil={setProfil} />
         </div>
-      )}
-      <Panel
-        baslik="Güncel uygunluk katsayıları"
-        sag={<ProfilSecici profil={profil} setProfil={setProfil} />}
-        aciklama={
-          <>
-            <strong>Yer</strong>: bölgenizin iklimi ve verimi · <strong>Kâr</strong>: beklenen net gelir · <strong>Su</strong>: bir
-            ton suyla kazanılan para. <strong>Doygunluk eğrisi</strong>: ülkede bu ürünü eken arttıkça katsayının nasıl düştüğü;
-            nokta bugünkü durum.
-          </>
-        }
-      >
-        <HataKutusu hata={uyg.hata} yenile={uyg.yenile} />
-        {uyg.yukleniyor && !uyg.veri && <Yukleniyor />}
-        {uyg.veri && <UygunlukTablosu il={il} profil={profil} ogeler={ogeler} onceki={onceki} egriYenile={yenile} />}
-        <p className="kaynak">
-          Fiyatlar üretici (tarla) fiyatıdır, 2027 sezonu tahminidir. Hesap: TÜİK üretim ve fiyat verisi, Open-Meteo iklim,
-          FAO-56 su ihtiyacı, maliyet çalışmaları. Karar sizindir; bu bir öneridir.
-        </p>
-      </Panel>
+        <button className="metin-dugme" onClick={() => setUzman(!uzman)}>
+          {uzman ? "Kart görünümüne dön" : "Tablo görünümü (ayrıntılı)"}
+        </button>
+      </div>
+      <HataKutusu hata={uyg.hata} yenile={uyg.yenile} />
+      {uyg.yukleniyor && !uyg.veri && <Yukleniyor metin="Yapay zekâ ürünleri değerlendiriyor…" />}
+      {uyg.veri &&
+        (uzman ? (
+          <Panel baslik="Ayrıntılı tablo">
+            <UygunlukTablosu il={il} profil={profil} ogeler={ogeler} onceki={onceki} egriYenile={yenile} />
+          </Panel>
+        ) : (
+          <UrunKartlari ogeler={ogeler} il={il} profil={profil} onceki={onceki} />
+        ))}
+      <p className="kaynak">
+        Fiyatlar üretici (tarla) fiyatıdır, 2027 sezonu tahminidir. Hesap: TÜİK üretim ve fiyat verisi, Open-Meteo iklim, FAO-56 su
+        ihtiyacı, maliyet çalışmaları ve ülke genelindeki ekim talepleri. Karar sizindir; bu bir öneridir.
+      </p>
     </>
   );
 }
@@ -310,11 +393,13 @@ type Ureticiler = ReturnType<typeof useUretici>;
 function TalepFormu({
   u,
   il,
+  a,
   ogeler,
   bitti,
 }: {
   u: Ureticiler;
   il: string;
+  a: { sulu: number; kuru: number };
   ogeler: UygunlukOgesi[];
   bitti: (onceki: Record<string, number | null>) => void;
 }) {
@@ -340,20 +425,22 @@ function TalepFormu({
     return Number.isFinite(v) && v > 0 ? v : 0;
   };
   const toplam = ogeler.reduce((t, o) => t + sayiOku(miktar[o.urun]), 0);
-  const digerIl = u.aktif.filter((n) => n.il !== il).reduce((t, n) => t + n.dekar, 0);
-  const sinir = Math.max(0, u.arazi - digerIl);
-  const asim = toplam > sinir + 1e-9;
+  // Bu ildeki arazi: sulama isteyen ürünler yalnız sulu araziye sığar
+  const sinir = a.sulu + a.kuru;
+  const suluTalep = ogeler.filter((o) => o.sulama_gerekir).reduce((t, o) => t + sayiOku(miktar[o.urun]), 0);
+  const suluAsim = suluTalep > a.sulu + 1e-9;
+  const asim = toplam > sinir + 1e-9 || suluAsim;
   const secilen = ogeler.filter((o) => sayiOku(miktar[o.urun]) > 0);
   const kaldirilan = Object.values(mevcut).filter((n) => sayiOku(miktar[n.urun]) === 0);
   const degisti =
     secilen.some((o) => sayiOku(miktar[o.urun]) !== (mevcut[o.urun]?.dekar ?? 0)) || kaldirilan.length > 0 || (carpan > 1 && secilen.length > 0);
 
   if (u.parseller.yukleniyor) return <Yukleniyor />;
-  if (u.arazi === 0)
+  if (sinir === 0)
     return (
-      <Panel baslik="Ekim talebi gönder">
+      <Panel baslik={`Ekim talebi gönder · ${il}`}>
         <div className="bos-durum">
-          <p>Talep gönderebilmek için önce arazinizi girmeniz gerekiyor. Talep, arazinizin büyüklüğünü aşamaz.</p>
+          <p>{il} ilinde kayıtlı araziniz yok. Talep gönderebilmek için önce bu ildeki arazinizi girin; talep arazinizi aşamaz.</p>
           <a className="dugme buyuk" href="#/bilgilerim">
             Arazimi ekle
           </a>
@@ -413,8 +500,10 @@ function TalepFormu({
         >
           <div className="arazi-sayaci" aria-live="polite">
             <div>
-              Arazim: <strong>{sayi(sinir)} dönüm</strong>
-              {digerIl > 0 && <span className="kucuk-yazi"> (başka ildeki {sayi(digerIl)} dönüm talep düşüldü)</span>}
+              {il} arazim: <strong>{sayi(sinir)} dönüm</strong>{" "}
+              <span className="kucuk-yazi">
+                (💧 sulu {sayi(a.sulu)} · ☀ kuru {sayi(a.kuru)})
+              </span>
             </div>
             <div className={asim ? "kotu-yazi" : ""}>
               Seçilen: <strong>{sayi(toplam, 1)} dönüm</strong> · Kalan: <strong>{sayi(Math.max(0, sinir - toplam), 1)} dönüm</strong>
@@ -422,7 +511,13 @@ function TalepFormu({
             <div className={`doluluk ${asim ? "tasti" : ""}`}>
               <span style={{ width: `${Math.min(100, (toplam / (sinir || 1)) * 100)}%` }} />
             </div>
-            {asim && <p className="kotu-yazi">Toplam, arazinizden {sayi(toplam - sinir, 1)} dönüm fazla. Lütfen azaltın.</p>}
+            {toplam > sinir + 1e-9 && <p className="kotu-yazi">Toplam, arazinizden {sayi(toplam - sinir, 1)} dönüm fazla. Lütfen azaltın.</p>}
+            {suluAsim && (
+              <p className="kotu-yazi">
+                Sulama isteyen ürünler ({sayi(suluTalep, 1)} dönüm) sulu arazinizi ({sayi(a.sulu)} dönüm) aşıyor. Kuru arazinize buğday, arpa,
+                nohut ya da ayçiçeği gibi yağmurla yetişen ürünler seçin.
+              </p>
+            )}
           </div>
           <ul className="secim-listesi">
             {ogeler.map((o) => {
@@ -433,7 +528,8 @@ function TalepFormu({
                   <div className="secim-ad">
                     <strong>{o.ad}</strong>
                     <span className="kucuk-yazi">
-                      <Rozet sinif={d.sinif}>{d.ad}</Rozet>
+                      <span className={`karar-rozet kucuk ${(KARAR[o.karar] ?? KARAR.bilinmiyor).sinif}`}>{(KARAR[o.karar] ?? KARAR.bilinmiyor).ad}</span>{" "}
+                      {o.sulama_gerekir ? "💧 sulama ister" : "☀ yağmurla yetişir"} · <Rozet sinif={d.sinif}>{d.ad}</Rozet>
                       {o.net_gelir_tl_da != null && ` · net ~${sayi(o.net_gelir_tl_da)} TL/dönüm`}
                       {mevcut[o.urun] && ` · önceki talebiniz ${sayi(mevcut[o.urun]!.dekar)} dönüm`}
                     </span>
@@ -782,7 +878,7 @@ function ParselTablosu({ parseller, sil }: { parseller: ParselCikti[]; sil?: (id
       <thead>
         <tr>
           <th>Arazi adı</th>
-          <th>İlçe</th>
+          <th>İl / ilçe</th>
           <th className="sag">Dönüm</th>
           <th>Sulama</th>
           {sil && <th />}
@@ -792,9 +888,12 @@ function ParselTablosu({ parseller, sil }: { parseller: ParselCikti[]; sil?: (id
         {parseller.map((p) => (
           <tr key={p.id}>
             <td>{p.ad}</td>
-            <td>{p.ilce ?? "—"}</td>
+            <td>
+              {p.il ?? "—"}
+              {p.ilce ? ` / ${p.ilce}` : ""}
+            </td>
             <td className="sag">{sayi(p.dekar, 1)}</td>
-            <td>{p.sulu ? "Sulu" : "Kuru"}</td>
+            <td>{p.sulu ? "💧 Sulu" : "☀ Kuru"}</td>
             {sil && (
               <td className="sag">
                 <SilDugmesi soru={`"${p.ad}" silinsin mi?`} sil={() => sil(p.id)} />
@@ -923,13 +1022,19 @@ function ProfilFormu({ b, p, kaydedildi }: { b: string; p: Profil; kaydedildi: (
 }
 
 function ParselYonetimi({ u }: { u: Ureticiler }) {
-  const [f, setF] = useState({ ad: "", dekar: "", ilce: u.profil.veri?.ilce ?? "", sulu: false });
+  const [f, setF] = useState({ ad: "", dekar: "", il: u.profil.veri?.il ?? "", ilce: u.profil.veri?.ilce ?? "", sulu: false });
   const [hata, setHata] = useState<ApiHatasi | null>(null);
   const ekle = async (e: FormEvent) => {
     e.preventDefault();
     setHata(null);
     try {
-      await api.parselEkle(u.b, { ad: f.ad.trim(), dekar: Number(f.dekar.replace(",", ".")), ilce: f.ilce.trim() || null, sulu: f.sulu });
+      await api.parselEkle(u.b, {
+        ad: f.ad.trim(),
+        dekar: Number(f.dekar.replace(",", ".")),
+        il: f.il || null,
+        ilce: f.ilce.trim() || null,
+        sulu: f.sulu,
+      });
       setF({ ...f, ad: "", dekar: "" });
       u.parseller.yenile();
     } catch (e) {
@@ -951,13 +1056,34 @@ function ParselYonetimi({ u }: { u: Ureticiler }) {
           <input inputMode="decimal" value={f.dekar} onChange={(e) => setF({ ...f, dekar: e.target.value })} required />
         </label>
         <label>
+          Arazinin ili <span className="kucuk-yazi">(ikametinizden farklı olabilir)</span>
+          <select value={f.il} onChange={(e) => setF({ ...f, il: e.target.value })}>
+            {ILLER.map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+        </label>
+        <label>
           İlçe
           <input value={f.ilce} maxLength={60} onChange={(e) => setF({ ...f, ilce: e.target.value })} />
         </label>
-        <label className="onay-kutusu">
-          <input type="checkbox" checked={f.sulu} onChange={(e) => setF({ ...f, sulu: e.target.checked })} />
-          <span>Bu arazi sulanabiliyor (sulu)</span>
-        </label>
+        <fieldset className="arazi-turu-secimi">
+          <legend>Arazi türü</legend>
+          <label className={`tur-kutusu ${f.sulu ? "secili" : ""}`}>
+            <input type="radio" name="tur" checked={f.sulu} onChange={() => setF({ ...f, sulu: true })} />
+            <span>
+              <strong>💧 Sulu</strong>
+              <span className="kucuk-yazi">Kuyu, kanal ya da damla sulama var. Sebze, mısır, patates, pancar ekilebilir.</span>
+            </span>
+          </label>
+          <label className={`tur-kutusu ${!f.sulu ? "secili" : ""}`}>
+            <input type="radio" name="tur" checked={!f.sulu} onChange={() => setF({ ...f, sulu: false })} />
+            <span>
+              <strong>☀ Kuru (yağmura bağlı)</strong>
+              <span className="kucuk-yazi">Sulama yok. Buğday, arpa, nohut, ayçiçeği gibi ürünler önerilir.</span>
+            </span>
+          </label>
+        </fieldset>
         <button className="dugme buyuk">Araziyi ekle</button>
       </form>
     </Panel>

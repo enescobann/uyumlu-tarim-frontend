@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ApiHatasi, api, type DuyuruGirdisi, type TesvikOnerisi } from "../api";
 import { ayAdi, duyuruE, durumE, guvenE, isaretliYuzde, oneriE, sayi, tarih, yuzde } from "../bicim";
-import { CizgiGrafik, HataKutusu, Kutucuk, Rozet, YatayCubuklar, Yukleniyor, useVeri } from "../ortak";
+import { CizgiGrafik, HataKutusu, IstatistikKarti, Rozet, Simge, YatayCubuklar, Yukleniyor, useVeri } from "../ortak";
+
+const DURUM_SIRASI = ["kalabalik", "az", "dengede", "veri_yok"];
 
 /** Komisyon genel bakış: il özeti, teşvik önerileri, ürün bazında yönelim, duyurular */
 export function KomisyonGenel({ belirtec, oturumBitti }: { belirtec: string; oturumBitti: () => void }) {
@@ -39,122 +41,167 @@ export function KomisyonGenel({ belirtec, oturumBitti }: { belirtec: string; otu
     document.getElementById("duyuru-formu")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const tesvikler = tesvik.veri?.ogeler ?? [];
+  const oneriOf = (k: string) => tesvikler.find((t) => t.urun === k);
+  const urunlerSirali = [...(o?.urunler ?? [])].sort(
+    (a, b) => DURUM_SIRASI.indexOf(a.durum) - DURUM_SIRASI.indexOf(b.durum) || Math.abs((b.oran ?? 1) - 1) - Math.abs((a.oran ?? 1) - 1),
+  );
+  const kalabalik = urunlerSirali.filter((g) => g.durum === "kalabalik");
+  const az = urunlerSirali.filter((g) => g.durum === "az");
+  const ulusalYuksek = tesvikler.filter((t) => t.ulusal_uretim_degisimi > 0.05).sort((a, b) => b.ulusal_uretim_degisimi - a.ulusal_uretim_degisimi);
+  const eylemler = tesvikler.filter((t) => t.oneri !== "notr").sort((a, b) => b.oncelik - a.oncelik);
+
   return (
     <>
       <HataKutusu hata={ozet.hata} yenile={ozet.yenile} />
-      {ozet.yukleniyor && !o && <Yukleniyor />}
+      {ozet.yukleniyor && !o && <Yukleniyor metin="İl raporu hazırlanıyor…" />}
 
       {o && (
-        <>
-          <div className="kutucuklar">
-            <Kutucuk ad="Niyet bildiren çiftçi" deger={sayi(o.niyet_bildiren_ciftci)} alt={`ildeki ${sayi(o.il_ciftci_sayisi)} çiftçinin ${yuzde(o.il_katilimi)}'i`} />
-            <Kutucuk ad="Bildirilen alan" deger={`${sayi(o.toplam_niyet_dekar)} da`} />
-            <Kutucuk ad="Uygulamadan" deger={sayi(o.kanallar.uygulama)} />
-            <Kutucuk ad="SMS ile" deger={sayi(o.kanallar.sms)} />
+        <section className="yz-rapor">
+          <div className="yz-ust">
+            <span className="yz-rozet">Yapay zekâ il raporu</span>
+            <span className="kucuk-yazi">{o.sezon} sezonu · üretici talepleri + 19 KODROTA modeli · anlık</span>
           </div>
-          {o.uyarilar.length > 0 && (
-            <div className="uyari-kutusu">
-              {o.uyarilar.map((u) => (
-                <p key={u}>⚠ {u}</p>
+          <h2>
+            {o.il}: {sayi(o.niyet_bildiren_ciftci)} üretici {sayi(o.toplam_niyet_dekar)} dönüm için ekim talebi bildirdi
+          </h2>
+          <ul className="yz-maddeler">
+            {o.il_katilimi != null && (
+              <li>
+                İldeki çiftçilerin <strong>{yuzde(o.il_katilimi)}</strong>'i talep bildirdi
+                {o.il_katilimi >= 0.1 ? "; tahminler güvenilir düzeyde." : "; katılım arttıkça tahminler netleşir."}
+              </li>
+            )}
+            {kalabalik.length > 0 && (
+              <li className="kotu">
+                <strong>Yığılma riski:</strong>{" "}
+                {kalabalik.map((g, i) => (
+                  <span key={g.urun}>
+                    {urunAdi(g.urun)} (geçen yıldan {yuzde((g.oran ?? 1) - 1)} fazla){i < kalabalik.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+                . Aynı ürüne yığılma fiyatı düşürür.
+              </li>
+            )}
+            {az.length > 0 && (
+              <li className="iyi">
+                <strong>Az ekilen ürünler:</strong>{" "}
+                {az.map((g, i) => (
+                  <span key={g.urun}>
+                    {urunAdi(g.urun)} (geçen yıldan {yuzde(1 - (g.oran ?? 1))} az){i < az.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+                . Teşvik için fırsat.
+              </li>
+            )}
+            {ulusalYuksek.length > 0 && (
+              <li>
+                <strong>Ülke genelinde:</strong>{" "}
+                {ulusalYuksek.slice(0, 3).map((t, i) => (
+                  <span key={t.urun}>
+                    {t.ad} üretimi {isaretliYuzde(t.ulusal_uretim_degisimi)}
+                    {i < Math.min(3, ulusalYuksek.length) - 1 ? ", " : ""}
+                  </span>
+                ))}{" "}
+                artış yolunda; bu ürünlerde fiyat baskısı beklenir.
+              </li>
+            )}
+          </ul>
+          {eylemler.length > 0 && (
+            <div className="yz-eylemler">
+              <span className="kucuk-yazi">Önerilen adımlar:</span>
+              {eylemler.slice(0, 4).map((t) => (
+                <button key={t.urun} className={`eylem-dugme ${t.oneri === "caydir" ? "kotu" : "iyi"}`} onClick={() => duyuruTaslagi(t)}>
+                  {t.oneri === "caydir" ? `${t.ad}: yığılma uyarısı yaz` : `${t.ad}: teşvik duyurusu yaz`}
+                </button>
               ))}
             </div>
           )}
-        </>
+        </section>
       )}
 
-      <section className="kart">
-        <div className="kart-baslik">
-          <h2>Teşvik önerileri</h2>
-          <span className="sessiz">uygunluk, ulusal yeterlilik, ildeki yönelim ve su ihtiyacına göre</span>
+      {o && (
+        <div className="istatistikler">
+          <IstatistikKarti vurgulu baslik="Katılım" deger={o.il_katilimi != null ? yuzde(o.il_katilimi) : "—"} alt={`${sayi(o.il_ciftci_sayisi)} çiftçiden ${sayi(o.niyet_bildiren_ciftci)}'i`} simge={Simge.grafik} />
+          <IstatistikKarti baslik="Talep edilen alan" deger={`${sayi(o.toplam_niyet_dekar)} da`} alt={`${o.urunler.length} ürün`} simge={Simge.arazi} />
+          <IstatistikKarti baslik="Yığılma riski" deger={`${kalabalik.length} ürün`} alt={kalabalik.map((g) => urunAdi(g.urun)).join(", ") || "yok"} simge={Simge.cubuk} />
+          <IstatistikKarti baslik="Kanal" deger={`${sayi(o.kanallar.uygulama)} / ${sayi(o.kanallar.sms)}`} alt="uygulama / SMS" simge={Simge.belge} />
         </div>
-        <HataKutusu hata={tesvik.hata} yenile={tesvik.yenile} />
-        {tesvik.yukleniyor && !tesvik.veri && <Yukleniyor />}
-        <div className="tablo-sar">
-          <table className="tablo">
-            <thead>
-              <tr>
-                <th>Ürün</th>
-                <th>Öneri</th>
-                <th className="sag">Katsayı</th>
-                <th className="sag" title="Ülkenin kendine yeterlilik derecesi (100'ün altı = ithalatçı)">Yeterlilik</th>
-                <th>İlde yönelim</th>
-                <th>Gerekçe</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {tesvik.veri?.ogeler.map((t) => (
-                <tr key={t.urun}>
-                  <td>
-                    <strong>{t.ad}</strong>
-                  </td>
-                  <td>
-                    <Rozet sinif={oneriE(t.oneri).sinif}>{oneriE(t.oneri).ad}</Rozet>
-                  </td>
-                  <td className="sag">{sayi(t.uygunluk_katsayisi)}</td>
-                  <td className="sag">{t.yeterlilik_yuzde != null ? `%${sayi(t.yeterlilik_yuzde)}` : "—"}</td>
-                  <td>{t.kalabalik !== "veri_yok" ? durumE(t.kalabalik).ad : <span className="sessiz">niyet yok</span>}</td>
-                  <td className="gerekce">
-                    {t.gerekceler.map((g) => (
-                      <div key={g}>{g}</div>
-                    ))}
-                  </td>
-                  <td>
-                    {t.oneri !== "notr" && (
-                      <button className="dugme ikincil kucuk" onClick={() => duyuruTaslagi(t)}>
-                        Duyuru yaz
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      )}
 
       {o && (
         <section className="kart">
-          <h2>Ürün bazında ekim yönelimi</h2>
-          <div className="tablo-sar">
-            <table className="tablo">
-              <thead>
-                <tr>
-                  <th>Ürün</th>
-                  <th>Durum</th>
-                  <th className="sag">Niyet (çiftçi)</th>
-                  <th className="sag">Niyet (da)</th>
-                  <th className="sag">Geçen yıla göre</th>
-                  <th>Güven</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {o.urunler.map((g) => (
-                  <tr key={g.urun} className={seciliUrun === g.urun ? "secili-satir" : ""}>
-                    <td>
-                      <strong>{urunAdi(g.urun)}</strong>
-                    </td>
-                    <td>
-                      <Rozet sinif={durumE(g.durum).sinif}>{durumE(g.durum).ad}</Rozet>
-                    </td>
-                    <td className="sag">{sayi(g.niyet_ciftci)}</td>
-                    <td className="sag">{sayi(g.niyet_dekar)}</td>
-                    <td className="sag">{g.oran != null ? isaretliYuzde(g.oran - 1) : "—"}</td>
-                    <td>{guvenE(g.guven)}</td>
-                    <td>
-                      <button className="metin-dugme" onClick={() => setSeciliUrun(seciliUrun === g.urun ? null : g.urun)}>
-                        {seciliUrun === g.urun ? "Kapat" : "Ayrıntı"}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="kart-baslik">
+            <h2>Ürün durum panosu</h2>
+            <span className="sessiz">Çubuk: bu yıl tahmini ekim alanı, geçen yıla göre (orta çizgi = geçen yıl kadar)</span>
+          </div>
+          <div className="durum-panosu">
+            {urunlerSirali.map((g) => {
+              const t = oneriOf(g.urun);
+              const oran = g.oran ?? null;
+              const konum = oran == null ? null : Math.max(0, Math.min(100, ((Math.min(oran, 2) - 0.5) / 1.5) * 100));
+              return (
+                <button key={g.urun} className={`durum-karti durum-${g.durum} ${seciliUrun === g.urun ? "secili" : ""}`} onClick={() => setSeciliUrun(seciliUrun === g.urun ? null : g.urun)}>
+                  <div className="durum-karti-ust">
+                    <strong>{urunAdi(g.urun)}</strong>
+                    <Rozet sinif={durumE(g.durum).sinif}>{durumE(g.durum).ad}</Rozet>
+                  </div>
+                  <div className="durum-deger">{oran != null ? `${isaretliYuzde(oran - 1)}` : "veri yok"}</div>
+                  <div className="durum-cubuk" aria-hidden>
+                    <span className="durum-bant" />
+                    <span className="durum-orta" />
+                    {konum != null && <span className="durum-nokta" style={{ left: `${konum}%` }} />}
+                  </div>
+                  <div className="kucuk-yazi">
+                    {g.niyet_ciftci != null ? `${sayi(g.niyet_ciftci)} üretici · ${sayi(g.niyet_dekar)} da` : "henüz yeterli talep yok"}
+                  </div>
+                  {t && t.oneri !== "notr" && <span className={`oneri-cip ${t.oneri === "caydir" ? "kotu" : "iyi"}`}>{oneriE(t.oneri).ad}</span>}
+                </button>
+              );
+            })}
           </div>
           {seciliUrun && <UrunDetayi belirtec={belirtec} urun={seciliUrun} ad={urunAdi(seciliUrun)} />}
         </section>
       )}
+
+      <section className="kart">
+        <div className="kart-baslik">
+          <h2>Model önerileri: ne yapılmalı?</h2>
+          <span className="sessiz">uygunluk, ülkenin kendine yeterliliği, ildeki yönelim ve su ihtiyacına göre</span>
+        </div>
+        <HataKutusu hata={tesvik.hata} yenile={tesvik.yenile} />
+        {tesvik.yukleniyor && !tesvik.veri && <Yukleniyor metin="Modeller ürünleri değerlendiriyor…" />}
+        <div className="oneri-kartlari">
+          {eylemler.map((t) => (
+            <article key={t.urun} className={`oneri-karti ${t.oneri === "caydir" ? "kotu" : "iyi"}`}>
+              <div className="oneri-karti-ust">
+                <strong>{t.ad}</strong>
+                <Rozet sinif={oneriE(t.oneri).sinif}>{oneriE(t.oneri).ad}</Rozet>
+              </div>
+              <ul>
+                {t.gerekceler.map((g) => (
+                  <li key={g}>{g}</li>
+                ))}
+              </ul>
+              <div className="oneri-karti-alt">
+                <span className="kucuk-yazi">
+                  uygunluk {sayi(t.uygunluk_katsayisi)}
+                  {t.yeterlilik_yuzde != null ? ` · ülke yeterliliği %${sayi(t.yeterlilik_yuzde)}` : ""}
+                </span>
+                <button className="dugme ikincil kucuk" onClick={() => duyuruTaslagi(t)}>
+                  Duyuru yaz
+                </button>
+              </div>
+            </article>
+          ))}
+          {tesvik.veri && eylemler.length === 0 && <p className="sessiz">Şu an öne çıkan bir eylem yok: ürünlerin hepsi dengede.</p>}
+        </div>
+        {tesvikler.some((t) => t.oneri === "notr") && (
+          <p className="kucuk-yazi">
+            İzlenen (eylem gerektirmeyen): {tesvikler.filter((t) => t.oneri === "notr").map((t) => t.ad).join(", ")}
+          </p>
+        )}
+      </section>
 
       <Duyurular belirtec={belirtec} urunler={urunler.veri?.ogeler ?? []} taslak={taslak} />
     </>

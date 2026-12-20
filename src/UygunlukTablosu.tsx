@@ -1,15 +1,15 @@
 // İl için ürün analiz tablosu: canlı uygunluk katsayısı, bileşenleri, doygunluk eğrisi, fiyat ve gelir.
 // Üretici "Ekim Talebi" sekmesinde ve komisyonun "Üretici Verileri" sekmesinde kullanılır.
 import { Fragment, useState } from "react";
-import { api, type Profil_, type UygunlukOgesi } from "./api";
+import { api, type AraziTuru, type Profil_, type UygunlukOgesi } from "./api";
 import { ayAdi, durumE, isaretliYuzde, katsayiSinifi, PROFILLER, sayi, tl } from "./bicim";
 import { EgriGrafik, Kivilcim } from "./grafikler";
 import { AnahtarDeger, CizgiGrafik, HataKutusu, Rozet, Yukleniyor, useVeri } from "./ortak";
 
 const HAL_URUNLERI = new Set(["domates", "patates", "sogan"]);
 
-export function useUygunluk(il: string, profil: Profil_, yenile = 0) {
-  return useVeri(il ? () => api.uygunluk(il, profil) : null, [il, profil, yenile]);
+export function useUygunluk(il: string, profil: Profil_, yenile = 0, arazi?: AraziTuru) {
+  return useVeri(il ? () => api.uygunluk(il, profil, undefined, arazi) : null, [il, profil, yenile, arazi]);
 }
 
 export function ProfilSecici({ profil, setProfil }: { profil: Profil_; setProfil: (p: Profil_) => void }) {
@@ -177,7 +177,7 @@ function Satir({
   );
 }
 
-function Ayrinti({ o, il, profil, egriYenile }: { o: UygunlukOgesi; il: string; profil: Profil_; egriYenile: number }) {
+export function Ayrinti({ o, il, profil, egriYenile }: { o: UygunlukOgesi; il: string; profil: Profil_; egriYenile: number }) {
   const egri = useVeri(() => api.uygunlukEgrisi(il, o.urun, profil), [il, o.urun, profil, egriYenile]);
   const hal = useVeri(HAL_URUNLERI.has(o.urun) ? () => api.fiyatlar(o.urun) : null, [o.urun]);
   const son = (hal.veri?.ogeler ?? []).slice(-60);
