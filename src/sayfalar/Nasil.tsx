@@ -4,7 +4,7 @@ const ADIMLAR = [
   { ad: "Niyet bildirimi", metin: "Çiftçi ne ekeceğini uygulamadan ya da SMS ile bildirir (ör. PATATES 20). Bağlayıcı değildir." },
   { ad: "Ulusal üretim", metin: "Her ilin ekim alanı değişimi, ilin o üründeki ulusal üretim payıyla tartılıp ülke geneline çevrilir." },
   { ad: "Fiyat beklentisi", metin: "Üretim artınca fiyat düşer. Domateste %1 fazla üretim fiyatı ~%3,5 düşürür (TÜİK 2008–2025)." },
-  { ad: "Uygunluk katsayısı", metin: "Yer uygunluğu (verim, kuraklık riski), net gelir ve su verimi 0–100 arası tek sayıda birleşir." },
+  { ad: "Uygunluk katsayısı", metin: "Toprak-iklim verimi (%45), ülkenin ihtiyacı (%30), ildeki ekim dengesi (%15) ve su tasarrufu (%10) 0–100 arası tek sayıda birleşir. Kazanç puana girmez; zarar riski uyarı olarak gösterilir." },
   { ad: "Karar desteği", metin: "Çiftçi listeyi görür; il komitesi teşvik/caydır önerisi alır; kurumlar ulusal üretim görünümünü satın alır." },
 ];
 

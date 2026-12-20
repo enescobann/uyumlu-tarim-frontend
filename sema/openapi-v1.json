@@ -764,6 +764,68 @@
     "title": "EkimTakvimi",
     "type": "object"
    },
+   "EpostaDogrulama": {
+    "properties": {
+     "eposta": {
+      "examples": [
+       "ayse@ornek.com"
+      ],
+      "maxLength": 254,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "title": "Eposta",
+      "type": "string"
+     },
+     "kod": {
+      "examples": [
+       "123456"
+      ],
+      "pattern": "^[0-9]{6}$",
+      "title": "Kod",
+      "type": "string"
+     }
+    },
+    "required": [
+     "eposta",
+     "kod"
+    ],
+    "title": "EpostaDogrulama",
+    "type": "object"
+   },
+   "EpostaIstegi": {
+    "properties": {
+     "eposta": {
+      "examples": [
+       "ayse@ornek.com"
+      ],
+      "maxLength": 254,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "title": "Eposta",
+      "type": "string"
+     }
+    },
+    "required": [
+     "eposta"
+    ],
+    "title": "EpostaIstegi",
+    "type": "object"
+   },
+   "EpostaKodu": {
+    "properties": {
+     "kod": {
+      "examples": [
+       "123456"
+      ],
+      "pattern": "^[0-9]{6}$",
+      "title": "Kod",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kod"
+    ],
+    "title": "EpostaKodu",
+    "type": "object"
+   },
    "FiyatNoktasi": {
     "properties": {
      "ay": {
@@ -2107,6 +2169,18 @@
    },
    "OturumCevabi": {
     "properties": {
+     "ad_soyad": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Kayıtlı hesapta karşılama için (yalnızca çiftçinin kendisine)",
+      "title": "Ad Soyad"
+     },
      "belirtec": {
       "description": "Sonraki isteklerde başlık: Authorization: Bearer <belirtec>",
       "title": "Belirtec",
@@ -2115,6 +2189,18 @@
      "gecerlilik_bitis": {
       "title": "Gecerlilik Bitis",
       "type": "string"
+     },
+     "niyet_sayisi": {
+      "default": 0,
+      "description": "Bu sezon aktif ekim talebi sayısı",
+      "title": "Niyet Sayisi",
+      "type": "integer"
+     },
+     "parsel_sayisi": {
+      "default": 0,
+      "description": "Hesapta kayıtlı arazi sayısı: hesabın bulunduğunu gösterir",
+      "title": "Parsel Sayisi",
+      "type": "integer"
      },
      "yeni_kayit": {
       "description": "true: profil (il) henüz doldurulmamış",
@@ -2248,7 +2334,7 @@
     "type": "object"
    },
    "Profil": {
-    "description": "Güncellemede yalnızca gönderilen alanlar değişir.",
+    "description": "Güncellemede yalnızca gönderilen alanlar değişir. E-posta burada değiştirilemez (doğrulama gerekir).",
     "properties": {
      "ad_soyad": {
       "anyOf": [
@@ -2265,6 +2351,24 @@
        "Ayşe Yılmaz"
       ],
       "title": "Ad Soyad"
+     },
+     "eposta": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Salt okunur: /ciftci/eposta ile eklenir ve doğrulanır",
+      "title": "Eposta"
+     },
+     "eposta_dogrulandi": {
+      "default": false,
+      "description": "Salt okunur: doğrulanmış e-postayla da giriş yapılabilir",
+      "title": "Eposta Dogrulandi",
+      "type": "boolean"
      },
      "ikamet": {
       "anyOf": [
@@ -3403,7 +3507,8 @@
        "kazanc",
        "kuraklik",
        "su",
-       "veri"
+       "veri",
+       "ihtiyac"
       ],
       "title": "Tur",
       "type": "string"
@@ -3419,6 +3524,30 @@
    },
    "UygunlukBilesenleri": {
     "properties": {
+     "ihtiyac": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ülkenin ihtiyacı: beklenen kendine yeterlilik (yeterlilik × niyetlere göre üretim değişimi) %100'ün altındaysa yüksek, 0-100",
+      "title": "Ihtiyac"
+     },
+     "il_dengesi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İldeki ekim dengesi: geçen yıla göre az ekiliyorsa yüksek, yığılma varsa düşük, 0-100",
+      "title": "Il Dengesi"
+     },
      "karlilik": {
       "anyOf": [
        {
@@ -3430,6 +3559,18 @@
       ],
       "description": "İldeki ürünler arasında net gelir/da sırası, 0-100 (canlı: niyetlere göre fiyat)",
       "title": "Karlilik"
+     },
+     "su_tasarrufu": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İldeki ürünler arasında az sulama suyu isteme sırası, 0-100",
+      "title": "Su Tasarrufu"
      },
      "su_verimi": {
       "anyOf": [
@@ -3612,7 +3753,7 @@
         "type": "null"
        }
       ],
-      "description": "Karar puan eşiğinden farklıysa nedeni (zarar ya da ilde yığılma)",
+      "description": "Karar puan eşiğinden farklıysa nedeni (ör. kuru arazide sulama isteyen ürün)",
       "title": "Karar Notu"
      },
      "katsayi": {
@@ -4150,6 +4291,7 @@
   },
   "/v1/ciftci/dogrula": {
    "post": {
+    "description": "Aynı numarayla her girişte aynı hesap açılır: profil, araziler, talepler ve hasat kayıtları korunur.",
     "operationId": "ciftci_dogrula",
     "requestBody": {
      "content": {
@@ -4234,6 +4376,97 @@
      }
     },
     "summary": "2. adım: kodu doğrula, oturum belirteci al",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/dogrula-eposta": {
+   "post": {
+    "operationId": "ciftci_dogrula_eposta",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EpostaDogrulama"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OturumCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "E-postayla giriş, 2. adım: kodu doğrula",
     "tags": [
      "Çiftçi"
     ]
@@ -4360,6 +4593,199 @@
     ]
    }
   },
+  "/v1/ciftci/eposta": {
+   "post": {
+    "description": "Adres doğrulanana kadar bekler; doğrulanınca e-postayla da giriş yapılabilir. Demo: gerçek e-posta gönderilmez.",
+    "operationId": "ciftci_eposta_ekle",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EpostaIstegi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GirisCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Hesabıma e-posta ekle: doğrulama kodu gönder",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/eposta/dogrula": {
+   "post": {
+    "operationId": "ciftci_eposta_dogrula",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EpostaKodu"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Profil"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "E-postamı doğrula",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
   "/v1/ciftci/giris": {
    "post": {
     "operationId": "ciftci_giris",
@@ -4446,6 +4872,98 @@
      }
     },
     "summary": "1. adım: telefona doğrulama kodu gönder",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/giris-eposta": {
+   "post": {
+    "description": "Kayıtlı ve doğrulanmış e-posta yoksa da aynı cevap döner (hangi adreslerin kayıtlı olduğu sızdırılmaz).\nDemo: gerçek e-posta gönderilmez, kod geliştirme modunda cevapta döner.",
+    "operationId": "ciftci_giris_eposta",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EpostaIstegi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GirisCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "E-postayla giriş, 1. adım: doğrulanmış e-postaya kod gönder",
     "tags": [
      "Çiftçi"
     ]
@@ -8499,13 +9017,13 @@
       }
      },
      {
-      "description": "dengeli, ekonomi ya da su",
+      "description": "dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla)",
       "in": "query",
       "name": "profil",
       "required": false,
       "schema": {
        "default": "dengeli",
-       "description": "dengeli, ekonomi ya da su",
+       "description": "dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla)",
        "enum": [
         "dengeli",
         "ekonomi",
@@ -8671,13 +9189,13 @@
       }
      },
      {
-      "description": "dengeli, ekonomi ya da su",
+      "description": "dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla)",
       "in": "query",
       "name": "profil",
       "required": false,
       "schema": {
        "default": "dengeli",
-       "description": "dengeli, ekonomi ya da su",
+       "description": "dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla)",
        "enum": [
         "dengeli",
         "ekonomi",

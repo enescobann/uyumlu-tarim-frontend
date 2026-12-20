@@ -18,6 +18,13 @@ const SEVIYE_SIMGE: Record<string, string> = { risk: "!", dikkat: "!", iyi: "✓
 const toprak = (x: number | null | undefined) =>
   x == null ? { deger: "Bilinmiyor", sinif: "" } : x >= 67 ? { deger: "İyi", sinif: "iyi" } : x >= 34 ? { deger: "Orta", sinif: "orta" } : { deger: "Zayıf", sinif: "kotu" };
 
+function ihtiyac(x: number | null | undefined) {
+  if (x == null) return { deger: "Bilinmiyor", alt: undefined, sinif: "" };
+  if (x >= 67) return { deger: "Açık var", alt: "ülke yeterince üretmiyor", sinif: "iyi" };
+  if (x >= 34) return { deger: "Yeterli", alt: "ihtiyaç kadar üretiliyor", sinif: "" };
+  return { deger: "Fazla üretiliyor", alt: "ihtiyacın üzerinde", sinif: "kotu" };
+}
+
 function talep(o: UygunlukOgesi) {
   if (o.kalabalik === "kalabalik") return { deger: "Çok ekiliyor", alt: "fiyat düşebilir", sinif: "kotu" };
   if (o.kalabalik === "az") return { deger: "Az ekiliyor", alt: "fırsat olabilir", sinif: "iyi" };
@@ -52,15 +59,16 @@ export function UyariSatiri({ u }: { u: Uyari }) {
 }
 
 const BILESEN = [
-  { kod: "yer", ad: "Toprak-iklim", acik: "bölgenizde bu ürünün verimi ve iklim uyumu" },
-  { kod: "karlilik", ad: "Kazanç sırası", acik: "13 ürün içinde dönüm başı net kazançta yeri" },
-  { kod: "su_verimi", ad: "Su başına kazanç", acik: "bir ton suyla kazanılan para, 13 ürün içinde yeri" },
+  { kod: "yer", ad: "Toprak-iklim verimi", pay: "%45", acik: "bu ürün bölgenizde Türkiye'nin öteki bölgelerine göre ne kadar verimli ve kuraklığa dayanıklı" },
+  { kod: "ihtiyac", ad: "Ülkenin ihtiyacı", pay: "%30", acik: "Türkiye bu üründe kendine yetiyor mu; bu yılki ekim talepleriyle açık mı fazla mı oluşuyor" },
+  { kod: "il_dengesi", ad: "İlde ekim dengesi", pay: "%15", acik: "ilinizde bu yıl geçen yıla göre az mı çok mu ekiliyor" },
+  { kod: "su_tasarrufu", ad: "Su tasarrufu", pay: "%10", acik: "ilinizdeki ürünler arasında ne kadar az sulama suyu istiyor" },
 ] as const;
 
 /** Puanın neden yüksek/düşük olduğunu gösterir: puan ürünleri birbiriyle kıyaslar, mutlak "iyi" anlamına gelmez. */
 function PuanNeden({ o }: { o: UygunlukOgesi }) {
   const b = o.bilesenler as Record<string, number | null | undefined>;
-  const degerler = BILESEN.map((x) => ({ ...x, d: b[x.kod] ?? null }));
+  const degerler = BILESEN.map((x) => ({ ...x, d: (x.kod === "yer" && o.profil === "su" ? b.yer_su : b[x.kod]) ?? null }));
   const guclu = degerler.filter((x) => (x.d ?? 0) >= 67).map((x) => x.ad.toLowerCase());
   const zayif = degerler.filter((x) => x.d != null && x.d < 34).map((x) => x.ad.toLowerCase());
   return (
@@ -75,7 +83,9 @@ function PuanNeden({ o }: { o: UygunlukOgesi }) {
       </summary>
       {degerler.map((x) => (
         <div key={x.kod} className="puan-satiri" title={x.acik}>
-          <span>{x.ad}</span>
+          <span>
+            {x.ad} <span className="kucuk-yazi">{o.profil === "dengeli" ? x.pay : ""}</span>
+          </span>
           <span className="puan-cubugu">
             <span style={{ width: `${x.d ?? 0}%` }} />
           </span>
@@ -83,8 +93,8 @@ function PuanNeden({ o }: { o: UygunlukOgesi }) {
         </div>
       ))}
       <p className="kucuk-yazi">
-        Puan, bu üç ölçünün ağırlıklı ortalamasıdır ve ürünleri <strong>birbiriyle kıyaslar</strong>: 100, bu ilde en iyi ürün
-        demektir, kusursuz demek değildir. İldeki yığılma ve zarar riski puana değil karara yansır; uyarılar aşağıda.
+        Puanın amacı gıda arzını dengelemektir: her ürün en verimli yetiştiği yerde, ülkenin ihtiyacı kadar ve bir ilde
+        yığılmadan ekilsin. <strong>Kazanç puana girmez</strong>; zarar riski varsa uyarı olarak gösterilir.
       </p>
     </details>
   );
@@ -115,13 +125,7 @@ function UrunKarti({ o, sira, il, profil, onceki }: { o: UygunlukOgesi; sira: nu
       </header>
       <div className="kart-gostergeler">
         <Gosterge simge="🌱" ad="Toprak ve iklim" deger={t.deger} sinif={t.sinif} alt={o.verim_kg_da ? `dönümde ~${sayi(o.verim_kg_da)} kg` : undefined} />
-        <Gosterge
-          simge="₺"
-          ad="Kazanç (dönüm başı)"
-          deger={o.net_gelir_tl_da == null ? "Hesaplanamadı" : o.net_gelir_tl_da >= 0 ? `~${sayi(Math.round(o.net_gelir_tl_da / 100) * 100)} TL` : "Zarar riski"}
-          sinif={o.net_gelir_tl_da == null ? "" : o.net_gelir_tl_da >= 0 ? "iyi" : "kotu"}
-          alt={`fiyat ~${sayi(o.fiyat_tl_kg.orta, 1)} TL/kg`}
-        />
+        <Gosterge simge="🇹🇷" ad="Ülkenin ihtiyacı" {...ihtiyac(o.bilesenler.ihtiyac)} />
         <Gosterge
           simge="💧"
           ad="Su"
@@ -130,6 +134,15 @@ function UrunKarti({ o, sira, il, profil, onceki }: { o: UygunlukOgesi; sira: nu
           alt={o.sulama_gerekir && o.sulama_ihtiyaci_mm ? `dönüme ~${sayi(o.sulama_ihtiyaci_mm)} ton su` : undefined}
         />
         <Gosterge simge="📈" ad="Bu yıl ilinizde" deger={ta.deger} sinif={ta.sinif} alt={ta.alt} />
+      </div>
+      <div className="kucuk-yazi kazanc-satiri">
+        Tahmini net kazanç:{" "}
+        {o.net_gelir_tl_da == null
+          ? "hesaplanamadı"
+          : o.net_gelir_tl_da >= 0
+            ? `dönüm başı ~${sayi(Math.round(o.net_gelir_tl_da / 100) * 100)} TL`
+            : "zarar riski (destek gerekebilir)"}{" "}
+        · tarla fiyatı ~{sayi(o.fiyat_tl_kg.orta, 1)} TL/kg
       </div>
       <PuanNeden o={o} />
       {uyarilar.length > 0 && (
@@ -171,18 +184,20 @@ export default function UrunKartlari({
 export function YapayZekaOnerisi({ ogeler, il, arazi }: { ogeler: UygunlukOgesi[]; il: string; arazi?: string }) {
   const iyi = ogeler.filter((o) => o.karar === "cok_uygun" || o.karar === "uygun").slice(0, 3);
   const kacin = ogeler.filter((o) => o.kalabalik === "kalabalik" || o.karar === "onerilmez").slice(0, 3);
-  const firsat = ogeler.filter((o) => o.kalabalik === "az" && o.karar !== "onerilmez").slice(0, 2);
+  const firsat = ogeler
+    .filter((o) => (o.bilesenler.ihtiyac ?? 0) >= 67 && o.karar !== "onerilmez" && !iyi.includes(o))
+    .slice(0, 2);
   return (
     <section className="yz-oneri">
       <div className="yz-ust">
         <span className="yz-rozet">Yapay zekâ önerisi</span>
         <span className="kucuk-yazi">
-          19 model · TÜİK üretim ve fiyat verisi · 35 yıllık iklim · ülke genelindeki ekim talepleri
+          19 model · TÜİK üretim ve arz-talep dengesi · 35 yıllık iklim · ülke genelindeki ekim talepleri
         </span>
       </div>
       {iyi.length > 0 ? (
         <p className="yz-metin">
-          {il} {arazi === "sulu" ? "sulu araziniz" : arazi === "kuru" ? "kuru (yağmura bağlı) araziniz" : "araziniz"} için bu yıl en uygun ürünler:{" "}
+          {il} {arazi === "sulu" ? "sulu araziniz" : arazi === "kuru" ? "kuru (yağmura bağlı) araziniz" : "araziniz"} için bu yıl en uygun ürünler (bölgenizde verimli ve ülkenin ihtiyacı olan):{" "}
           {iyi.map((o, i) => (
             <span key={o.urun}>
               <strong>{o.ad}</strong>
@@ -197,12 +212,12 @@ export function YapayZekaOnerisi({ ogeler, il, arazi }: { ogeler: UygunlukOgesi[
       <div className="yz-ipuclari">
         {firsat.length > 0 && (
           <span className="yz-ipucu iyi">
-            Fırsat: {firsat.map((o) => o.ad).join(", ")} ilinizde az ekiliyor
+            Ülkede açık var: {firsat.map((o) => o.ad).join(", ")}
           </span>
         )}
         {kacin.length > 0 && (
           <span className="yz-ipucu kotu">
-            Dikkat: {kacin.map((o) => o.ad).join(", ")} {kacin.some((o) => o.kalabalik === "kalabalik") ? "çok ekiliyor ya da" : ""} uygun değil
+            Kaçının: {kacin.map((o) => o.ad).join(", ")} (fazla üretim, yığılma ya da verim düşük)
           </span>
         )}
       </div>

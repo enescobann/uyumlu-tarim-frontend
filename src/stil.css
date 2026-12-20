@@ -2019,3 +2019,23 @@ code.satir-ici {
   height: 100%;
   background: var(--vurgu-ikincil);
 }
+.giris-yontemi {
+  margin-bottom: 14px;
+}
+.satir-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kazanc-satiri {
+  color: var(--metin-soluk);
+}
+.puan-satiri {
+  grid-template-columns: 170px 1fr 32px;
+}
+.tur-kutusu input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 3px;
+}

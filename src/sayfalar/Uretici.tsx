@@ -75,6 +75,7 @@ const IlYokKutusu = () => (
 // ---------- 1. Ana sayfa ----------
 export function UreticiAnaSayfa() {
   const u = useUretici();
+  const { karsilama } = useAcikOturum();
   const il = u.profil.veri?.il;
   const bolge = useVeri(il ? () => api.bolge(il) : null, [il]);
   const anaArazi = il ? u.ilArazileri[il] : undefined;
@@ -103,6 +104,7 @@ export function UreticiAnaSayfa() {
           )}
         </p>
       </div>
+      {karsilama && <div className="basari-kutusu">{karsilama}</div>}
       {!il && <IlYokKutusu />}
       <div className="istatistikler">
         <IstatistikKarti vurgulu baslik="Kayıtlı arazim" alt={`${u.parseller.veri?.ogeler.length ?? 0} parsel`} deger={`${sayi(u.arazi)} dönüm`} simge={Simge.arazi} href="#/gecmis" />
@@ -130,7 +132,7 @@ export function UreticiAnaSayfa() {
                 <span className={`karar-rozet ${(KARAR[o.karar] ?? KARAR.bilinmiyor).sinif}`}>{(KARAR[o.karar] ?? KARAR.bilinmiyor).ad}</span>
                 <strong>{o.ad}</strong>
                 <span className="kucuk-yazi">
-                  {o.net_gelir_tl_da != null && o.net_gelir_tl_da > 0 ? `dönümde ~${sayi(Math.round(o.net_gelir_tl_da / 100) * 100)} TL net` : "kazanç belirsiz"} ·{" "}
+                  dönümde ~{sayi(o.verim_kg_da)} kg · {(o.bilesenler.ihtiyac ?? 50) >= 67 ? "ülkede açık var" : (o.bilesenler.ihtiyac ?? 50) < 34 ? "ülkede fazla" : "ihtiyaç kadar"} ·{" "}
                   {o.sulama_gerekir ? "sulama ister" : "yağmurla yetişir"}
                 </span>
               </a>
@@ -946,7 +948,10 @@ export function Bilgilerim() {
         </div>
       )}
       <div className="iki-sutun">
-        <ProfilFormu b={u.b} p={u.profil.veri} kaydedildi={() => (u.profil.yenile(), guncelle({ yeniKayit: false }))} />
+        <div>
+          <ProfilFormu b={u.b} p={u.profil.veri} kaydedildi={() => (u.profil.yenile(), guncelle({ yeniKayit: false }))} />
+          <EpostaPaneli b={u.b} p={u.profil.veri} degisti={u.profil.yenile} />
+        </div>
         <ParselYonetimi u={u} />
       </div>
       <Panel baslik="Hesabımı sil">
@@ -1017,6 +1022,73 @@ function ProfilFormu({ b, p, kaydedildi }: { b: string; p: Profil; kaydedildi: (
         </label>
         <button className="dugme buyuk">Kaydet</button>
       </form>
+    </Panel>
+  );
+}
+
+function EpostaPaneli({ b, p, degisti }: { b: string; p: Profil; degisti: () => void }) {
+  const [eposta, setEposta] = useState(p.eposta ?? "");
+  const [kod, setKod] = useState("");
+  const [bekliyor, setBekliyor] = useState(!!p.eposta && !p.eposta_dogrulandi);
+  const [not, setNot] = useState("");
+  const [hata, setHata] = useState<ApiHatasi | null>(null);
+  const gonder = async (e: FormEvent) => {
+    e.preventDefault();
+    setHata(null);
+    try {
+      const c = await api.epostaEkle(b, eposta);
+      setNot(c.gelistirme_kodu ? `${c.mesaj} Deneme sürümü: e-posta gönderilmedi, kod kendiliğinden yazıldı.` : c.mesaj);
+      setKod(c.gelistirme_kodu ?? "");
+      setBekliyor(true);
+    } catch (e) {
+      setHata(e as ApiHatasi);
+    }
+  };
+  const dogrula = async (e: FormEvent) => {
+    e.preventDefault();
+    setHata(null);
+    try {
+      await api.epostaDogrula(b, kod);
+      setBekliyor(false);
+      setNot("");
+      degisti();
+    } catch (e) {
+      setHata(e as ApiHatasi);
+    }
+  };
+  return (
+    <Panel baslik="E-posta ile giriş">
+      {p.eposta_dogrulandi && !bekliyor ? (
+        <p>
+          <span className="karar-rozet karar-cok">Doğrulandı</span> <strong>{p.eposta}</strong>: bu adresle de giriş yapabilirsiniz.
+        </p>
+      ) : (
+        <p className="kucuk-yazi">E-posta eklerseniz telefonunuz yanınızda olmadığında da hesabınıza girebilirsiniz.</p>
+      )}
+      <HataKutusu hata={hata} />
+      {!bekliyor ? (
+        <form className="form satir-form" onSubmit={gonder}>
+          <label>
+            E-posta adresi
+            <input type="email" value={eposta} maxLength={254} onChange={(e) => setEposta(e.target.value)} required />
+          </label>
+          <button className="dugme">{p.eposta_dogrulandi ? "Değiştir" : "Doğrulama kodu gönder"}</button>
+        </form>
+      ) : (
+        <form className="form satir-form" onSubmit={dogrula}>
+          {not && <p className="bilgi">{not}</p>}
+          <label>
+            {eposta || p.eposta} adresine gelen kod
+            <input inputMode="numeric" value={kod} onChange={(e) => setKod(e.target.value)} required />
+          </label>
+          <div className="dugmeler">
+            <button type="button" className="dugme ikincil" onClick={() => setBekliyor(false)}>
+              Geri
+            </button>
+            <button className="dugme">Doğrula</button>
+          </div>
+        </form>
+      )}
     </Panel>
   );
 }

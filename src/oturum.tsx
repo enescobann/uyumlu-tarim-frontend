@@ -1,4 +1,5 @@
-// Oturum: hesap türü (rol) ve kimlik. Sekme kapanınca silinir (sessionStorage); URL'ye ya da günlüğe yazılmaz.
+// Oturum: hesap türü (rol) ve kimlik. Varsayılan: sekme kapanınca silinir (sessionStorage). Çiftçi "bu cihazda açık
+// kalsın" derse localStorage'da tutulur (sunucudaki oturum 30 gün geçerli). URL'ye ya da günlüğe yazılmaz.
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 
 export type Rol = "uretici" | "komisyon" | "kurumsal";
@@ -10,17 +11,26 @@ export interface Oturum {
   il?: string; // komisyonun ili
   kurum?: string;
   yeniKayit?: boolean;
+  kalici?: boolean; // bu cihazda açık kalsın
+  karsilama?: string; // girişten sonra bir kez gösterilen hesap özeti
 }
 
 const ANAHTAR = "ue_oturum";
 
 function oku(): Oturum | null {
   try {
-    const v = sessionStorage.getItem(ANAHTAR);
+    const v = sessionStorage.getItem(ANAHTAR) ?? localStorage.getItem(ANAHTAR);
     return v ? (JSON.parse(v) as Oturum) : null;
   } catch {
     return null;
   }
+}
+
+function yaz(o: Oturum) {
+  const metin = JSON.stringify({ ...o, karsilama: undefined });
+  sessionStorage.setItem(ANAHTAR, metin);
+  if (o.kalici) localStorage.setItem(ANAHTAR, metin);
+  else localStorage.removeItem(ANAHTAR);
 }
 
 interface Baglam {
@@ -34,12 +44,13 @@ const OturumBaglami = createContext<Baglam>({ oturum: null, ac: () => {}, kapat:
 export function OturumSaglayici({ children }: { children: ReactNode }) {
   const [oturum, setOturum] = useState<Oturum | null>(oku);
   const ac = useCallback((o: Oturum) => {
-    sessionStorage.setItem(ANAHTAR, JSON.stringify(o));
+    yaz(o);
     setOturum(o);
     window.location.hash = "#/";
   }, []);
   const kapat = useCallback(() => {
     sessionStorage.removeItem(ANAHTAR);
+    localStorage.removeItem(ANAHTAR);
     setOturum(null);
     window.location.hash = "#/";
   }, []);
@@ -47,7 +58,7 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
     setOturum((o) => {
       if (!o) return o;
       const y = { ...o, ...p };
-      sessionStorage.setItem(ANAHTAR, JSON.stringify(y));
+      yaz(y);
       return y;
     });
   }, []);

@@ -62,7 +62,7 @@ const TICARI: UcNokta[] = [
 const ACIK: UcNokta[] = [
   { yol: "/urunler", parametreler: "—", aciklama: "Ürün kodları ve adları (urun parametresine bu kodlar yazılır).", donen: "ogeler[]: kod, ad", anahtar: false },
   { yol: "/iller", parametreler: "—", aciklama: "Verisi olan iller.", donen: "ogeler[]: il adı", anahtar: false },
-  { yol: "/uygunluk", parametreler: "il, profil (dengeli / ekonomi / su)", aciklama: "İldeki ürünlerin uygunluk katsayısı (0–100) ve bileşenleri.", donen: "ogeler[]: urun, katsayi, bilesenler, fiyat_tl_kg, net_gelir_tl_da, kalabalik, uyarilar …", anahtar: false },
+  { yol: "/uygunluk", parametreler: "il, profil (dengeli / su / ekonomi), arazi (sulu / kuru)", aciklama: "İldeki ürünlerin uygunluk puanı (0–100): toprak-iklim verimi, ülkenin ihtiyacı, ildeki denge, su tasarrufu.", donen: "ogeler[]: urun, katsayi, karar, bilesenler, sulama_gerekir, kalabalik, uyari_ayrintilari …", anahtar: false },
   { yol: "/uygunluk/egri", parametreler: "il, urun, profil", aciklama: "Doygunluk eğrisi: ülke genelinde ekim alanı %70–130 olursa katsayı ve fiyat.", donen: "noktalar[]: oran, katsayi, fiyat_tl_kg", anahtar: false },
   { yol: "/gosterge", parametreler: "il, urun", aciklama: "İlde bu ürünün kalabalık göstergesi.", donen: "durum, oran, tahmini_dekar, baz_dekar, guven", anahtar: false },
   { yol: "/bolge", parametreler: "il", aciklama: "İlin bölgesi, aylık iklim (yağış, sıcaklık), tarım alanı, ürün verimleri.", donen: "bolge, iklim, tarim_alani, urunler[]", anahtar: false },

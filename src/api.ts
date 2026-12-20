@@ -126,9 +126,16 @@ export const api = {
     istek<{ mesaj: string; gelistirme_kodu?: string | null }>("/v1/ciftci/giris", { yontem: "POST", govde: { telefon } }),
   ciftciDogrula: (telefon: string, kod: string) =>
     istek<OturumCevabi>("/v1/ciftci/dogrula", { yontem: "POST", govde: { telefon, kod } }),
+  ciftciGirisEposta: (eposta: string) =>
+    istek<{ mesaj: string; gelistirme_kodu?: string | null }>("/v1/ciftci/giris-eposta", { yontem: "POST", govde: { eposta } }),
+  ciftciDogrulaEposta: (eposta: string, kod: string) =>
+    istek<OturumCevabi>("/v1/ciftci/dogrula-eposta", { yontem: "POST", govde: { eposta, kod } }),
+  epostaEkle: (b: string, eposta: string) =>
+    istek<{ mesaj: string; gelistirme_kodu?: string | null }>("/v1/ciftci/eposta", { yontem: "POST", govde: { eposta }, belirtec: b }),
+  epostaDogrula: (b: string, kod: string) => istek<Profil>("/v1/ciftci/eposta/dogrula", { yontem: "POST", govde: { kod }, belirtec: b }),
   ciftciCikis: (b: string) => istek<unknown>("/v1/ciftci/cikis", { yontem: "POST", belirtec: b }),
   profil: (b: string) => istek<Profil>("/v1/ciftci/profil", { belirtec: b }),
-  profilGuncelle: (b: string, govde: Profil) => istek<Profil>("/v1/ciftci/profil", { yontem: "PUT", govde, belirtec: b }),
+  profilGuncelle: (b: string, govde: Partial<Profil>) => istek<Profil>("/v1/ciftci/profil", { yontem: "PUT", govde, belirtec: b }),
   niyetler: (b: string) => istek<Sayfa<NiyetCikti>>("/v1/ciftci/niyetler", { belirtec: b }),
   niyetEkle: (b: string, govde: NiyetGirdisi) =>
     istek<NiyetSonucu>("/v1/ciftci/niyetler", { yontem: "POST", govde, belirtec: b }),

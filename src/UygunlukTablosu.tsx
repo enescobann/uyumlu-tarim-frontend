@@ -56,7 +56,7 @@ export default function UygunlukTablosu({
               Uygunluk katsayısı
             </th>
             <th title="Ülkede bu ürünü ekenler arttıkça katsayı nasıl değişir (nokta: bugün)">Doygunluk eğrisi</th>
-            <th title="Yer uygunluğu / Kârlılık / Su verimi (her biri 0–100)">Yer · Kâr · Su</th>
+            <th title="Toprak-iklim verimi / Ülkenin ihtiyacı / İlde ekim dengesi / Su tasarrufu (her biri 0–100)">Verim · İhtiyaç · Denge · Su</th>
             <th className="sag">Verim (kg/dönüm)</th>
             <th className="sag">Tarla fiyatı (TL/kg)</th>
             <th className="sag">Net gelir (TL/dönüm)</th>
@@ -135,10 +135,11 @@ function Satir({
       <td data-etiket="Doygunluk eğrisi">
         <Kivilcim e={egri.veri} />
       </td>
-      <td data-etiket="Yer · Kâr · Su" className="bilesen-hucre">
+      <td data-etiket="Verim · İhtiyaç · Denge · Su" className="bilesen-hucre">
         <span className={katsayiSinifi(yer)}>{sayi(yer)}</span>
-        <span className={katsayiSinifi(o.bilesenler.karlilik)}>{sayi(o.bilesenler.karlilik)}</span>
-        <span className={katsayiSinifi(o.bilesenler.su_verimi)}>{sayi(o.bilesenler.su_verimi)}</span>
+        <span className={katsayiSinifi(o.bilesenler.ihtiyac)}>{sayi(o.bilesenler.ihtiyac)}</span>
+        <span className={katsayiSinifi(o.bilesenler.il_dengesi)}>{sayi(o.bilesenler.il_dengesi)}</span>
+        <span className={katsayiSinifi(o.bilesenler.su_tasarrufu)}>{sayi(o.bilesenler.su_tasarrufu)}</span>
       </td>
       <td data-etiket="Verim (kg/dönüm)" className="sag">
         {sayi(o.verim_kg_da)}

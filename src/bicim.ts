@@ -50,8 +50,7 @@ export const DUYURU_TUR: Record<string, Etiket> = {
 export const duyuruE = (t: string) => DUYURU_TUR[t] ?? bilinmeyen(t);
 
 export const PROFILLER = [
-  { kod: "dengeli", ad: "Dengeli", aciklama: "Toprak-iklim uyumu, kazanç ve su birlikte" },
-  { kod: "ekonomi", ad: "En çok kazanç", aciklama: "Toprak-iklim uyumu ve kazanç; su ikinci planda" },
+  { kod: "dengeli", ad: "Gıda dengesi (önerilen)", aciklama: "Toprak-iklim verimi, ülkenin ihtiyacı, ildeki denge ve su birlikte" },
   { kod: "su", ad: "Su tasarrufu", aciklama: "Az su isteyen ürünler öne çıkar (kurak bölgeler için)" },
 ] as const;
 

@@ -71,8 +71,28 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** 2. adım: kodu doğrula, oturum belirteci al */
+        /**
+         * 2. adım: kodu doğrula, oturum belirteci al
+         * @description Aynı numarayla her girişte aynı hesap açılır: profil, araziler, talepler ve hasat kayıtları korunur.
+         */
         post: operations["ciftci_dogrula"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ciftci/dogrula-eposta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** E-postayla giriş, 2. adım: kodu doğrula */
+        post: operations["ciftci_dogrula_eposta"];
         delete?: never;
         options?: never;
         head?: never;
@@ -96,6 +116,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ciftci/eposta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hesabıma e-posta ekle: doğrulama kodu gönder
+         * @description Adres doğrulanana kadar bekler; doğrulanınca e-postayla da giriş yapılabilir. Demo: gerçek e-posta gönderilmez.
+         */
+        post: operations["ciftci_eposta_ekle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ciftci/eposta/dogrula": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** E-postamı doğrula */
+        post: operations["ciftci_eposta_dogrula"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ciftci/giris": {
         parameters: {
             query?: never;
@@ -107,6 +164,27 @@ export interface paths {
         put?: never;
         /** 1. adım: telefona doğrulama kodu gönder */
         post: operations["ciftci_giris"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ciftci/giris-eposta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * E-postayla giriş, 1. adım: doğrulanmış e-postaya kod gönder
+         * @description Kayıtlı ve doğrulanmış e-posta yoksa da aynı cevap döner (hangi adreslerin kayıtlı olduğu sızdırılmaz).
+         *     Demo: gerçek e-posta gönderilmez, kod geliştirme modunda cevapta döner.
+         */
+        post: operations["ciftci_giris_eposta"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1111,6 +1189,35 @@ export interface components {
             /** Urun */
             urun: string;
         };
+        /** EpostaDogrulama */
+        EpostaDogrulama: {
+            /**
+             * Eposta
+             * @example ayse@ornek.com
+             */
+            eposta: string;
+            /**
+             * Kod
+             * @example 123456
+             */
+            kod: string;
+        };
+        /** EpostaIstegi */
+        EpostaIstegi: {
+            /**
+             * Eposta
+             * @example ayse@ornek.com
+             */
+            eposta: string;
+        };
+        /** EpostaKodu */
+        EpostaKodu: {
+            /**
+             * Kod
+             * @example 123456
+             */
+            kod: string;
+        };
         /** FiyatNoktasi */
         FiyatNoktasi: {
             /**
@@ -1630,12 +1737,29 @@ export interface components {
         /** OturumCevabi */
         OturumCevabi: {
             /**
+             * Ad Soyad
+             * @description Kayıtlı hesapta karşılama için (yalnızca çiftçinin kendisine)
+             */
+            ad_soyad?: string | null;
+            /**
              * Belirtec
              * @description Sonraki isteklerde başlık: Authorization: Bearer <belirtec>
              */
             belirtec: string;
             /** Gecerlilik Bitis */
             gecerlilik_bitis: string;
+            /**
+             * Niyet Sayisi
+             * @description Bu sezon aktif ekim talebi sayısı
+             * @default 0
+             */
+            niyet_sayisi: number;
+            /**
+             * Parsel Sayisi
+             * @description Hesapta kayıtlı arazi sayısı: hesabın bulunduğunu gösterir
+             * @default 0
+             */
+            parsel_sayisi: number;
             /**
              * Yeni Kayit
              * @description true: profil (il) henüz doldurulmamış
@@ -1691,7 +1815,7 @@ export interface components {
         };
         /**
          * Profil
-         * @description Güncellemede yalnızca gönderilen alanlar değişir.
+         * @description Güncellemede yalnızca gönderilen alanlar değişir. E-posta burada değiştirilemez (doğrulama gerekir).
          */
         Profil: {
             /**
@@ -1700,6 +1824,17 @@ export interface components {
              * @example Ayşe Yılmaz
              */
             ad_soyad?: string | null;
+            /**
+             * Eposta
+             * @description Salt okunur: /ciftci/eposta ile eklenir ve doğrulanır
+             */
+            eposta?: string | null;
+            /**
+             * Eposta Dogrulandi
+             * @description Salt okunur: doğrulanmış e-postayla da giriş yapılabilir
+             * @default false
+             */
+            eposta_dogrulandi: boolean;
             /**
              * Ikamet
              * @description İsteğe bağlı köy/mahalle ya da adres; yalnızca çiftçinin kendisine gösterilir
@@ -2124,15 +2259,30 @@ export interface components {
              * Tur
              * @enum {string}
              */
-            tur: "arazi" | "kalabalik" | "firsat" | "piyasa" | "kazanc" | "kuraklik" | "su" | "veri";
+            tur: "arazi" | "kalabalik" | "firsat" | "piyasa" | "kazanc" | "kuraklik" | "su" | "veri" | "ihtiyac";
         };
         /** UygunlukBilesenleri */
         UygunlukBilesenleri: {
+            /**
+             * Ihtiyac
+             * @description Ülkenin ihtiyacı: beklenen kendine yeterlilik (yeterlilik × niyetlere göre üretim değişimi) %100'ün altındaysa yüksek, 0-100
+             */
+            ihtiyac?: number | null;
+            /**
+             * Il Dengesi
+             * @description İldeki ekim dengesi: geçen yıla göre az ekiliyorsa yüksek, yığılma varsa düşük, 0-100
+             */
+            il_dengesi?: number | null;
             /**
              * Karlilik
              * @description İldeki ürünler arasında net gelir/da sırası, 0-100 (canlı: niyetlere göre fiyat)
              */
             karlilik: number | null;
+            /**
+             * Su Tasarrufu
+             * @description İldeki ürünler arasında az sulama suyu isteme sırası, 0-100
+             */
+            su_tasarrufu?: number | null;
             /**
              * Su Verimi
              * @description İldeki ürünler arasında net gelir / sulama suyu (TL/m³) sırası, 0-100
@@ -2215,7 +2365,7 @@ export interface components {
             karar: "cok_uygun" | "uygun" | "az_uygun" | "onerilmez" | "bilinmiyor";
             /**
              * Karar Notu
-             * @description Karar puan eşiğinden farklıysa nedeni (zarar ya da ilde yığılma)
+             * @description Karar puan eşiğinden farklıysa nedeni (ör. kuru arazide sulama isteyen ürün)
              */
             karar_notu?: string | null;
             /**
@@ -2632,6 +2782,84 @@ export interface operations {
             };
         };
     };
+    ciftci_dogrula_eposta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpostaDogrulama"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OturumCevabi"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
     ciftci_duyurularim: {
         parameters: {
             query?: {
@@ -2711,6 +2939,162 @@ export interface operations {
             };
         };
     };
+    ciftci_eposta_ekle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpostaIstegi"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GirisCevabi"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    ciftci_eposta_dogrula: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpostaKodu"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profil"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
     ciftci_giris: {
         parameters: {
             query?: never;
@@ -2721,6 +3105,84 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["GirisIstegi"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GirisCevabi"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    ciftci_giris_eposta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpostaIstegi"];
             };
         };
         responses: {
@@ -5787,7 +6249,7 @@ export interface operations {
         parameters: {
             query: {
                 il: string;
-                /** @description dengeli, ekonomi ya da su */
+                /** @description dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla) */
                 profil?: "dengeli" | "ekonomi" | "su";
                 dekar?: number | null;
                 /** @description sulu ya da kuru: kuru arazide sulama isteyen ürünler önerilmez */
@@ -5870,7 +6332,7 @@ export interface operations {
                 il: string;
                 /** @description /urunler listesindeki kod */
                 urun: string;
-                /** @description dengeli, ekonomi ya da su */
+                /** @description dengeli (gıda dengesi, önerilen), su (su tasarrufu) ya da ekonomi (kazanç sınırlı ağırlıkla) */
                 profil?: "dengeli" | "ekonomi" | "su";
             };
             header?: never;
