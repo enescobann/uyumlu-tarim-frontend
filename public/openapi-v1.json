@@ -1,0 +1,9278 @@
+{
+ "components": {
+  "schemas": {
+   "AlanHatasi": {
+    "properties": {
+     "alan": {
+      "description": "Hatalı alanın adı (iç içe alanlarda noktalı)",
+      "title": "Alan",
+      "type": "string"
+     },
+     "kod": {
+      "title": "Kod",
+      "type": "string"
+     },
+     "konum": {
+      "description": "body, query, path ya da header",
+      "title": "Konum",
+      "type": "string"
+     },
+     "mesaj": {
+      "title": "Mesaj",
+      "type": "string"
+     }
+    },
+    "required": [
+     "alan",
+     "konum",
+     "kod",
+     "mesaj"
+    ],
+    "title": "AlanHatasi",
+    "type": "object"
+   },
+   "Anlik": {
+    "properties": {
+     "aciklama": {
+      "title": "Aciklama",
+      "type": "string"
+     },
+     "baz_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baz Dekar"
+     },
+     "durum": {
+      "description": "İl göstergesi: az / dengede / kalabalik / veri_yok",
+      "title": "Durum",
+      "type": "string"
+     },
+     "fiyat_etkisi": {
+      "description": "Ulusal fiyat değişimi (−0,10 = %10 düşüş)",
+      "title": "Fiyat Etkisi",
+      "type": "number"
+     },
+     "fiyat_orta_tl_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fiyat Orta Tl Kg"
+     },
+     "katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bu ürünün ildeki uygunluk katsayısı (dengeli profil)",
+      "title": "Katsayi"
+     },
+     "niyet_ciftci": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Niyet Ciftci"
+     },
+     "oran": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İlde tahmini alan / geçen yıl",
+      "title": "Oran"
+     },
+     "tahmini_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tahmini Dekar"
+     },
+     "ulusal_uretim_degisimi": {
+      "description": "Niyetlere göre ulusal üretim değişimi (0,05 = %5 artış)",
+      "title": "Ulusal Uretim Degisimi",
+      "type": "number"
+     }
+    },
+    "required": [
+     "durum",
+     "oran",
+     "niyet_ciftci",
+     "tahmini_dekar",
+     "baz_dekar",
+     "katsayi",
+     "ulusal_uretim_degisimi",
+     "fiyat_etkisi",
+     "fiyat_orta_tl_kg",
+     "aciklama"
+    ],
+    "title": "Anlik",
+    "type": "object"
+   },
+   "Aralik": {
+    "properties": {
+     "alt": {
+      "title": "Alt",
+      "type": "number"
+     },
+     "orta": {
+      "title": "Orta",
+      "type": "number"
+     },
+     "ust": {
+      "title": "Ust",
+      "type": "number"
+     }
+    },
+    "required": [
+     "alt",
+     "orta",
+     "ust"
+    ],
+    "title": "Aralik",
+    "type": "object"
+   },
+   "ArzSatiri": {
+    "properties": {
+     "beklenen_uretim_ton": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aralik"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Tahmini alan × referans verim, ±%15 verim belirsizliği"
+     },
+     "durum": {
+      "enum": [
+       "az",
+       "dengede",
+       "kalabalik",
+       "veri_yok"
+      ],
+      "title": "Durum",
+      "type": "string"
+     },
+     "guven": {
+      "enum": [
+       "dusuk",
+       "orta",
+       "yuksek"
+      ],
+      "title": "Guven",
+      "type": "string"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "il_katilimi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Il Katilimi"
+     },
+     "oran": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Tahmini alan / geçen yıl",
+      "title": "Oran"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "tahmini_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tahmini Dekar"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "sezon",
+     "durum",
+     "guven",
+     "il_katilimi",
+     "oran",
+     "tahmini_dekar",
+     "beklenen_uretim_ton"
+    ],
+    "title": "ArzSatiri",
+    "type": "object"
+   },
+   "BolgeBilgisi": {
+    "properties": {
+     "bolge": {
+      "title": "Bolge",
+      "type": "string"
+     },
+     "bolge_kodu": {
+      "title": "Bolge Kodu",
+      "type": "string"
+     },
+     "iklim": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BolgeIklimi"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "tarim_alani": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/IlTarimAlani"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "TÜİK 2025 il tarım alanı (çayır-mera hariç)"
+     },
+     "urunler": {
+      "items": {
+       "$ref": "#/components/schemas/BolgeUrunu"
+      },
+      "title": "Urunler",
+      "type": "array"
+     }
+    },
+    "required": [
+     "il",
+     "bolge_kodu",
+     "bolge",
+     "tarim_alani",
+     "iklim",
+     "urunler"
+    ],
+    "title": "BolgeBilgisi",
+    "type": "object"
+   },
+   "BolgeIklimi": {
+    "properties": {
+     "aylik": {
+      "items": {
+       "$ref": "#/components/schemas/IklimAyi"
+      },
+      "title": "Aylik",
+      "type": "array"
+     },
+     "bolge": {
+      "title": "Bolge",
+      "type": "string"
+     },
+     "bu_yil": {
+      "title": "Bu Yil",
+      "type": "integer"
+     },
+     "bu_yil_son_ay": {
+      "title": "Bu Yil Son Ay",
+      "type": "integer"
+     },
+     "bu_yil_yagis_mm": {
+      "title": "Bu Yil Yagis Mm",
+      "type": "number"
+     },
+     "bu_yil_yagis_sapma": {
+      "title": "Bu Yil Yagis Sapma",
+      "type": "number"
+     },
+     "kaynak": {
+      "title": "Kaynak",
+      "type": "string"
+     },
+     "kuraklik_indeksi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Yağış / buharlaşma; 0,5'in altı yarı kurak",
+      "title": "Kuraklik Indeksi"
+     },
+     "normal_donemi": {
+      "title": "Normal Donemi",
+      "type": "string"
+     },
+     "sicak_gun_normal": {
+      "title": "Sicak Gun Normal",
+      "type": "number"
+     },
+     "son_tam_yil": {
+      "title": "Son Tam Yil",
+      "type": "integer"
+     },
+     "son_yil_t_ort": {
+      "title": "Son Yil T Ort",
+      "type": "number"
+     },
+     "son_yil_yagis_mm": {
+      "title": "Son Yil Yagis Mm",
+      "type": "number"
+     },
+     "son_yil_yagis_sapma": {
+      "description": "Normale göre oran farkı (-0,35 = %35 az)",
+      "title": "Son Yil Yagis Sapma",
+      "type": "number"
+     },
+     "yillik_et0_normal_mm": {
+      "title": "Yillik Et0 Normal Mm",
+      "type": "number"
+     },
+     "yillik_t_ort_normal": {
+      "title": "Yillik T Ort Normal",
+      "type": "number"
+     },
+     "yillik_yagis_normal_mm": {
+      "title": "Yillik Yagis Normal Mm",
+      "type": "number"
+     }
+    },
+    "required": [
+     "bolge",
+     "normal_donemi",
+     "aylik",
+     "yillik_yagis_normal_mm",
+     "yillik_et0_normal_mm",
+     "yillik_t_ort_normal",
+     "sicak_gun_normal",
+     "kuraklik_indeksi",
+     "son_tam_yil",
+     "son_yil_yagis_mm",
+     "son_yil_yagis_sapma",
+     "son_yil_t_ort",
+     "bu_yil",
+     "bu_yil_son_ay",
+     "bu_yil_yagis_mm",
+     "bu_yil_yagis_sapma",
+     "kaynak"
+    ],
+    "title": "BolgeIklimi",
+    "type": "object"
+   },
+   "BolgeUretimi": {
+    "properties": {
+     "bolge": {
+      "title": "Bolge",
+      "type": "string"
+     },
+     "bolge_kodu": {
+      "title": "Bolge Kodu",
+      "type": "string"
+     },
+     "goreli_verim": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Goreli Verim"
+     },
+     "kurak_yil_kaybi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kurak Yil Kaybi"
+     },
+     "uretim_payi": {
+      "description": "Bölgenin ulusal üretimdeki payı (son yıl, 0-1)",
+      "title": "Uretim Payi",
+      "type": "number"
+     },
+     "verim_kg_da": {
+      "description": "2020-2025 ortalama verim",
+      "title": "Verim Kg Da",
+      "type": "number"
+     }
+    },
+    "required": [
+     "bolge_kodu",
+     "bolge",
+     "uretim_payi",
+     "verim_kg_da",
+     "goreli_verim",
+     "kurak_yil_kaybi"
+    ],
+    "title": "BolgeUretimi",
+    "type": "object"
+   },
+   "BolgeUrunu": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "bolge_uretim_payi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bölgenin ulusal üretimdeki payı",
+      "title": "Bolge Uretim Payi"
+     },
+     "il_tahmini_alan_da": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İlde tahmini ekim alanı (bölge alanı × il payı)",
+      "title": "Il Tahmini Alan Da"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "verim_kg_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verim Kg Da"
+     }
+    },
+    "required": [
+     "urun",
+     "ad",
+     "bolge_uretim_payi",
+     "il_tahmini_alan_da",
+     "verim_kg_da"
+    ],
+    "title": "BolgeUrunu",
+    "type": "object"
+   },
+   "DogrulamaIstegi": {
+    "properties": {
+     "kod": {
+      "examples": [
+       "123456"
+      ],
+      "pattern": "^[0-9]{6}$",
+      "title": "Kod",
+      "type": "string"
+     },
+     "telefon": {
+      "examples": [
+       "0555 123 45 67"
+      ],
+      "maxLength": 20,
+      "minLength": 10,
+      "title": "Telefon",
+      "type": "string"
+     }
+    },
+    "required": [
+     "telefon",
+     "kod"
+    ],
+    "title": "DogrulamaIstegi",
+    "type": "object"
+   },
+   "Duyuru": {
+    "properties": {
+     "baslik": {
+      "title": "Baslik",
+      "type": "string"
+     },
+     "bitis": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bitis"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "kurum": {
+      "title": "Kurum",
+      "type": "string"
+     },
+     "metin": {
+      "title": "Metin",
+      "type": "string"
+     },
+     "olusturma": {
+      "title": "Olusturma",
+      "type": "string"
+     },
+     "tur": {
+      "title": "Tur",
+      "type": "string"
+     },
+     "urun": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Urun"
+     }
+    },
+    "required": [
+     "id",
+     "il",
+     "urun",
+     "tur",
+     "baslik",
+     "metin",
+     "kurum",
+     "olusturma",
+     "bitis"
+    ],
+    "title": "Duyuru",
+    "type": "object"
+   },
+   "DuyuruGirdisi": {
+    "properties": {
+     "baslik": {
+      "examples": [
+       "Patates bu yıl kalabalık"
+      ],
+      "maxLength": 120,
+      "minLength": 3,
+      "title": "Baslik",
+      "type": "string"
+     },
+     "gecerlilik_gun": {
+      "anyOf": [
+       {
+        "maximum": 365.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gecerlilik Gun"
+     },
+     "metin": {
+      "examples": [
+       "Niyetler geçen yılın %30 üstünde. Nohut ekenlere il müdürlüğü tohum desteği veriyor."
+      ],
+      "maxLength": 1000,
+      "minLength": 3,
+      "title": "Metin",
+      "type": "string"
+     },
+     "tur": {
+      "default": "bilgi",
+      "enum": [
+       "bilgi",
+       "uyari",
+       "tesvik"
+      ],
+      "title": "Tur",
+      "type": "string"
+     },
+     "urun": {
+      "anyOf": [
+       {
+        "description": "/urunler listesindeki kod",
+        "examples": [
+         "patates"
+        ],
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Urun"
+     }
+    },
+    "required": [
+     "baslik",
+     "metin"
+    ],
+    "title": "DuyuruGirdisi",
+    "type": "object"
+   },
+   "EgriNoktasi": {
+    "properties": {
+     "fiyat_tl_kg": {
+      "description": "Beklenen üretici fiyatı (orta)",
+      "title": "Fiyat Tl Kg",
+      "type": "number"
+     },
+     "katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Katsayi"
+     },
+     "net_gelir_tl_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Net Gelir Tl Da"
+     },
+     "ulusal_alan_orani": {
+      "description": "Ülke genelinde ekim alanı / geçen yıl (1.0 = değişmez)",
+      "title": "Ulusal Alan Orani",
+      "type": "number"
+     }
+    },
+    "required": [
+     "ulusal_alan_orani",
+     "katsayi",
+     "fiyat_tl_kg",
+     "net_gelir_tl_da"
+    ],
+    "title": "EgriNoktasi",
+    "type": "object"
+   },
+   "EkimTakvimi": {
+    "properties": {
+     "aylara_gore_pay": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Ekim ayı → niyet alanındaki payı (0-1)",
+      "title": "Aylara Gore Pay",
+      "type": "object"
+     },
+     "diger_pay": {
+      "description": "Ekim ayı belirtilmeyen ya da çiftçi sayısı az olduğu için ayrı gösterilmeyen pay",
+      "title": "Diger Pay",
+      "type": "number"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "sezon",
+     "aylara_gore_pay",
+     "diger_pay"
+    ],
+    "title": "EkimTakvimi",
+    "type": "object"
+   },
+   "FiyatNoktasi": {
+    "properties": {
+     "ay": {
+      "description": "YYYY-AA",
+      "title": "Ay",
+      "type": "string"
+     },
+     "goreli": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ürün fiyatı / o günkü hal medyanı (enflasyondan arınmış)",
+      "title": "Goreli"
+     },
+     "tl_kg": {
+      "description": "Nominal hal fiyatı",
+      "title": "Tl Kg",
+      "type": "number"
+     }
+    },
+    "required": [
+     "ay",
+     "tl_kg",
+     "goreli"
+    ],
+    "title": "FiyatNoktasi",
+    "type": "object"
+   },
+   "GirisCevabi": {
+    "properties": {
+     "gelistirme_kodu": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Yalnızca geliştirme modunda; canlıda SMS ile gider",
+      "title": "Gelistirme Kodu"
+     },
+     "mesaj": {
+      "title": "Mesaj",
+      "type": "string"
+     }
+    },
+    "required": [
+     "mesaj"
+    ],
+    "title": "GirisCevabi",
+    "type": "object"
+   },
+   "GirisIstegi": {
+    "properties": {
+     "telefon": {
+      "examples": [
+       "0555 123 45 67"
+      ],
+      "maxLength": 20,
+      "minLength": 10,
+      "title": "Telefon",
+      "type": "string"
+     }
+    },
+    "required": [
+     "telefon"
+    ],
+    "title": "GirisIstegi",
+    "type": "object"
+   },
+   "Gosterge": {
+    "properties": {
+     "aciklama": {
+      "title": "Aciklama",
+      "type": "string"
+     },
+     "baz_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Geçen yılın ekim alanı",
+      "title": "Baz Dekar"
+     },
+     "baz_kaynagi": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baz Kaynagi"
+     },
+     "durum": {
+      "enum": [
+       "az",
+       "dengede",
+       "kalabalik",
+       "veri_yok"
+      ],
+      "title": "Durum",
+      "type": "string"
+     },
+     "gizli": {
+      "description": "Çiftçi sayısı anonimlik sınırının altında (hiç niyet olmaması dahil): sayılar gösterilmez",
+      "title": "Gizli",
+      "type": "boolean"
+     },
+     "guven": {
+      "enum": [
+       "dusuk",
+       "orta",
+       "yuksek"
+      ],
+      "title": "Guven",
+      "type": "string"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "il_katilimi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İlde niyet bildiren çiftçi / ildeki çiftçi (0-1)",
+      "title": "Il Katilimi"
+     },
+     "niyet_ciftci": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bu ürüne niyet bildiren çiftçi",
+      "title": "Niyet Ciftci"
+     },
+     "niyet_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bildirilen toplam alan",
+      "title": "Niyet Dekar"
+     },
+     "oran": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Tahmini alan / geçen yılın alanı (1.0 = aynı)",
+      "title": "Oran"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "sinirlanan_bildirim": {
+      "description": "Tahminde üst sınırla sayılan olağan dışı büyük bildirim sayısı",
+      "title": "Sinirlanan Bildirim",
+      "type": "integer"
+     },
+     "tahmini_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bildirilen alan (büyük bildirimler sınırlanarak) / il katılımı",
+      "title": "Tahmini Dekar"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "sezon",
+     "durum",
+     "guven",
+     "aciklama",
+     "gizli",
+     "niyet_ciftci",
+     "niyet_dekar",
+     "sinirlanan_bildirim",
+     "il_katilimi",
+     "tahmini_dekar",
+     "baz_dekar",
+     "baz_kaynagi",
+     "oran"
+    ],
+    "title": "Gosterge",
+    "type": "object"
+   },
+   "GunlukBirikim": {
+    "properties": {
+     "tarih": {
+      "title": "Tarih",
+      "type": "string"
+     },
+     "toplam_dekar": {
+      "title": "Toplam Dekar",
+      "type": "number"
+     },
+     "yeni_dekar": {
+      "description": "Önceki noktadan bu yana eklenen alan",
+      "title": "Yeni Dekar",
+      "type": "number"
+     }
+    },
+    "required": [
+     "tarih",
+     "yeni_dekar",
+     "toplam_dekar"
+    ],
+    "title": "GunlukBirikim",
+    "type": "object"
+   },
+   "HasatCikti": {
+    "properties": {
+     "dekar": {
+      "title": "Dekar",
+      "type": "number"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "parsel_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parsel Id"
+     },
+     "satis_fiyati_tl_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Satis Fiyati Tl Kg"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "uretim_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Uretim Kg"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "verim_kg_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verim Kg Da"
+     }
+    },
+    "required": [
+     "id",
+     "sezon",
+     "il",
+     "urun",
+     "dekar",
+     "uretim_kg",
+     "satis_fiyati_tl_kg",
+     "parsel_id",
+     "verim_kg_da"
+    ],
+    "title": "HasatCikti",
+    "type": "object"
+   },
+   "HasatGirdisi": {
+    "properties": {
+     "dekar": {
+      "examples": [
+       25
+      ],
+      "maximum": 20000.0,
+      "minimum": 0.1,
+      "title": "Dekar",
+      "type": "number"
+     },
+     "il": {
+      "anyOf": [
+       {
+        "examples": [
+         "Burdur"
+        ],
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Boşsa profildeki il",
+      "title": "Il"
+     },
+     "parsel_id": {
+      "anyOf": [
+       {
+        "maximum": 2147483647.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parsel Id"
+     },
+     "satis_fiyati_tl_kg": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Satis Fiyati Tl Kg"
+     },
+     "sezon": {
+      "examples": [
+       2026
+      ],
+      "maximum": 2100.0,
+      "minimum": 2000.0,
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "uretim_kg": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Uretim Kg"
+     },
+     "urun": {
+      "description": "/urunler listesindeki kod",
+      "examples": [
+       "patates"
+      ],
+      "maxLength": 32,
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sezon",
+     "urun",
+     "dekar"
+    ],
+    "title": "HasatGirdisi",
+    "type": "object"
+   },
+   "Hata": {
+    "properties": {
+     "alanlar": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/AlanHatasi"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Yalnızca doğrulama hatalarında",
+      "title": "Alanlar"
+     },
+     "kod": {
+      "description": "Kalıcı tanımlayıcı; istemci buna göre dallanır",
+      "examples": [
+       "urun_bilinmiyor"
+      ],
+      "title": "Kod",
+      "type": "string"
+     },
+     "mesaj": {
+      "description": "Kullanıcıya gösterilecek Türkçe ileti; metni değişebilir",
+      "title": "Mesaj",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kod",
+     "mesaj"
+    ],
+    "title": "Hata",
+    "type": "object"
+   },
+   "HataCevabi": {
+    "properties": {
+     "hata": {
+      "$ref": "#/components/schemas/Hata"
+     }
+    },
+    "required": [
+     "hata"
+    ],
+    "title": "HataCevabi",
+    "type": "object"
+   },
+   "IklimAyi": {
+    "properties": {
+     "ay": {
+      "title": "Ay",
+      "type": "integer"
+     },
+     "et0_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Referans buharlaşma-terleme (FAO-56)",
+      "title": "Et0 Mm"
+     },
+     "sicak_gun": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "En yüksek sıcaklığın 32 °C'yi aştığı gün sayısı",
+      "title": "Sicak Gun"
+     },
+     "son_yil_t_ort": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Son Yil T Ort"
+     },
+     "son_yil_yagis_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Son Yil Yagis Mm"
+     },
+     "t_max_ort": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T Max Ort"
+     },
+     "t_ort": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "1991–2020 aylık ortalama sıcaklık (°C)",
+      "title": "T Ort"
+     },
+     "yagis_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "1991–2020 aylık ortalama yağış",
+      "title": "Yagis Mm"
+     }
+    },
+    "required": [
+     "ay",
+     "yagis_mm",
+     "t_ort"
+    ],
+    "title": "IklimAyi",
+    "type": "object"
+   },
+   "IlOzeti": {
+    "properties": {
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "il_ciftci_sayisi": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Katılım oranının paydası",
+      "title": "Il Ciftci Sayisi"
+     },
+     "il_katilimi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Il Katilimi"
+     },
+     "kanallar": {
+      "$ref": "#/components/schemas/KanalDagilimi",
+      "description": "Kanala göre aktif niyet sayısı (gizlenmeyen ürünlerde)"
+     },
+     "niyet_bildiren_ciftci": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Anonimlik sınırının altındaysa boş",
+      "title": "Niyet Bildiren Ciftci"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "toplam_niyet_dekar": {
+      "description": "Yalnızca yeterli çiftçisi olan (gizlenmeyen) ürünlerin toplamı",
+      "title": "Toplam Niyet Dekar",
+      "type": "number"
+     },
+     "urunler": {
+      "items": {
+       "$ref": "#/components/schemas/Gosterge"
+      },
+      "title": "Urunler",
+      "type": "array"
+     },
+     "uyarilar": {
+      "description": "Kalabalık ürünler için hazır metinler",
+      "items": {
+       "type": "string"
+      },
+      "title": "Uyarilar",
+      "type": "array"
+     }
+    },
+    "required": [
+     "il",
+     "sezon",
+     "il_ciftci_sayisi",
+     "niyet_bildiren_ciftci",
+     "il_katilimi",
+     "toplam_niyet_dekar",
+     "kanallar",
+     "uyarilar",
+     "urunler"
+    ],
+    "title": "IlOzeti",
+    "type": "object"
+   },
+   "IlTarimAlani": {
+    "properties": {
+     "ekili_da": {
+      "title": "Ekili Da",
+      "type": "integer"
+     },
+     "meyve_da": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Meyve Da"
+     },
+     "nadas_da": {
+      "title": "Nadas Da",
+      "type": "integer"
+     },
+     "sebze_da": {
+      "title": "Sebze Da",
+      "type": "integer"
+     },
+     "toplam_da": {
+      "title": "Toplam Da",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "toplam_da",
+     "ekili_da",
+     "nadas_da",
+     "sebze_da"
+    ],
+    "title": "IlTarimAlani",
+    "type": "object"
+   },
+   "IlceSatiri": {
+    "properties": {
+     "ciftci": {
+      "title": "Ciftci",
+      "type": "integer"
+     },
+     "dekar": {
+      "title": "Dekar",
+      "type": "number"
+     },
+     "ilce": {
+      "description": "Az çiftçili ilçeler \"Diğer ilçeler\" satırında toplanır",
+      "title": "Ilce",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ilce",
+     "ciftci",
+     "dekar"
+    ],
+    "title": "IlceSatiri",
+    "type": "object"
+   },
+   "KanalDagilimi": {
+    "properties": {
+     "sms": {
+      "default": 0,
+      "title": "Sms",
+      "type": "integer"
+     },
+     "uygulama": {
+      "default": 0,
+      "title": "Uygulama",
+      "type": "integer"
+     }
+    },
+    "title": "KanalDagilimi",
+    "type": "object"
+   },
+   "KomiteGirisi": {
+    "properties": {
+     "kullanici_adi": {
+      "maxLength": 64,
+      "title": "Kullanici Adi",
+      "type": "string"
+     },
+     "sifre": {
+      "maxLength": 128,
+      "title": "Sifre",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kullanici_adi",
+     "sifre"
+    ],
+    "title": "KomiteGirisi",
+    "type": "object"
+   },
+   "KomiteOturumCevabi": {
+    "properties": {
+     "belirtec": {
+      "title": "Belirtec",
+      "type": "string"
+     },
+     "gecerlilik_bitis": {
+      "title": "Gecerlilik Bitis",
+      "type": "string"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "kurum": {
+      "title": "Kurum",
+      "type": "string"
+     }
+    },
+    "required": [
+     "belirtec",
+     "gecerlilik_bitis",
+     "il",
+     "kurum"
+    ],
+    "title": "KomiteOturumCevabi",
+    "type": "object"
+   },
+   "KomiteUyesiCikti": {
+    "properties": {
+     "aktif": {
+      "title": "Aktif",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "kilitli": {
+      "title": "Kilitli",
+      "type": "boolean"
+     },
+     "kullanici_adi": {
+      "title": "Kullanici Adi",
+      "type": "string"
+     },
+     "kurum": {
+      "title": "Kurum",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kullanici_adi",
+     "kurum",
+     "il",
+     "aktif",
+     "kilitli"
+    ],
+    "title": "KomiteUyesiCikti",
+    "type": "object"
+   },
+   "KomiteUyesiGirdisi": {
+    "properties": {
+     "il": {
+      "examples": [
+       "Burdur"
+      ],
+      "maxLength": 64,
+      "title": "Il",
+      "type": "string"
+     },
+     "kullanici_adi": {
+      "examples": [
+       "burdur-il-mudurlugu"
+      ],
+      "maxLength": 64,
+      "minLength": 3,
+      "pattern": "^[a-z0-9._-]+$",
+      "title": "Kullanici Adi",
+      "type": "string"
+     },
+     "kurum": {
+      "examples": [
+       "Burdur İl Tarım ve Orman Müdürlüğü"
+      ],
+      "maxLength": 128,
+      "minLength": 2,
+      "title": "Kurum",
+      "type": "string"
+     },
+     "sifre": {
+      "maxLength": 128,
+      "minLength": 10,
+      "title": "Sifre",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kullanici_adi",
+     "sifre",
+     "kurum",
+     "il"
+    ],
+    "title": "KomiteUyesiGirdisi",
+    "type": "object"
+   },
+   "KomiteUyesiGuncelleme": {
+    "properties": {
+     "aktif": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aktif"
+     },
+     "kilidi_ac": {
+      "default": false,
+      "title": "Kilidi Ac",
+      "type": "boolean"
+     },
+     "yeni_sifre": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "minLength": 10,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yeni Sifre"
+     }
+    },
+    "title": "KomiteUyesiGuncelleme",
+    "type": "object"
+   },
+   "KullanimOzeti": {
+    "properties": {
+     "bugun": {
+      "description": "UTC gününe göre",
+      "title": "Bugun",
+      "type": "integer"
+     },
+     "gunluk_limit": {
+      "title": "Gunluk Limit",
+      "type": "integer"
+     },
+     "musteri": {
+      "title": "Musteri",
+      "type": "string"
+     },
+     "plan": {
+      "title": "Plan",
+      "type": "string"
+     },
+     "son_30_gun": {
+      "title": "Son 30 Gun",
+      "type": "integer"
+     },
+     "uc_noktalara_gore": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Uc Noktalara Gore",
+      "type": "object"
+     }
+    },
+    "required": [
+     "musteri",
+     "plan",
+     "gunluk_limit",
+     "bugun",
+     "son_30_gun",
+     "uc_noktalara_gore"
+    ],
+    "title": "KullanimOzeti",
+    "type": "object"
+   },
+   "MusteriCevabi": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "aktif": {
+      "title": "Aktif",
+      "type": "boolean"
+     },
+     "api_anahtari": {
+      "description": "Yalnızca bir kez gösterilir; saklayın",
+      "title": "Api Anahtari",
+      "type": "string"
+     },
+     "gunluk_limit": {
+      "title": "Gunluk Limit",
+      "type": "integer"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "plan": {
+      "title": "Plan",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "ad",
+     "plan",
+     "gunluk_limit",
+     "aktif",
+     "api_anahtari"
+    ],
+    "title": "MusteriCevabi",
+    "type": "object"
+   },
+   "MusteriCikti": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "aktif": {
+      "title": "Aktif",
+      "type": "boolean"
+     },
+     "gunluk_limit": {
+      "title": "Gunluk Limit",
+      "type": "integer"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "plan": {
+      "title": "Plan",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "ad",
+     "plan",
+     "gunluk_limit",
+     "aktif"
+    ],
+    "title": "MusteriCikti",
+    "type": "object"
+   },
+   "MusteriGirdisi": {
+    "properties": {
+     "ad": {
+      "examples": [
+       "Örnek Cips Fabrikası A.Ş."
+      ],
+      "maxLength": 128,
+      "minLength": 2,
+      "title": "Ad",
+      "type": "string"
+     },
+     "plan": {
+      "default": "deneme",
+      "enum": [
+       "deneme",
+       "standart",
+       "kurumsal"
+      ],
+      "title": "Plan",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ad"
+    ],
+    "title": "MusteriGirdisi",
+    "type": "object"
+   },
+   "NiyetCikti": {
+    "properties": {
+     "dekar": {
+      "title": "Dekar",
+      "type": "number"
+     },
+     "durum": {
+      "title": "Durum",
+      "type": "string"
+     },
+     "ekim_ayi": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ekim Ayi"
+     },
+     "guncelleme": {
+      "title": "Guncelleme",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "ilce": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ilce"
+     },
+     "kanal": {
+      "title": "Kanal",
+      "type": "string"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "sezon",
+     "il",
+     "ilce",
+     "urun",
+     "dekar",
+     "ekim_ayi",
+     "kanal",
+     "durum",
+     "guncelleme"
+    ],
+    "title": "NiyetCikti",
+    "type": "object"
+   },
+   "NiyetGirdisi": {
+    "properties": {
+     "dekar": {
+      "examples": [
+       25
+      ],
+      "maximum": 20000.0,
+      "minimum": 0.1,
+      "title": "Dekar",
+      "type": "number"
+     },
+     "ekim_ayi": {
+      "anyOf": [
+       {
+        "maximum": 12.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ekim Ayi"
+     },
+     "il": {
+      "anyOf": [
+       {
+        "examples": [
+         "Burdur"
+        ],
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Boşsa profildeki il",
+      "title": "Il"
+     },
+     "ilce": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "examples": [
+       "Bucak"
+      ],
+      "title": "Ilce"
+     },
+     "urun": {
+      "description": "/urunler listesindeki kod",
+      "examples": [
+       "patates"
+      ],
+      "maxLength": 32,
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "urun",
+     "dekar"
+    ],
+    "title": "NiyetGirdisi",
+    "type": "object"
+   },
+   "NiyetGuncelleme": {
+    "properties": {
+     "dekar": {
+      "anyOf": [
+       {
+        "examples": [
+         25
+        ],
+        "maximum": 20000.0,
+        "minimum": 0.1,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dekar"
+     },
+     "ekim_ayi": {
+      "anyOf": [
+       {
+        "maximum": 12.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ekim Ayi"
+     },
+     "ilce": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "examples": [
+       "Bucak"
+      ],
+      "title": "Ilce"
+     },
+     "urun": {
+      "anyOf": [
+       {
+        "description": "/urunler listesindeki kod",
+        "examples": [
+         "patates"
+        ],
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Urun"
+     }
+    },
+    "title": "NiyetGuncelleme",
+    "type": "object"
+   },
+   "NiyetSonucu": {
+    "properties": {
+     "niyet": {
+      "$ref": "#/components/schemas/NiyetCikti"
+     },
+     "tahmin": {
+      "$ref": "#/components/schemas/Tahmin"
+     },
+     "yeni": {
+      "description": "false: aynı ürün için önceki niyet güncellendi",
+      "title": "Yeni",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "niyet",
+     "yeni",
+     "tahmin"
+    ],
+    "title": "NiyetSonucu",
+    "type": "object"
+   },
+   "Oneri": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "durum": {
+      "enum": [
+       "az",
+       "dengede",
+       "kalabalik",
+       "veri_yok"
+      ],
+      "title": "Durum",
+      "type": "string"
+     },
+     "guven": {
+      "enum": [
+       "dusuk",
+       "orta",
+       "yuksek"
+      ],
+      "title": "Guven",
+      "type": "string"
+     },
+     "neden": {
+      "title": "Neden",
+      "type": "string"
+     },
+     "oran": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Oran"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "uygunluk_katsayisi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "KODROTA canlı uygunluk katsayısı (0-100, dengeli profil); varsa liste buna göre sıralanır",
+      "title": "Uygunluk Katsayisi"
+     }
+    },
+    "required": [
+     "urun",
+     "ad",
+     "durum",
+     "guven",
+     "oran",
+     "neden"
+    ],
+    "title": "Oneri",
+    "type": "object"
+   },
+   "OturumCevabi": {
+    "properties": {
+     "belirtec": {
+      "description": "Sonraki isteklerde başlık: Authorization: Bearer <belirtec>",
+      "title": "Belirtec",
+      "type": "string"
+     },
+     "gecerlilik_bitis": {
+      "title": "Gecerlilik Bitis",
+      "type": "string"
+     },
+     "yeni_kayit": {
+      "description": "true: profil (il) henüz doldurulmamış",
+      "title": "Yeni Kayit",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "belirtec",
+     "gecerlilik_bitis",
+     "yeni_kayit"
+    ],
+    "title": "OturumCevabi",
+    "type": "object"
+   },
+   "ParselCikti": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "dekar": {
+      "title": "Dekar",
+      "type": "number"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "ilce": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ilce"
+     },
+     "sulu": {
+      "title": "Sulu",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "ad",
+     "ilce",
+     "dekar",
+     "sulu"
+    ],
+    "title": "ParselCikti",
+    "type": "object"
+   },
+   "ParselGirdisi": {
+    "properties": {
+     "ad": {
+      "examples": [
+       "Dere tarlası"
+      ],
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Ad",
+      "type": "string"
+     },
+     "dekar": {
+      "examples": [
+       25
+      ],
+      "maximum": 20000.0,
+      "minimum": 0.1,
+      "title": "Dekar",
+      "type": "number"
+     },
+     "ilce": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "examples": [
+       "Bucak"
+      ],
+      "title": "Ilce"
+     },
+     "sulu": {
+      "default": false,
+      "title": "Sulu",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ad",
+     "dekar"
+    ],
+    "title": "ParselGirdisi",
+    "type": "object"
+   },
+   "Profil": {
+    "description": "Güncellemede yalnızca gönderilen alanlar değişir.",
+    "properties": {
+     "ad_soyad": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İsteğe bağlı; yalnızca çiftçinin kendisine gösterilir",
+      "examples": [
+       "Ayşe Yılmaz"
+      ],
+      "title": "Ad Soyad"
+     },
+     "ikamet": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İsteğe bağlı köy/mahalle ya da adres; yalnızca çiftçinin kendisine gösterilir",
+      "examples": [
+       "Kocapınar köyü"
+      ],
+      "title": "Ikamet"
+     },
+     "il": {
+      "anyOf": [
+       {
+        "examples": [
+         "Burdur"
+        ],
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Il"
+     },
+     "ilce": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "examples": [
+       "Bucak"
+      ],
+      "title": "Ilce"
+     },
+     "veri_paylasim_onayi": {
+      "default": false,
+      "description": "Hasat kayıtlarımın ANONİM toplamlarının ticari raporlarda kullanılmasına onay veriyorum",
+      "title": "Veri Paylasim Onayi",
+      "type": "boolean"
+     }
+    },
+    "title": "Profil",
+    "type": "object"
+   },
+   "Saglik": {
+    "properties": {
+     "durum": {
+      "const": "ok",
+      "title": "Durum",
+      "type": "string"
+     },
+     "fiyat_modeli": {
+      "title": "Fiyat Modeli",
+      "type": "string"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "surum": {
+      "description": "API sürümü",
+      "title": "Surum",
+      "type": "string"
+     },
+     "test_kipi": {
+      "default": false,
+      "description": "Demo/geliştirme modu: /v1/test uç noktaları açık",
+      "title": "Test Kipi",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "durum",
+     "surum",
+     "sezon",
+     "fiyat_modeli"
+    ],
+    "title": "Saglik",
+    "type": "object"
+   },
+   "Sayfa_ArzSatiri_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/ArzSatiri"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[ArzSatiri]",
+    "type": "object"
+   },
+   "Sayfa_Duyuru_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/Duyuru"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[Duyuru]",
+    "type": "object"
+   },
+   "Sayfa_FiyatNoktasi_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/FiyatNoktasi"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[FiyatNoktasi]",
+    "type": "object"
+   },
+   "Sayfa_HasatCikti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/HasatCikti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[HasatCikti]",
+    "type": "object"
+   },
+   "Sayfa_KomiteUyesiCikti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/KomiteUyesiCikti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[KomiteUyesiCikti]",
+    "type": "object"
+   },
+   "Sayfa_MusteriCikti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/MusteriCikti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[MusteriCikti]",
+    "type": "object"
+   },
+   "Sayfa_NiyetCikti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/NiyetCikti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[NiyetCikti]",
+    "type": "object"
+   },
+   "Sayfa_Oneri_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/Oneri"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[Oneri]",
+    "type": "object"
+   },
+   "Sayfa_ParselCikti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/ParselCikti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[ParselCikti]",
+    "type": "object"
+   },
+   "Sayfa_TesvikOnerisi_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/TesvikOnerisi"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[TesvikOnerisi]",
+    "type": "object"
+   },
+   "Sayfa_UrunCikti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/UrunCikti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[UrunCikti]",
+    "type": "object"
+   },
+   "Sayfa_UygunlukOgesi_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/UygunlukOgesi"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[UygunlukOgesi]",
+    "type": "object"
+   },
+   "Sayfa_VerimOzeti_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "$ref": "#/components/schemas/VerimOzeti"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[VerimOzeti]",
+    "type": "object"
+   },
+   "Sayfa_str_": {
+    "properties": {
+     "ogeler": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Ogeler",
+      "type": "array"
+     },
+     "sonraki": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Sonraki sayfa için `imlec` değeri; boşsa liste bitti",
+      "title": "Sonraki"
+     }
+    },
+    "required": [
+     "ogeler"
+    ],
+    "title": "Sayfa[str]",
+    "type": "object"
+   },
+   "SilmeCevabi": {
+    "properties": {
+     "silinen": {
+      "title": "Silinen",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "silinen"
+    ],
+    "title": "SilmeCevabi",
+    "type": "object"
+   },
+   "SmsCevabi": {
+    "properties": {
+     "anlasildi": {
+      "title": "Anlasildi",
+      "type": "boolean"
+     },
+     "cevap": {
+      "description": "Çiftçiye geri gönderilecek SMS metni (en çok 160 karakter, Türkçe harfsiz)",
+      "title": "Cevap",
+      "type": "string"
+     },
+     "niyet_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Niyet Id"
+     }
+    },
+    "required": [
+     "anlasildi",
+     "cevap"
+    ],
+    "title": "SmsCevabi",
+    "type": "object"
+   },
+   "SmsGirdisi": {
+    "properties": {
+     "mesaj": {
+      "examples": [
+       "PATATES 20"
+      ],
+      "maxLength": 320,
+      "title": "Mesaj",
+      "type": "string"
+     },
+     "telefon": {
+      "examples": [
+       "0555 123 45 67"
+      ],
+      "maxLength": 20,
+      "minLength": 10,
+      "title": "Telefon",
+      "type": "string"
+     }
+    },
+    "required": [
+     "telefon",
+     "mesaj"
+    ],
+    "title": "SmsGirdisi",
+    "type": "object"
+   },
+   "Tahmin": {
+    "properties": {
+     "aciklama": {
+      "title": "Aciklama",
+      "type": "string"
+     },
+     "dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dekar"
+     },
+     "fiyat_tl_kg": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aralik"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "gelir_tl": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aralik"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Verilen dekar için brüt gelir; maliyet düşülmemiştir"
+     },
+     "gosterge": {
+      "$ref": "#/components/schemas/Gosterge"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "yontem": {
+      "description": "yedek-model, ml-model:<sürüm> veya yok",
+      "title": "Yontem",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "sezon",
+     "fiyat_tl_kg",
+     "gelir_tl",
+     "dekar",
+     "yontem",
+     "aciklama",
+     "gosterge"
+    ],
+    "title": "Tahmin",
+    "type": "object"
+   },
+   "TestDurumu": {
+    "properties": {
+     "kalemler": {
+      "items": {
+       "$ref": "#/components/schemas/TestOzeti"
+      },
+      "title": "Kalemler",
+      "type": "array"
+     },
+     "toplam_niyet": {
+      "title": "Toplam Niyet",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "toplam_niyet",
+     "kalemler"
+    ],
+    "title": "TestDurumu",
+    "type": "object"
+   },
+   "TestOzeti": {
+    "properties": {
+     "dekar": {
+      "title": "Dekar",
+      "type": "number"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "niyet": {
+      "title": "Niyet",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "niyet",
+     "dekar"
+    ],
+    "title": "TestOzeti",
+    "type": "object"
+   },
+   "TesvikOnerisi": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "gerekceler": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Gerekceler",
+      "type": "array"
+     },
+     "kalabalik": {
+      "enum": [
+       "az",
+       "dengede",
+       "kalabalik",
+       "veri_yok"
+      ],
+      "title": "Kalabalik",
+      "type": "string"
+     },
+     "oncelik": {
+      "description": "0-100; teşvik listesinde sıralama için",
+      "title": "Oncelik",
+      "type": "number"
+     },
+     "oneri": {
+      "description": "tesvik: desteklenmesi önerilir · notr · caydir: ek alan önerilmez",
+      "enum": [
+       "tesvik",
+       "notr",
+       "caydir"
+      ],
+      "title": "Oneri",
+      "type": "string"
+     },
+     "su_profili_katsayisi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Su Profili Katsayisi"
+     },
+     "sulama_ihtiyaci_mm": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sulama Ihtiyaci Mm"
+     },
+     "ulusal_uretim_degisimi": {
+      "title": "Ulusal Uretim Degisimi",
+      "type": "number"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "uygunluk_katsayisi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Uygunluk Katsayisi"
+     },
+     "yeterlilik_yuzde": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ulusal yeterlilik derecesi (üretim / yurt içi kullanım), 2019-2023 ort.",
+      "title": "Yeterlilik Yuzde"
+     }
+    },
+    "required": [
+     "urun",
+     "ad",
+     "oneri",
+     "oncelik",
+     "gerekceler",
+     "uygunluk_katsayisi",
+     "su_profili_katsayisi",
+     "yeterlilik_yuzde",
+     "kalabalik",
+     "ulusal_uretim_degisimi",
+     "sulama_ihtiyaci_mm"
+    ],
+    "title": "TesvikOnerisi",
+    "type": "object"
+   },
+   "TopluNiyetCevabi": {
+    "properties": {
+     "eklenen": {
+      "title": "Eklenen",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "once": {
+      "$ref": "#/components/schemas/Anlik"
+     },
+     "sonra": {
+      "$ref": "#/components/schemas/Anlik"
+     },
+     "test_niyeti_toplam": {
+      "description": "Bu il ve üründe şu an duran test niyetleri",
+      "title": "Test Niyeti Toplam",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "eklenen",
+     "test_niyeti_toplam",
+     "once",
+     "sonra"
+    ],
+    "title": "TopluNiyetCevabi",
+    "type": "object"
+   },
+   "TopluNiyetGirdisi": {
+    "properties": {
+     "carpan": {
+      "description": "Bu niyeti kaç ayrı çiftçi bildirmiş sayılsın",
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Carpan",
+      "type": "integer"
+     },
+     "dekar": {
+      "description": "Her sentetik çiftçinin bildirdiği alan (dekar)",
+      "examples": [
+       25
+      ],
+      "maximum": 20000.0,
+      "minimum": 0.1,
+      "title": "Dekar",
+      "type": "number"
+     },
+     "ekim_ayi": {
+      "anyOf": [
+       {
+        "maximum": 12.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ekim Ayi"
+     },
+     "il": {
+      "examples": [
+       "Burdur"
+      ],
+      "maxLength": 64,
+      "title": "Il",
+      "type": "string"
+     },
+     "urun": {
+      "description": "/urunler listesindeki kod",
+      "examples": [
+       "patates"
+      ],
+      "maxLength": 32,
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "dekar",
+     "carpan"
+    ],
+    "title": "TopluNiyetGirdisi",
+    "type": "object"
+   },
+   "UretimGorunumu": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "alan_ha": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alan Ha"
+     },
+     "bolgeler": {
+      "items": {
+       "$ref": "#/components/schemas/BolgeUretimi"
+      },
+      "title": "Bolgeler",
+      "type": "array"
+     },
+     "esneklik": {
+      "title": "Esneklik",
+      "type": "number"
+     },
+     "fiyat_tl_kg": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aralik"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ulusal fiyat tahmini (2025 TL), doygunluk düzeltmeli"
+     },
+     "geriye_donuk_hata": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Geriye Donuk Hata"
+     },
+     "niyet_duzeltmeli_uretim_t": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Niyet bildirimlerine göre güncellenmiş ulusal üretim (orta)",
+      "title": "Niyet Duzeltmeli Uretim T"
+     },
+     "niyet_kapsami": {
+      "description": "Niyet verisi olan illerin ulusal üretimdeki payı (0-1)",
+      "title": "Niyet Kapsami",
+      "type": "number"
+     },
+     "onceki_yil_kaynagi": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Önceki yıl üretiminin kaynağı ve yılı",
+      "title": "Onceki Yil Kaynagi"
+     },
+     "onceki_yil_t": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Onceki Yil T"
+     },
+     "sezon": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sezon"
+     },
+     "uretim_t": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aralik"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ulusal üretim tahmini (ton); KODROTA birleşik alan × verim trendi modeli"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "verim_t_ha": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verim T Ha"
+     },
+     "yontem": {
+      "title": "Yontem",
+      "type": "string"
+     }
+    },
+    "required": [
+     "urun",
+     "ad",
+     "sezon",
+     "uretim_t",
+     "alan_ha",
+     "verim_t_ha",
+     "onceki_yil_t",
+     "niyet_duzeltmeli_uretim_t",
+     "niyet_kapsami",
+     "fiyat_tl_kg",
+     "esneklik",
+     "yontem",
+     "geriye_donuk_hata",
+     "bolgeler"
+    ],
+    "title": "UretimGorunumu",
+    "type": "object"
+   },
+   "UrunCikti": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "fiyat_verisi_var": {
+      "title": "Fiyat Verisi Var",
+      "type": "boolean"
+     },
+     "kod": {
+      "title": "Kod",
+      "type": "string"
+     },
+     "verim_kaynagi": {
+      "title": "Verim Kaynagi",
+      "type": "string"
+     },
+     "verim_kg_da": {
+      "title": "Verim Kg Da",
+      "type": "number"
+     }
+    },
+    "required": [
+     "kod",
+     "ad",
+     "verim_kg_da",
+     "verim_kaynagi",
+     "fiyat_verisi_var"
+    ],
+    "title": "UrunCikti",
+    "type": "object"
+   },
+   "UrunDetayi": {
+    "properties": {
+     "ekim_aylari": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Ekim ayı → dekar",
+      "title": "Ekim Aylari",
+      "type": "object"
+     },
+     "gosterge": {
+      "$ref": "#/components/schemas/Gosterge"
+     },
+     "gunluk_birikim": {
+      "description": "Son 60 gün; bugün aktif olan niyetlerin ilk bildirim tarihine göre. Az çiftçili günler sonraki noktayla birleştirilir",
+      "items": {
+       "$ref": "#/components/schemas/GunlukBirikim"
+      },
+      "title": "Gunluk Birikim",
+      "type": "array"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "ilceler": {
+      "items": {
+       "$ref": "#/components/schemas/IlceSatiri"
+      },
+      "title": "Ilceler",
+      "type": "array"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "gosterge",
+     "ilceler",
+     "ekim_aylari",
+     "gunluk_birikim"
+    ],
+    "title": "UrunDetayi",
+    "type": "object"
+   },
+   "UygunlukBilesenleri": {
+    "properties": {
+     "karlilik": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İldeki ürünler arasında net gelir/da sırası, 0-100 (canlı: niyetlere göre fiyat)",
+      "title": "Karlilik"
+     },
+     "su_verimi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İldeki ürünler arasında net gelir / sulama suyu (TL/m³) sırası, 0-100",
+      "title": "Su Verimi"
+     },
+     "yer": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ürün içinde bölgeler arası yer skoru (verim potansiyeli − kuraklık riski), 0-100",
+      "title": "Yer"
+     },
+     "yer_su": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Yer skoru, su kıtlığı cezalı (su öncelikli profil), 0-100",
+      "title": "Yer Su"
+     }
+    },
+    "required": [
+     "yer",
+     "yer_su",
+     "karlilik",
+     "su_verimi"
+    ],
+    "title": "UygunlukBilesenleri",
+    "type": "object"
+   },
+   "UygunlukEgrisi": {
+    "description": "Doygunluk eğrisi: bu ürünü ülkede ne kadar çok kişi ekerse ildeki uygunluk katsayısı o kadar düşer.",
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "bugun_katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bugun Katsayi"
+     },
+     "bugun_ulusal_alan_orani": {
+      "description": "Bugünkü niyetlere göre ulusal üretim / geçen yıl",
+      "title": "Bugun Ulusal Alan Orani",
+      "type": "number"
+     },
+     "esneklik": {
+      "description": "Ulusal üretim %1 artınca fiyattaki % değişim",
+      "title": "Esneklik",
+      "type": "number"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "noktalar": {
+      "items": {
+       "$ref": "#/components/schemas/EgriNoktasi"
+      },
+      "title": "Noktalar",
+      "type": "array"
+     },
+     "profil": {
+      "title": "Profil",
+      "type": "string"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "ad",
+     "profil",
+     "esneklik",
+     "bugun_ulusal_alan_orani",
+     "bugun_katsayi",
+     "noktalar"
+    ],
+    "title": "UygunlukEgrisi",
+    "type": "object"
+   },
+   "UygunlukOgesi": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "bilesenler": {
+      "$ref": "#/components/schemas/UygunlukBilesenleri"
+     },
+     "brut_gelir_tl_da": {
+      "title": "Brut Gelir Tl Da",
+      "type": "number"
+     },
+     "eksik_bilesenler": {
+      "description": "Verisi olmadığı için katsayıya girmeyen bileşenler (ağırlıklar yeniden ölçeklenir)",
+      "items": {
+       "type": "string"
+      },
+      "title": "Eksik Bilesenler",
+      "type": "array"
+     },
+     "fiyat_etkisi": {
+      "description": "Doygunluğun fiyata etkisi (−0,10 = %10 düşüş)",
+      "title": "Fiyat Etkisi",
+      "type": "number"
+     },
+     "fiyat_tl_kg": {
+      "$ref": "#/components/schemas/Aralik",
+      "description": "Ulusal fiyat (2025 TL), niyetlere göre doygunluk düzeltmesi uygulanmış"
+     },
+     "goreli_verim": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bölge verimi / ürünü üreten bölgelerin ortalaması",
+      "title": "Goreli Verim"
+     },
+     "kalabalik": {
+      "enum": [
+       "az",
+       "dengede",
+       "kalabalik",
+       "veri_yok"
+      ],
+      "title": "Kalabalik",
+      "type": "string"
+     },
+     "katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Canlı uygunluk katsayısı 0-100 (seçilen profile göre); niyetler geldikçe değişir",
+      "title": "Katsayi"
+     },
+     "kurak_yil_kaybi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "10 yılda bir kurak yılda beklenen verim kaybı (0-1)",
+      "title": "Kurak Yil Kaybi"
+     },
+     "kuraklik_indeksi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Yıllık yağış / potansiyel buharlaşma (<0,5 yarı kurak)",
+      "title": "Kuraklik Indeksi"
+     },
+     "maliyet_tl_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Maliyet Tl Da"
+     },
+     "net_gelir_tl": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "dekar verildiyse toplam net gelir",
+      "title": "Net Gelir Tl"
+     },
+     "net_gelir_tl_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Net Gelir Tl Da"
+     },
+     "niyet_kapsami": {
+      "description": "Niyet verisi olan illerin ulusal üretimdeki payı (0-1)",
+      "title": "Niyet Kapsami",
+      "type": "number"
+     },
+     "profil": {
+      "enum": [
+       "dengeli",
+       "ekonomi",
+       "su"
+      ],
+      "title": "Profil",
+      "type": "string"
+     },
+     "senaryo_fiyat_etkisi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Tüm ülkede ekim alanı bu ildeki gibi değişirse fiyat etkisi",
+      "title": "Senaryo Fiyat Etkisi"
+     },
+     "su_verimi_tl_m3": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Net gelir / sulama suyu",
+      "title": "Su Verimi Tl M3"
+     },
+     "sulama_ihtiyaci_mm": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Net sulama ihtiyacı, 1991-2020 iklim normali (1 mm = 1 m³/da)",
+      "title": "Sulama Ihtiyaci Mm"
+     },
+     "ulusal_uretim_degisimi": {
+      "description": "Niyetlere göre ulusal üretim değişimi (0,05 = %5 artış)",
+      "title": "Ulusal Uretim Degisimi",
+      "type": "number"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "uyarilar": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Uyarilar",
+      "type": "array"
+     },
+     "verim_kg_da": {
+      "description": "Bölgenin 2020-2025 ortalama verimi (TÜİK MEDAS)",
+      "title": "Verim Kg Da",
+      "type": "number"
+     }
+    },
+    "required": [
+     "urun",
+     "ad",
+     "katsayi",
+     "profil",
+     "bilesenler",
+     "eksik_bilesenler",
+     "verim_kg_da",
+     "goreli_verim",
+     "kurak_yil_kaybi",
+     "sulama_ihtiyaci_mm",
+     "kuraklik_indeksi",
+     "fiyat_tl_kg",
+     "brut_gelir_tl_da",
+     "maliyet_tl_da",
+     "net_gelir_tl_da",
+     "su_verimi_tl_m3",
+     "net_gelir_tl",
+     "ulusal_uretim_degisimi",
+     "niyet_kapsami",
+     "fiyat_etkisi",
+     "senaryo_fiyat_etkisi",
+     "kalabalik",
+     "uyarilar"
+    ],
+    "title": "UygunlukOgesi",
+    "type": "object"
+   },
+   "VerimOzeti": {
+    "properties": {
+     "ciftci_sayisi": {
+      "title": "Ciftci Sayisi",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "ortalama_satis_fiyati_tl_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Fiyat giren çiftçi sayısı sınırın altındaysa boş",
+      "title": "Ortalama Satis Fiyati Tl Kg"
+     },
+     "ortalama_verim_kg_da": {
+      "title": "Ortalama Verim Kg Da",
+      "type": "number"
+     },
+     "sezon": {
+      "title": "Sezon",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "sezon",
+     "ciftci_sayisi",
+     "ortalama_verim_kg_da",
+     "ortalama_satis_fiyati_tl_kg"
+    ],
+    "title": "VerimOzeti",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "Komite oturumu": {
+    "scheme": "bearer",
+    "type": "http"
+   },
+   "SMS geçidi anahtarı": {
+    "in": "header",
+    "name": "X-Sms-Anahtari",
+    "type": "apiKey"
+   },
+   "Ticari API anahtarı": {
+    "in": "header",
+    "name": "X-Api-Anahtari",
+    "type": "apiKey"
+   },
+   "Yönetici anahtarı": {
+    "in": "header",
+    "name": "X-Yonetici-Anahtari",
+    "type": "apiKey"
+   },
+   "Çiftçi oturumu": {
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "info": {
+  "description": "Bağlayıcı olmayan ekim niyeti koordinasyonu: çiftçi ekimden önce niyetini bildirir, herkes il ve ürün bazında toplamı görür.\n\n**Akış:** niyet → kalabalık göstergesi → fiyat ve gelir aralığı → alternatif ürün.\n\n**Sürümleme:** v1 içinde yalnızca geriye uyumlu değişiklik yapılır. İstemci, cevaplardaki tanımadığı alanları ve sabit değerleri yok saymalıdır.\n\n**Listeler** `{ogeler, sonraki}` zarfıyla, **hatalar** `{hata: {kod, mesaj}}` biçiminde döner.\n\nKorumalı bölümleri denemek için sağ üstteki **Authorize** düğmesini kullanın.",
+  "title": "Uyumlu Ekim API",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/saglik": {
+   "get": {
+    "description": "Sürümsüzdür: yük dengeleyicilerin ve izleme araçlarının yoklaması içindir.",
+    "operationId": "saglik",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Saglik"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Veritabanına ulaşılamıyor"
+     }
+    },
+    "summary": "Servis ve veritabanı ayakta mı; hangi sezon ve hangi fiyat modeli",
+    "tags": [
+     "Sistem"
+    ]
+   }
+  },
+  "/v1/bolge": {
+   "get": {
+    "description": "Bölge (TR-Düzey 2) iklimi: 1991–2020 aylık normaller, son tam yıl ve bu yılın yağış sapması; ilin TÜİK 2025\ntarım alanı; bölgenin öne çıkan ürünleri (ulusal üretim payına göre).",
+    "operationId": "bolge",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BolgeBilgisi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "İlin bölgesi: iklim normalleri, son yıl durumu, tarım alanı",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/ciftci/cikis": {
+   "post": {
+    "operationId": "ciftci_cikis",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Bu oturumu kapat",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/dogrula": {
+   "post": {
+    "operationId": "ciftci_dogrula",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DogrulamaIstegi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OturumCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "2. adım: kodu doğrula, oturum belirteci al",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/duyurular": {
+   "get": {
+    "operationId": "ciftci_duyurularim",
+    "parameters": [
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_Duyuru_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "İlimin komitesinden duyurular",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/giris": {
+   "post": {
+    "operationId": "ciftci_giris",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GirisIstegi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GirisCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "1. adım: telefona doğrulama kodu gönder",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/hasatlar": {
+   "get": {
+    "operationId": "ciftci_hasatlarim",
+    "parameters": [
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_HasatCikti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Geçmiş sezon kayıtlarım; en yeni önce",
+    "tags": [
+     "Çiftçi"
+    ]
+   },
+   "post": {
+    "operationId": "ciftci_hasat_ekle",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HasatGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HasatCikti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Geçmiş sezonda ne ektim, ne kadar aldım, kaça sattım",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/hasatlar/{hasat_id}": {
+   "delete": {
+    "operationId": "ciftci_hasat_sil",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "hasat_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Hasat Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Hasat kaydını sil",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/hesap": {
+   "delete": {
+    "description": "Profil, parseller, hasat kayıtları, niyetler (SMS ile verilenler dahil) ve oturumlar geri dönüşsüz silinir.",
+    "operationId": "ciftci_hesap_sil",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Hesabımı ve tüm verilerimi sil (KVKK silme hakkı)",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/niyetler": {
+   "get": {
+    "operationId": "ciftci_niyetlerim",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "sezon",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 2100,
+         "minimum": 2000,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sezon"
+      }
+     },
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_NiyetCikti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Niyetlerim (SMS ile verdiklerim dahil); en yeni önce",
+    "tags": [
+     "Çiftçi"
+    ]
+   },
+   "post": {
+    "description": "Aynı il ve ürün için zaten niyetiniz varsa yenisi onun yerine geçer (`yeni: false`). Bağlayıcı değildir.",
+    "operationId": "ciftci_niyet_ekle",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NiyetGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NiyetSonucu"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Ekim niyeti bildir; güncel gösterge ve fiyat aralığı hemen döner",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/niyetler/{niyet_id}": {
+   "delete": {
+    "operationId": "ciftci_niyet_vazgec",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "niyet_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Niyet Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NiyetCikti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Niyetten vazgeç (toplamlardan düşer)",
+    "tags": [
+     "Çiftçi"
+    ]
+   },
+   "patch": {
+    "operationId": "ciftci_niyet_duzelt",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "niyet_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Niyet Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NiyetGuncelleme"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NiyetSonucu"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Niyeti değiştir (ör. alternatif ürüne geç)",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/parseller": {
+   "get": {
+    "operationId": "ciftci_parseller",
+    "parameters": [
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_ParselCikti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Arazilerim",
+    "tags": [
+     "Çiftçi"
+    ]
+   },
+   "post": {
+    "operationId": "ciftci_parsel_ekle",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParselGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParselCikti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Arazi ekle",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/parseller/{parsel_id}": {
+   "delete": {
+    "operationId": "ciftci_parsel_sil",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "parsel_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Parsel Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Araziyi sil",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/ciftci/profil": {
+   "get": {
+    "operationId": "ciftci_profil",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Profil"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Profilim",
+    "tags": [
+     "Çiftçi"
+    ]
+   },
+   "put": {
+    "description": "Gönderilmeyen alanlara dokunulmaz: boş bir istek ili ya da verilmiş onayı silmez.",
+    "operationId": "ciftci_profil_guncelle",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Profil"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Profil"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Çiftçi oturumu": []
+     }
+    ],
+    "summary": "Profili güncelle (yalnızca gönderilen alanlar değişir)",
+    "tags": [
+     "Çiftçi"
+    ]
+   }
+  },
+  "/v1/duyurular": {
+   "get": {
+    "operationId": "duyurular",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "urun",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "description": "/urunler listesindeki kod",
+         "examples": [
+          "patates"
+         ],
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Urun"
+      }
+     },
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_Duyuru_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "İl komitesinin çiftçilere duyuruları (bağlayıcı değil)",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/ekim-takvimi": {
+   "get": {
+    "operationId": "ekim_takvimi",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EkimTakvimi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Niyet alanının ekim aylarına dağılımı",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/fiyatlar/{urun}": {
+   "get": {
+    "operationId": "fiyatlar",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_FiyatNoktasi_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Aylık hal fiyat geçmişi (grafik için)",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/gosterge": {
+   "get": {
+    "operationId": "gosterge",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Gosterge"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Kalabalık göstergesi (il + ürün)",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/iller": {
+   "get": {
+    "operationId": "iller",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_str_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Gösterge hesaplanabilen iller",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/komite/cikis": {
+   "post": {
+    "operationId": "komite_cikis",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Bu oturumu kapat",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/komite/duyurular": {
+   "get": {
+    "operationId": "komite_duyurularim",
+    "parameters": [
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_Duyuru_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "İlimin yayındaki ve süresi geçmiş duyuruları; en yeni önce",
+    "tags": [
+     "Komite paneli"
+    ]
+   },
+   "post": {
+    "operationId": "komite_duyuru_yayimla",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DuyuruGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Duyuru"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Çiftçilere duyuru yayımla (bilgi / uyarı / teşvik); bağlayıcı değildir",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/komite/duyurular/{duyuru_id}": {
+   "delete": {
+    "operationId": "komite_duyuru_kaldir",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "duyuru_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Duyuru Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Duyuruyu yayından kaldır",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/komite/giris": {
+   "post": {
+    "operationId": "komite_giris",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/KomiteGirisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KomiteOturumCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Kullanıcı adı ve şifreyle giriş (12 saatlik oturum)",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/komite/ozet": {
+   "get": {
+    "operationId": "komite_ozet",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/IlOzeti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "İl özeti: tüm ürünlerin göstergesi, katılım, kanallar, uyarılar",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/komite/tesvik-onerileri": {
+   "get": {
+    "description": "Klasik teşvikteki yığılmayı önlemek için: uygunluk katsayısı, ulusal yeterlilik (ithalat bağımlılığı),\nildeki yönelim (niyetler) ve niyetlere göre ulusal fiyat etkisi birleştirilir. Kurallar açıktır\n(bkz. app/services/kodrota.py `tesvik_onerileri`); öneri bağlayıcı değildir, karar komitenindir.",
+    "operationId": "komite_tesvik_onerileri",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_TesvikOnerisi_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "İl için ürün bazında teşvik önerisi (teşvik / nötr / caydır), gerekçeleriyle",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/komite/urunler/{urun}": {
+   "get": {
+    "operationId": "komite_urun_detayi",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UrunDetayi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Ürün detayı: ilçe kırılımı, ekim ayları, günlük birikim",
+    "tags": [
+     "Komite paneli"
+    ]
+   }
+  },
+  "/v1/oneriler": {
+   "get": {
+    "description": "Kalabalık olmayan ürünler; KODROTA modelleri açıksa uygunluk katsayısına (iklim, su, verim, net gelir) göre\nsıralanır. Karar çiftçinindir.",
+    "operationId": "oneriler",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_Oneri_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Aynı ilde kalabalık olmayan alternatif ürünler (uygunluk katsayısına, yoksa en az ekilene göre)",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/sms/gelen": {
+   "post": {
+    "operationId": "sms_gelen_sms",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SmsGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SmsCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "SMS geçidi anahtarı": []
+     }
+    ],
+    "summary": "Gelen SMS'i niyete çevir; çiftçiye gönderilecek cevabı döndür",
+    "tags": [
+     "SMS"
+    ]
+   }
+  },
+  "/v1/tahmin": {
+   "get": {
+    "operationId": "tahmin",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "dekar",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "examples": [
+          25
+         ],
+         "maximum": 20000,
+         "minimum": 0.1,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dekar"
+      }
+     },
+     {
+      "in": "query",
+      "name": "ekim_ayi",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 12,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Ekim Ayi"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Tahmin"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Beklenen fiyat aralığı; dekar verilirse brüt gelir aralığı",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/test/durum": {
+   "get": {
+    "operationId": "durum",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TestDurumu"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Duran test niyetleri (il ve ürün bazında)",
+    "tags": [
+     "Test kipi (yalnız demo)"
+    ]
+   }
+  },
+  "/v1/test/niyetler": {
+   "delete": {
+    "operationId": "sifirla",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "examples": [
+          "Burdur"
+         ],
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Il"
+      }
+     },
+     {
+      "in": "query",
+      "name": "urun",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "description": "/urunler listesindeki kod",
+         "examples": [
+          "patates"
+         ],
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Urun"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SilmeCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Test niyetlerini sil (il ve ürün verilirse yalnız onları)",
+    "tags": [
+     "Test kipi (yalnız demo)"
+    ]
+   }
+  },
+  "/v1/test/toplu-niyet": {
+   "post": {
+    "operationId": "toplu_niyet",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TopluNiyetGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TopluNiyetCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Bir niyeti N ayrı sentetik çiftçi bildirmiş gibi ekle; önce/sonra göstergeyi döndür",
+    "tags": [
+     "Test kipi (yalnız demo)"
+    ]
+   }
+  },
+  "/v1/ticari/arz-tahmini": {
+   "get": {
+    "description": "`il` verilmezse ürünün izlendiği tüm iller döner. Yeterli niyet olmayan iller listede yer almaz.",
+    "operationId": "ticari_arz_tahmini",
+    "parameters": [
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "il",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "examples": [
+          "Burdur"
+         ],
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Il"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_ArzSatiri_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "İl bazında tahmini ekim alanı ve beklenen üretim (ton aralığı)",
+    "tags": [
+     "Ticari API"
+    ]
+   }
+  },
+  "/v1/ticari/ekim-takvimi": {
+   "get": {
+    "operationId": "ticari_ekim_takvimi",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EkimTakvimi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Niyet alanının ekim aylarına dağılımı",
+    "tags": [
+     "Ticari API"
+    ]
+   }
+  },
+  "/v1/ticari/fiyat-gorunumu": {
+   "get": {
+    "operationId": "ticari_fiyat_gorunumu",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Tahmin"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Beklenen fiyat aralığı ve gösterge",
+    "tags": [
+     "Ticari API"
+    ]
+   }
+  },
+  "/v1/ticari/gerceklesen-verim": {
+   "get": {
+    "operationId": "ticari_gerceklesen_verim",
+    "parameters": [
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "il",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "examples": [
+          "Burdur"
+         ],
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Il"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_VerimOzeti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Onay veren çiftçilerin hasat kayıtlarından ortalama verim ve satış fiyatı",
+    "tags": [
+     "Ticari API"
+    ]
+   }
+  },
+  "/v1/ticari/kullanim": {
+   "get": {
+    "operationId": "ticari_kullanim",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KullanimOzeti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "API kullanımım (faturalama için; bu çağrı da sayılır)",
+    "tags": [
+     "Ticari API"
+    ]
+   }
+  },
+  "/v1/ticari/uretim-gorunumu": {
+   "get": {
+    "description": "Fabrikatör, hal ve alıcılar için: gelecek sezonun ulusal üretim aralığı (ton), alan ve verim tahmini,\nniyet bildirimleriyle güncellenmiş üretim, doygunluk düzeltmeli fiyat ve bölgelerin üretim payı/verimi.\nModel tahminidir; geriye dönük hata alanında yazılıdır. Tek tek çiftçi verisi içermez.",
+    "operationId": "ticari_uretim_gorunumu",
+    "parameters": [
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UretimGorunumu"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
+     }
+    ],
+    "summary": "Ulusal üretim ve fiyat tahmini (KODROTA), niyet düzeltmesi ve bölge dağılımı",
+    "tags": [
+     "Ticari API"
+    ]
+   }
+  },
+  "/v1/urunler": {
+   "get": {
+    "operationId": "urunler",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_UrunCikti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Ürün listesi",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/uygunluk": {
+   "get": {
+    "description": "Her ürün için 0-100 arası katsayı ve bileşenleri: yer (bölgenin verim potansiyeli ve kuraklık riski),\nkârlılık (net gelir; fiyat niyetlere göre doygunluk düzeltmeli), su verimi (net gelir / sulama suyu).\nNiyetler geldikçe ulusal üretim tahmini değişir, fiyatı ve katsayı düşer: kalabalık ürünün cazibesi azalır.\nProfiller: `dengeli` (varsayılan), `ekonomi`, `su` (su kıtlığı olan bölgelerde suyu az isteyen ürünler öne çıkar).\nDeğerler bölge (TR-Düzey 2) düzeyindedir; il verisi geldikçe incelecek. Karar çiftçinindir.",
+    "operationId": "uygunluk",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "dengeli, ekonomi ya da su",
+      "in": "query",
+      "name": "profil",
+      "required": false,
+      "schema": {
+       "default": "dengeli",
+       "description": "dengeli, ekonomi ya da su",
+       "enum": [
+        "dengeli",
+        "ekonomi",
+        "su"
+       ],
+       "title": "Profil",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "dekar",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "examples": [
+          25
+         ],
+         "maximum": 20000,
+         "minimum": 0.1,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dekar"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_UygunlukOgesi_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Canlı uygunluk katsayısı: ildeki ürünler, en uygundan başlayarak",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/uygunluk/egri": {
+   "get": {
+    "description": "Ülke genelindeki ekim alanı geçen yılın %70'i ile %130'u arasında değişirse katsayı, beklenen fiyat ve net\ngelir. `bugun_ulusal_alan_orani` bugünkü niyetlere göre nerede olunduğunu gösterir.",
+    "operationId": "uygunluk_egrisi",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     },
+     {
+      "description": "dengeli, ekonomi ya da su",
+      "in": "query",
+      "name": "profil",
+      "required": false,
+      "schema": {
+       "default": "dengeli",
+       "description": "dengeli, ekonomi ya da su",
+       "enum": [
+        "dengeli",
+        "ekonomi",
+        "su"
+       ],
+       "title": "Profil",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UygunlukEgrisi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Doygunluk eğrisi: ülkede ekim alanı değişirse bu ürünün ildeki katsayısı ve fiyatı",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/yonetim/komite-uyeleri": {
+   "get": {
+    "operationId": "yonetim_komite_uyeleri",
+    "parameters": [
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_KomiteUyesiCikti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Yönetici anahtarı": []
+     }
+    ],
+    "summary": "Komite üyeleri",
+    "tags": [
+     "Yönetim"
+    ]
+   },
+   "post": {
+    "operationId": "yonetim_komite_uyesi_ac",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/KomiteUyesiGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KomiteUyesiCikti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Yönetici anahtarı": []
+     }
+    ],
+    "summary": "Komite üyesi aç (yalnızca verilen ili görür)",
+    "tags": [
+     "Yönetim"
+    ]
+   }
+  },
+  "/v1/yonetim/komite-uyeleri/{uye_id}": {
+   "patch": {
+    "operationId": "yonetim_komite_uyesi_guncelle",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "uye_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Uye Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/KomiteUyesiGuncelleme"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KomiteUyesiCikti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Yönetici anahtarı": []
+     }
+    ],
+    "summary": "Aktif/pasif yap, kilidi aç veya şifreyi sıfırla",
+    "tags": [
+     "Yönetim"
+    ]
+   }
+  },
+  "/v1/yonetim/musteriler": {
+   "get": {
+    "operationId": "yonetim_musteriler",
+    "parameters": [
+     {
+      "description": "Bir sayfadaki en çok kayıt",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Bir sayfadaki en çok kayıt",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+      "in": "query",
+      "name": "imlec",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Önceki cevabın `sonraki` değeri; ilk sayfa için boş",
+       "title": "Imlec"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Sayfa_MusteriCikti_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Yönetici anahtarı": []
+     }
+    ],
+    "summary": "Ticari müşteriler",
+    "tags": [
+     "Yönetim"
+    ]
+   },
+   "post": {
+    "operationId": "yonetim_musteri_ac",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MusteriGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MusteriCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Yönetici anahtarı": []
+     }
+    ],
+    "summary": "Ticari müşteri aç, API anahtarı üret",
+    "tags": [
+     "Yönetim"
+    ]
+   }
+  },
+  "/v1/yonetim/musteriler/{musteri_id}": {
+   "delete": {
+    "operationId": "yonetim_musteri_kapat",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "musteri_id",
+      "required": true,
+      "schema": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "title": "Musteri Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MusteriCikti"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "security": [
+     {
+      "Yönetici anahtarı": []
+     }
+    ],
+    "summary": "Müşteriyi pasifleştir: anahtarı çalışmaz olur, kullanım kayıtları saklanır",
+    "tags": [
+     "Yönetim"
+    ]
+   }
+  }
+ }
+}

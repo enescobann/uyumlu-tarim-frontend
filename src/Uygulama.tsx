@@ -1,13 +1,15 @@
 // Uygulama kabuğu: hesap türüne göre panel. Her rol yalnızca kendi sekmelerini görür.
 import { useEffect, useState, type ReactNode } from "react";
-import { api, type Profil_ } from "./api";
+import { api, saglikBilgisi, type Profil_ } from "./api";
 import { sayi } from "./bicim";
 import { SicaklikGrafik, YagisGrafik } from "./grafikler";
 import { OturumSaglayici, useOturum, type Oturum, type Rol } from "./oturum";
 import { HataKutusu, Panel, Yukleniyor, useRota, useVeri } from "./ortak";
 import Giris from "./sayfalar/Giris";
 import { KomisyonGenel } from "./sayfalar/Komite";
+import { ApiRehberi } from "./sayfalar/ApiRehberi";
 import Nasil from "./sayfalar/Nasil";
+import { TestKipiSayfa } from "./sayfalar/TestKipi";
 import { ApiKullanimi, IlSecici, TicariSayfa } from "./sayfalar/TicariVeriler";
 import { Bilgilerim, EkimTalebi, UretimGecmisi, UreticiAnaSayfa, UreticiSaglayici, useUretici } from "./sayfalar/Uretici";
 import UygunlukTablosu, { ProfilSecici, useUygunluk } from "./UygunlukTablosu";
@@ -16,6 +18,7 @@ interface Sekme {
   yol: string;
   ad: string;
   kisa?: string; // mobil alt çubuk
+  test?: boolean; // yalnız test kipi açıkken (demo sunucusu)
 }
 
 const SEKMELER: Record<Rol, Sekme[]> = {
@@ -33,6 +36,7 @@ const SEKMELER: Record<Rol, Sekme[]> = {
     { yol: "arz", ad: "İl Bazında Arz", kisa: "Arz" },
     { yol: "fiyat", ad: "Fiyat ve Takvim", kisa: "Fiyat" },
     { yol: "verim", ad: "Gerçekleşen Verim", kisa: "Verim" },
+    { yol: "test", ad: "Test Kipi", kisa: "Test", test: true },
     { yol: "nasil", ad: "Yöntem", kisa: "Yöntem" },
   ],
   kurumsal: [
@@ -42,6 +46,8 @@ const SEKMELER: Record<Rol, Sekme[]> = {
     { yol: "verim", ad: "Gerçekleşen Verim", kisa: "Verim" },
     { yol: "analiz", ad: "İl Ürün Analizi", kisa: "Analiz" },
     { yol: "kullanim", ad: "API Kullanımı", kisa: "Kullanım" },
+    { yol: "rehber", ad: "API Rehberi", kisa: "Rehber" },
+    { yol: "test", ad: "Test Kipi", kisa: "Test", test: true },
     { yol: "nasil", ad: "Yöntem", kisa: "Yöntem" },
   ],
 };
@@ -63,14 +69,16 @@ export default function Uygulama() {
 function Kabuk() {
   const { oturum } = useOturum();
   const rota = useRota();
-  const saglik = useVeri(() => api.saglik(), []);
+  const saglik = useVeri(() => saglikBilgisi(), []);
   const bas = rota.yol[0] ?? "";
-  const sekmeler = oturum ? SEKMELER[oturum.rol] : [];
+  const testKipi = !!saglik.veri?.test_kipi;
+  const sekmeler = oturum ? SEKMELER[oturum.rol].filter((s) => !s.test || testKipi) : [];
   const gecerli = sekmeler.some((s) => s.yol === bas);
+  const saglikBekleniyor = !saglik.veri && !saglik.hata;
   useEffect(() => {
-    // Rolün görmediği bir sekmeye bağlantıyla gelinirse ana sayfaya dön
-    if (oturum && !gecerli) window.location.hash = "#/";
-  }, [oturum, gecerli]);
+    // Rolün görmediği bir sekmeye bağlantıyla gelinirse ana sayfaya dön (test sekmesi için sunucu cevabı beklenir)
+    if (oturum && !gecerli && !saglikBekleniyor) window.location.hash = "#/";
+  }, [oturum, gecerli, saglikBekleniyor]);
 
   const icerik = (
     <>
@@ -186,6 +194,7 @@ function Sayfa({ oturum, bas, alt }: { oturum: Oturum; bas: string; alt?: string
     if (bas === "arz") return <TicariSayfa y={y} bolum="arz" varsayilanIl="" />;
     if (bas === "fiyat") return <TicariSayfa y={y} bolum="fiyat" varsayilanIl={il} />;
     if (bas === "verim") return <TicariSayfa y={y} bolum="verim" varsayilanIl={il} />;
+    if (bas === "test") return <TestKipiSayfa varsayilanIl={il} />;
     return <KomisyonGenelSayfa oturum={oturum} />;
   }
   const y = { anahtar: oturum.anahtar };
@@ -194,6 +203,8 @@ function Sayfa({ oturum, bas, alt }: { oturum: Oturum; bas: string; alt?: string
   if (bas === "verim") return <TicariSayfa y={y} bolum="verim" varsayilanIl="" />;
   if (bas === "analiz") return <IlAnalizi varsayilanIl="Burdur" />;
   if (bas === "kullanim") return <ApiKullanimi anahtar={oturum.anahtar ?? ""} />;
+  if (bas === "rehber") return <ApiRehberi anahtar={oturum.anahtar ?? ""} />;
+  if (bas === "test") return <TestKipiSayfa varsayilanIl="Burdur" />;
   return <TicariSayfa y={y} bolum="ulusal" varsayilanIl="" />;
 }
 

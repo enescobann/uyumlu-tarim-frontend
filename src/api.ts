@@ -32,6 +32,10 @@ export type HasatGirdisi = S["HasatGirdisi"];
 export type ArzSatiri = S["ArzSatiri"];
 export type VerimOzeti = S["VerimOzeti"];
 export type KullanimOzeti = S["KullanimOzeti"];
+export type TopluNiyetGirdisi = S["TopluNiyetGirdisi"];
+export type TopluNiyetCevabi = S["TopluNiyetCevabi"];
+export type Anlik = S["Anlik"];
+export type TestDurumu = S["TestDurumu"];
 export type Profil_ = "dengeli" | "ekonomi" | "su";
 
 export interface Sayfa<T> {
@@ -76,6 +80,9 @@ async function istek<T>(yol: string, sec: Secenek = {}): Promise<T> {
     cevap = await fetch(TABAN + yol, {
       method: sec.yontem ?? "GET",
       headers: basliklar,
+      // Sunucu herkese açık cevaplara 60 sn önbellek izni verir (CDN için). Uygulama ise talep gönderdikten hemen sonra
+      // güncel katsayıyı görmeli: tarayıcı her seferinde sunucuya sorar, eski cevabı göstermez.
+      cache: "no-cache",
       body: sec.govde !== undefined ? JSON.stringify(sec.govde) : undefined,
     });
   } catch {
@@ -159,4 +166,21 @@ export const api = {
   ticariEkimTakvimi: (y: Yetki, il: string, urun: string) =>
     istek<EkimTakvimi>(`/v1/ticari/ekim-takvimi${q({ il, urun })}`, y),
   kullanim: (anahtar: string) => istek<KullanimOzeti>("/v1/ticari/kullanim", { anahtar }),
+
+  // Test kipi: yalnız demo sunucusunda açık (/saglik → test_kipi). Sentetik niyetler ekler ve siler.
+  testTopluNiyet: (govde: TopluNiyetGirdisi) =>
+    istek<TopluNiyetCevabi>("/v1/test/toplu-niyet", { yontem: "POST", govde }),
+  testDurum: () => istek<TestDurumu>("/v1/test/durum"),
+  testSifirla: (il?: string, urun?: string) =>
+    istek<{ silinen: number }>(`/v1/test/niyetler${q({ il, urun })}`, { yontem: "DELETE" }),
 };
+
+let saglikSozu: Promise<Saglik> | null = null;
+/** /saglik cevabı bir kez alınır ve paylaşılır (test kipi açık mı, sezon, model). */
+export function saglikBilgisi(): Promise<Saglik> {
+  saglikSozu ??= api.saglik().catch((e) => {
+    saglikSozu = null;
+    throw e;
+  });
+  return saglikSozu;
+}

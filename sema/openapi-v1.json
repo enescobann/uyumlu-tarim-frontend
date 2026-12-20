@@ -31,6 +31,111 @@
     "title": "AlanHatasi",
     "type": "object"
    },
+   "Anlik": {
+    "properties": {
+     "aciklama": {
+      "title": "Aciklama",
+      "type": "string"
+     },
+     "baz_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baz Dekar"
+     },
+     "durum": {
+      "description": "İl göstergesi: az / dengede / kalabalik / veri_yok",
+      "title": "Durum",
+      "type": "string"
+     },
+     "fiyat_etkisi": {
+      "description": "Ulusal fiyat değişimi (−0,10 = %10 düşüş)",
+      "title": "Fiyat Etkisi",
+      "type": "number"
+     },
+     "fiyat_orta_tl_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fiyat Orta Tl Kg"
+     },
+     "katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bu ürünün ildeki uygunluk katsayısı (dengeli profil)",
+      "title": "Katsayi"
+     },
+     "niyet_ciftci": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Niyet Ciftci"
+     },
+     "oran": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İlde tahmini alan / geçen yıl",
+      "title": "Oran"
+     },
+     "tahmini_dekar": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tahmini Dekar"
+     },
+     "ulusal_uretim_degisimi": {
+      "description": "Niyetlere göre ulusal üretim değişimi (0,05 = %5 artış)",
+      "title": "Ulusal Uretim Degisimi",
+      "type": "number"
+     }
+    },
+    "required": [
+     "durum",
+     "oran",
+     "niyet_ciftci",
+     "tahmini_dekar",
+     "baz_dekar",
+     "katsayi",
+     "ulusal_uretim_degisimi",
+     "fiyat_etkisi",
+     "fiyat_orta_tl_kg",
+     "aciklama"
+    ],
+    "title": "Anlik",
+    "type": "object"
+   },
    "Aralik": {
     "properties": {
      "alt": {
@@ -2207,6 +2312,12 @@
       "description": "API sürümü",
       "title": "Surum",
       "type": "string"
+     },
+     "test_kipi": {
+      "default": false,
+      "description": "Demo/geliştirme modu: /v1/test uç noktaları açık",
+      "title": "Test Kipi",
+      "type": "boolean"
      }
     },
     "required": [
@@ -2610,6 +2721,19 @@
     "title": "Sayfa[str]",
     "type": "object"
    },
+   "SilmeCevabi": {
+    "properties": {
+     "silinen": {
+      "title": "Silinen",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "silinen"
+    ],
+    "title": "SilmeCevabi",
+    "type": "object"
+   },
    "SmsCevabi": {
     "properties": {
      "anlasildi": {
@@ -2740,6 +2864,55 @@
     "title": "Tahmin",
     "type": "object"
    },
+   "TestDurumu": {
+    "properties": {
+     "kalemler": {
+      "items": {
+       "$ref": "#/components/schemas/TestOzeti"
+      },
+      "title": "Kalemler",
+      "type": "array"
+     },
+     "toplam_niyet": {
+      "title": "Toplam Niyet",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "toplam_niyet",
+     "kalemler"
+    ],
+    "title": "TestDurumu",
+    "type": "object"
+   },
+   "TestOzeti": {
+    "properties": {
+     "dekar": {
+      "title": "Dekar",
+      "type": "number"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "niyet": {
+      "title": "Niyet",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "niyet",
+     "dekar"
+    ],
+    "title": "TestOzeti",
+    "type": "object"
+   },
    "TesvikOnerisi": {
     "properties": {
      "ad": {
@@ -2848,6 +3021,102 @@
     "title": "TesvikOnerisi",
     "type": "object"
    },
+   "TopluNiyetCevabi": {
+    "properties": {
+     "eklenen": {
+      "title": "Eklenen",
+      "type": "integer"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "once": {
+      "$ref": "#/components/schemas/Anlik"
+     },
+     "sonra": {
+      "$ref": "#/components/schemas/Anlik"
+     },
+     "test_niyeti_toplam": {
+      "description": "Bu il ve üründe şu an duran test niyetleri",
+      "title": "Test Niyeti Toplam",
+      "type": "integer"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "eklenen",
+     "test_niyeti_toplam",
+     "once",
+     "sonra"
+    ],
+    "title": "TopluNiyetCevabi",
+    "type": "object"
+   },
+   "TopluNiyetGirdisi": {
+    "properties": {
+     "carpan": {
+      "description": "Bu niyeti kaç ayrı çiftçi bildirmiş sayılsın",
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Carpan",
+      "type": "integer"
+     },
+     "dekar": {
+      "description": "Her sentetik çiftçinin bildirdiği alan (dekar)",
+      "examples": [
+       25
+      ],
+      "maximum": 20000.0,
+      "minimum": 0.1,
+      "title": "Dekar",
+      "type": "number"
+     },
+     "ekim_ayi": {
+      "anyOf": [
+       {
+        "maximum": 12.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ekim Ayi"
+     },
+     "il": {
+      "examples": [
+       "Burdur"
+      ],
+      "maxLength": 64,
+      "title": "Il",
+      "type": "string"
+     },
+     "urun": {
+      "description": "/urunler listesindeki kod",
+      "examples": [
+       "patates"
+      ],
+      "maxLength": 32,
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "dekar",
+     "carpan"
+    ],
+    "title": "TopluNiyetGirdisi",
+    "type": "object"
+   },
    "UretimGorunumu": {
     "properties": {
      "ad": {
@@ -2914,6 +3183,18 @@
       "description": "Niyet verisi olan illerin ulusal üretimdeki payı (0-1)",
       "title": "Niyet Kapsami",
       "type": "number"
+     },
+     "onceki_yil_kaynagi": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Önceki yıl üretiminin kaynağı ve yılı",
+      "title": "Onceki Yil Kaynagi"
      },
      "onceki_yil_t": {
       "anyOf": [
@@ -7024,6 +7305,302 @@
     "summary": "Beklenen fiyat aralığı; dekar verilirse brüt gelir aralığı",
     "tags": [
      "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/test/durum": {
+   "get": {
+    "operationId": "durum",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TestDurumu"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Duran test niyetleri (il ve ürün bazında)",
+    "tags": [
+     "Test kipi (yalnız demo)"
+    ]
+   }
+  },
+  "/v1/test/niyetler": {
+   "delete": {
+    "operationId": "sifirla",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "examples": [
+          "Burdur"
+         ],
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Il"
+      }
+     },
+     {
+      "in": "query",
+      "name": "urun",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "description": "/urunler listesindeki kod",
+         "examples": [
+          "patates"
+         ],
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Urun"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SilmeCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Test niyetlerini sil (il ve ürün verilirse yalnız onları)",
+    "tags": [
+     "Test kipi (yalnız demo)"
+    ]
+   }
+  },
+  "/v1/test/toplu-niyet": {
+   "post": {
+    "operationId": "toplu_niyet",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TopluNiyetGirdisi"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TopluNiyetCevabi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Bir niyeti N ayrı sentetik çiftçi bildirmiş gibi ekle; önce/sonra göstergeyi döndür",
+    "tags": [
+     "Test kipi (yalnız demo)"
     ]
    }
   },

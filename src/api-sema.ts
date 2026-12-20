@@ -528,6 +528,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/test/durum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Duran test niyetleri (il ve ürün bazında) */
+        get: operations["durum"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/test/niyetler": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Test niyetlerini sil (il ve ürün verilirse yalnız onları) */
+        delete: operations["sifirla"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/test/toplu-niyet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bir niyeti N ayrı sentetik çiftçi bildirmiş gibi ekle; önce/sonra göstergeyi döndür */
+        post: operations["toplu_niyet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ticari/arz-tahmini": {
         parameters: {
             query?: never;
@@ -790,6 +841,44 @@ export interface components {
             konum: string;
             /** Mesaj */
             mesaj: string;
+        };
+        /** Anlik */
+        Anlik: {
+            /** Aciklama */
+            aciklama: string;
+            /** Baz Dekar */
+            baz_dekar: number | null;
+            /**
+             * Durum
+             * @description İl göstergesi: az / dengede / kalabalik / veri_yok
+             */
+            durum: string;
+            /**
+             * Fiyat Etkisi
+             * @description Ulusal fiyat değişimi (−0,10 = %10 düşüş)
+             */
+            fiyat_etkisi: number;
+            /** Fiyat Orta Tl Kg */
+            fiyat_orta_tl_kg: number | null;
+            /**
+             * Katsayi
+             * @description Bu ürünün ildeki uygunluk katsayısı (dengeli profil)
+             */
+            katsayi: number | null;
+            /** Niyet Ciftci */
+            niyet_ciftci: number | null;
+            /**
+             * Oran
+             * @description İlde tahmini alan / geçen yıl
+             */
+            oran: number | null;
+            /** Tahmini Dekar */
+            tahmini_dekar: number | null;
+            /**
+             * Ulusal Uretim Degisimi
+             * @description Niyetlere göre ulusal üretim değişimi (0,05 = %5 artış)
+             */
+            ulusal_uretim_degisimi: number;
         };
         /** Aralik */
         Aralik: {
@@ -1636,6 +1725,12 @@ export interface components {
              * @description API sürümü
              */
             surum: string;
+            /**
+             * Test Kipi
+             * @description Demo/geliştirme modu: /v1/test uç noktaları açık
+             * @default false
+             */
+            test_kipi: boolean;
         };
         /** Sayfa[ArzSatiri] */
         Sayfa_ArzSatiri_: {
@@ -1777,6 +1872,11 @@ export interface components {
              */
             sonraki?: string | null;
         };
+        /** SilmeCevabi */
+        SilmeCevabi: {
+            /** Silinen */
+            silinen: number;
+        };
         /** SmsCevabi */
         SmsCevabi: {
             /** Anlasildi */
@@ -1824,6 +1924,24 @@ export interface components {
              */
             yontem: string;
         };
+        /** TestDurumu */
+        TestDurumu: {
+            /** Kalemler */
+            kalemler: components["schemas"]["TestOzeti"][];
+            /** Toplam Niyet */
+            toplam_niyet: number;
+        };
+        /** TestOzeti */
+        TestOzeti: {
+            /** Dekar */
+            dekar: number;
+            /** Il */
+            il: string;
+            /** Niyet */
+            niyet: number;
+            /** Urun */
+            urun: string;
+        };
         /** TesvikOnerisi */
         TesvikOnerisi: {
             /** Ad */
@@ -1862,6 +1980,49 @@ export interface components {
              */
             yeterlilik_yuzde: number | null;
         };
+        /** TopluNiyetCevabi */
+        TopluNiyetCevabi: {
+            /** Eklenen */
+            eklenen: number;
+            /** Il */
+            il: string;
+            once: components["schemas"]["Anlik"];
+            sonra: components["schemas"]["Anlik"];
+            /**
+             * Test Niyeti Toplam
+             * @description Bu il ve üründe şu an duran test niyetleri
+             */
+            test_niyeti_toplam: number;
+            /** Urun */
+            urun: string;
+        };
+        /** TopluNiyetGirdisi */
+        TopluNiyetGirdisi: {
+            /**
+             * Carpan
+             * @description Bu niyeti kaç ayrı çiftçi bildirmiş sayılsın
+             */
+            carpan: number;
+            /**
+             * Dekar
+             * @description Her sentetik çiftçinin bildirdiği alan (dekar)
+             * @example 25
+             */
+            dekar: number;
+            /** Ekim Ayi */
+            ekim_ayi?: number | null;
+            /**
+             * Il
+             * @example Burdur
+             */
+            il: string;
+            /**
+             * Urun
+             * @description /urunler listesindeki kod
+             * @example patates
+             */
+            urun: string;
+        };
         /** UretimGorunumu */
         UretimGorunumu: {
             /** Ad */
@@ -1886,6 +2047,11 @@ export interface components {
              * @description Niyet verisi olan illerin ulusal üretimdeki payı (0-1)
              */
             niyet_kapsami: number;
+            /**
+             * Onceki Yil Kaynagi
+             * @description Önceki yıl üretiminin kaynağı ve yılı
+             */
+            onceki_yil_kaynagi?: string | null;
             /** Onceki Yil T */
             onceki_yil_t: number | null;
             /** Sezon */
@@ -4741,6 +4907,235 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Tahmin"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    durum: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestDurumu"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    sifirla: {
+        parameters: {
+            query?: {
+                il?: string | null;
+                urun?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SilmeCevabi"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    toplu_niyet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TopluNiyetGirdisi"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopluNiyetCevabi"];
                 };
             };
             /** @description Giriş gerekli ya da kimlik geçersiz */

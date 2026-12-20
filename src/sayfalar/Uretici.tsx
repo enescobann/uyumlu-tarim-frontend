@@ -17,6 +17,7 @@ import {
   type Yuk,
 } from "../ortak";
 import UygunlukTablosu, { ProfilSecici, useUygunluk } from "../UygunlukTablosu";
+import { TestCarpani, useTestKipi } from "./TestKipi";
 
 // ---------- ortak üretici verisi ----------
 function useOturumHatasi(...yukler: Yuk<unknown>[]) {
@@ -326,6 +327,8 @@ function TalepFormu({
   );
   const [adim, setAdim] = useState<1 | 2 | 3>(1);
   const [onay, setOnay] = useState({ dogru: false, baglayici: false, kvkk: false });
+  const testKipi = useTestKipi();
+  const [carpan, setCarpan] = useState(1);
   const [hata, setHata] = useState<ApiHatasi | null>(null);
   const [bekle, setBekle] = useState(false);
   const [sonuc, setSonuc] = useState<
@@ -342,7 +345,8 @@ function TalepFormu({
   const asim = toplam > sinir + 1e-9;
   const secilen = ogeler.filter((o) => sayiOku(miktar[o.urun]) > 0);
   const kaldirilan = Object.values(mevcut).filter((n) => sayiOku(miktar[n.urun]) === 0);
-  const degisti = secilen.some((o) => sayiOku(miktar[o.urun]) !== (mevcut[o.urun]?.dekar ?? 0)) || kaldirilan.length > 0;
+  const degisti =
+    secilen.some((o) => sayiOku(miktar[o.urun]) !== (mevcut[o.urun]?.dekar ?? 0)) || kaldirilan.length > 0 || (carpan > 1 && secilen.length > 0);
 
   if (u.parseller.yukleniyor) return <Yukleniyor />;
   if (u.arazi === 0)
@@ -367,6 +371,9 @@ function TalepFormu({
         const d = sayiOku(miktar[o.urun]);
         if (d !== (mevcut[o.urun]?.dekar ?? 0)) await api.niyetEkle(u.b, { urun: o.urun, dekar: d, il });
       }
+      // Test kipi: aynı talebi (çarpan − 1) sentetik üretici daha bildirmiş gibi say
+      if (testKipi && carpan > 1)
+        for (const o of secilen) await api.testTopluNiyet({ il, urun: o.urun, dekar: sayiOku(miktar[o.urun]), carpan: carpan - 1 });
       const yeni = await api.uygunluk(il, "dengeli");
       const sonra = Object.fromEntries(yeni.ogeler.map((o) => [o.urun, o]));
       setSonuc(
@@ -445,6 +452,7 @@ function TalepFormu({
               );
             })}
           </ul>
+          {testKipi && <TestCarpani carpan={carpan} setCarpan={setCarpan} />}
           <div className="dugmeler sag">
             <a className="dugme ikincil buyuk" href="#/ekim-talebi">
               Vazgeç
@@ -488,6 +496,14 @@ function TalepFormu({
               </tr>
             </tbody>
           </table>
+          {testKipi && carpan > 1 && (
+            <div className="test-kutusu">
+              <span>
+                <strong>Test kipi ×{sayi(carpan)}:</strong> seçilen her ürün için {sayi(carpan - 1)} sentetik üretici aynı dönümü bildirmiş gibi
+                eklenecek (toplam {sayi(toplam * (carpan - 1))} dönüm sentetik talep).
+              </span>
+            </div>
+          )}
           <fieldset className="onaylar">
             <legend>Göndermeden önce lütfen onaylayın</legend>
             <Onay deger={onay.dogru} degis={(v) => setOnay({ ...onay, dogru: v })}>
@@ -516,6 +532,7 @@ function TalepFormu({
       {adim === 3 && (
         <Panel baslik="Talebiniz alındı">
           <div className="basari-kutusu">Teşekkürler. Talebiniz kaydedildi ve uygunluk katsayıları yeniden hesaplandı.</div>
+          {testKipi && carpan > 1 && <TestSonucNotu il={il} carpan={carpan} />}
           <table className="tablo sade">
             <thead>
               <tr>
@@ -565,6 +582,24 @@ function TalepFormu({
             </a>
           </div>
         </Panel>
+      )}
+    </div>
+  );
+}
+
+function TestSonucNotu({ il, carpan }: { il: string; carpan: number }) {
+  const [silindi, setSilindi] = useState<number | null>(null);
+  return (
+    <div className="test-kutusu">
+      <span>
+        <strong>Test kipi ×{sayi(carpan)}:</strong> aşağıdaki değişim, talebinizle birlikte {sayi(carpan - 1)} sentetik talebi de içerir.
+      </span>
+      {silindi == null ? (
+        <button className="dugme kucuk ikincil" onClick={() => api.testSifirla(il).then((r) => setSilindi(r.silinen), () => setSilindi(-1))}>
+          {il} test verisini sıfırla
+        </button>
+      ) : (
+        <span className="kucuk-yazi">{silindi >= 0 ? `${sayi(silindi)} sentetik talep silindi.` : "Silinemedi."}</span>
       )}
     </div>
   );

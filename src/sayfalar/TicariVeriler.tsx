@@ -50,7 +50,7 @@ export function UlusalUretim({ y, urun }: { y: Yetki; urun: string }) {
           deger={g.uretim_t ? `${sayi(g.uretim_t.orta / 1000)} bin t` : "—"}
           simge={Simge.cubuk}
         />
-        <IstatistikKarti baslik="Geçen yıl" alt={fark != null ? `değişim ${isaretliYuzde(fark)}` : undefined} deger={g.onceki_yil_t != null ? `${sayi(g.onceki_yil_t / 1000)} bin t` : "—"} simge={Simge.belge} />
+        <IstatistikKarti baslik={g.onceki_yil_kaynagi ? `Geçen yıl · ${g.onceki_yil_kaynagi}` : "Geçen yıl"} alt={fark != null ? `${g.sezon ?? "bu yıl"} tahmini ${isaretliYuzde(fark)}` : undefined} deger={g.onceki_yil_t != null ? `${sayi(g.onceki_yil_t / 1000)} bin t` : "—"} simge={Simge.belge} />
         <IstatistikKarti
           baslik="Niyetlerle güncellenmiş"
           alt={`niyet kapsamı ${yuzde(g.niyet_kapsami, 2)}`}
