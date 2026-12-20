@@ -4,6 +4,9 @@ import { ApiHatasi, api } from "../api";
 import { useOturum, type Rol } from "../oturum";
 import { HataKutusu, Simge } from "../ortak";
 
+// Demo hesap bilgileri yalnızca yerelde ya da demo yayınında (VITE_DEMO_IPUCLARI=1) gösterilir.
+const DEMO_IPUCLARI = import.meta.env.DEV || import.meta.env.VITE_DEMO_IPUCLARI === "1";
+
 const TURLER: { rol: Rol; ad: string; aciklama: string; simge: ReactNode }[] = [
   { rol: "uretici", ad: "Üretici (çiftçi)", aciklama: "Cep telefonunuzla girin. Ne ekeceğinize karar verin, ekim talebi gönderin.", simge: Simge.arazi },
   { rol: "komisyon", ad: "İl komisyonu", aciklama: "Kullanıcı adı ve şifreyle girin. İldeki ekim talebini izleyin, teşvik önerileri alın.", simge: Simge.grafik },
@@ -165,7 +168,7 @@ function KomisyonGirisi() {
             Giriş yap
           </button>
         </form>
-        {import.meta.env.DEV && (
+        {DEMO_IPUCLARI && (
           <p className="bilgi">
             Yerel demo hesabı: <code>burdur-demo</code> / <code>burdur-demo-sifre</code>{" "}
             <button className="metin-dugme" onClick={() => (setAd("burdur-demo"), setSifre("burdur-demo-sifre"))}>
@@ -212,7 +215,7 @@ function KurumsalGiris() {
             Giriş yap
           </button>
         </form>
-        {import.meta.env.DEV && (
+        {DEMO_IPUCLARI && (
           <p className="bilgi">
             <button className="metin-dugme" onClick={() => setAnahtar("ue_demo_anahtar_yalnizca_yerel")}>
               Yerel demo anahtarını doldur
