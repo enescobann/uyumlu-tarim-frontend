@@ -23,6 +23,15 @@ export type UrunDetayi = S["UrunDetayi"];
 export type TesvikOnerisi = S["TesvikOnerisi"];
 export type UretimGorunumu = S["UretimGorunumu"];
 export type Saglik = S["Saglik"];
+export type BolgeBilgisi = S["BolgeBilgisi"];
+export type UygunlukEgrisi = S["UygunlukEgrisi"];
+export type ParselCikti = S["ParselCikti"];
+export type ParselGirdisi = S["ParselGirdisi"];
+export type HasatCikti = S["HasatCikti"];
+export type HasatGirdisi = S["HasatGirdisi"];
+export type ArzSatiri = S["ArzSatiri"];
+export type VerimOzeti = S["VerimOzeti"];
+export type KullanimOzeti = S["KullanimOzeti"];
 export type Profil_ = "dengeli" | "ekonomi" | "su";
 
 export interface Sayfa<T> {
@@ -46,6 +55,9 @@ export class ApiHatasi extends Error {
     return this.message;
   }
 }
+
+/** Ticari uç noktalar için kimlik: API anahtarı ya da komisyon belirteci */
+export type Yetki = { anahtar?: string; belirtec?: string };
 
 interface Secenek {
   yontem?: string;
@@ -91,6 +103,9 @@ export const api = {
   iller: () => istek<Sayfa<string>>("/v1/iller"),
   uygunluk: (il: string, profil: Profil_, dekar?: number) =>
     istek<Sayfa<UygunlukOgesi>>(`/v1/uygunluk${q({ il, profil, dekar })}`),
+  uygunlukEgrisi: (il: string, urun: string, profil: Profil_) =>
+    istek<UygunlukEgrisi>(`/v1/uygunluk/egri${q({ il, urun, profil })}`),
+  bolge: (il: string) => istek<BolgeBilgisi>(`/v1/bolge${q({ il })}`),
   gosterge: (il: string, urun: string) => istek<Gosterge>(`/v1/gosterge${q({ il, urun })}`),
   tahmin: (il: string, urun: string, dekar?: number) => istek<Tahmin>(`/v1/tahmin${q({ il, urun, dekar })}`),
   fiyatlar: (urun: string) => istek<Sayfa<FiyatNoktasi>>(`/v1/fiyatlar/${encodeURIComponent(urun)}`),
@@ -108,6 +123,15 @@ export const api = {
   niyetler: (b: string) => istek<Sayfa<NiyetCikti>>("/v1/ciftci/niyetler", { belirtec: b }),
   niyetEkle: (b: string, govde: NiyetGirdisi) =>
     istek<NiyetSonucu>("/v1/ciftci/niyetler", { yontem: "POST", govde, belirtec: b }),
+  parseller: (b: string) => istek<Sayfa<ParselCikti>>("/v1/ciftci/parseller?limit=100", { belirtec: b }),
+  parselEkle: (b: string, govde: ParselGirdisi) =>
+    istek<ParselCikti>("/v1/ciftci/parseller", { yontem: "POST", govde, belirtec: b }),
+  parselSil: (b: string, id: number) => istek<unknown>(`/v1/ciftci/parseller/${id}`, { yontem: "DELETE", belirtec: b }),
+  hasatlar: (b: string) => istek<Sayfa<HasatCikti>>("/v1/ciftci/hasatlar?limit=100", { belirtec: b }),
+  hasatEkle: (b: string, govde: HasatGirdisi) =>
+    istek<HasatCikti>("/v1/ciftci/hasatlar", { yontem: "POST", govde, belirtec: b }),
+  hasatSil: (b: string, id: number) => istek<unknown>(`/v1/ciftci/hasatlar/${id}`, { yontem: "DELETE", belirtec: b }),
+  hesapSil: (b: string) => istek<unknown>("/v1/ciftci/hesap", { yontem: "DELETE", belirtec: b }),
   niyetVazgec: (b: string, id: number) =>
     istek<unknown>(`/v1/ciftci/niyetler/${id}`, { yontem: "DELETE", belirtec: b }),
 
@@ -124,6 +148,15 @@ export const api = {
   komiteDuyuruKaldir: (b: string, id: number) =>
     istek<unknown>(`/v1/komite/duyurular/${id}`, { yontem: "DELETE", belirtec: b }),
 
-  uretimGorunumu: (anahtar: string, urun: string) =>
-    istek<UretimGorunumu>(`/v1/ticari/uretim-gorunumu${q({ urun })}`, { anahtar }),
+  // Ticari veriler: müşteri API anahtarıyla, il komisyonu kendi oturumuyla erişir.
+  uretimGorunumu: (y: Yetki, urun: string) =>
+    istek<UretimGorunumu>(`/v1/ticari/uretim-gorunumu${q({ urun })}`, y),
+  arzTahmini: (y: Yetki, urun: string, il?: string) =>
+    istek<Sayfa<ArzSatiri>>(`/v1/ticari/arz-tahmini${q({ urun, il })}`, y),
+  gerceklesenVerim: (y: Yetki, urun: string, il?: string) =>
+    istek<Sayfa<VerimOzeti>>(`/v1/ticari/gerceklesen-verim${q({ urun, il })}`, y),
+  fiyatGorunumu: (y: Yetki, il: string, urun: string) => istek<Tahmin>(`/v1/ticari/fiyat-gorunumu${q({ il, urun })}`, y),
+  ticariEkimTakvimi: (y: Yetki, il: string, urun: string) =>
+    istek<EkimTakvimi>(`/v1/ticari/ekim-takvimi${q({ il, urun })}`, y),
+  kullanim: (anahtar: string) => istek<KullanimOzeti>("/v1/ticari/kullanim", { anahtar }),
 };

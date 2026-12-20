@@ -252,3 +252,112 @@ export function YatayCubuklar({ satirlar, bicim }: { satirlar: { ad: string; deg
     </div>
   );
 }
+
+// ---------- portal yapı taşları ----------
+export const Panel = ({
+  baslik,
+  sag,
+  children,
+  aciklama,
+  id,
+}: {
+  baslik: ReactNode;
+  sag?: ReactNode;
+  children: ReactNode;
+  aciklama?: ReactNode;
+  id?: string;
+}) => (
+  <section className="panel" id={id}>
+    <header className="panel-baslik">
+      <h2>{baslik}</h2>
+      {sag && <div className="panel-sag">{sag}</div>}
+    </header>
+    <div className="panel-govde">
+      {aciklama && <p className="panel-aciklama">{aciklama}</p>}
+      {children}
+    </div>
+  </section>
+);
+
+export const IstatistikKarti = ({
+  baslik,
+  alt,
+  deger,
+  simge,
+  vurgulu,
+  href,
+}: {
+  baslik: string;
+  alt?: ReactNode;
+  deger: ReactNode;
+  simge?: ReactNode;
+  vurgulu?: boolean;
+  href?: string;
+}) => {
+  const ic = (
+    <>
+      <div className="istatistik-ust">
+        <span className="istatistik-baslik">{baslik}</span>
+        {simge && <span className="istatistik-simge">{simge}</span>}
+      </div>
+      {alt && <div className="istatistik-alt">{alt}</div>}
+      <div className="istatistik-deger">{deger}</div>
+    </>
+  );
+  return href ? (
+    <a href={href} className={`istatistik ${vurgulu ? "vurgulu" : ""}`}>
+      {ic}
+    </a>
+  ) : (
+    <div className={`istatistik ${vurgulu ? "vurgulu" : ""}`}>{ic}</div>
+  );
+};
+
+export const AnahtarDeger = ({ satirlar }: { satirlar: [ReactNode, ReactNode][] }) => (
+  <dl className="anahtar-deger">
+    {satirlar.map(([a, d], i) => (
+      <div key={i}>
+        <dt>{a}</dt>
+        <dd>{d}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
+/** Basit çizgi simgeler (kaynak: elle; renk currentColor) */
+export const Simge = {
+  arazi: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <rect x="3" y="4" width="18" height="16" />
+      <path d="M3 9h18M3 14h18M9 4v16M15 4v16" />
+    </svg>
+  ),
+  grafik: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M3 19l6-6 4 3 7-8" />
+      <path d="M15 8h5v5" />
+    </svg>
+  ),
+  cubuk: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M4 20h16M6 20v-6M10 20V8M14 20v-9M18 20V5" />
+    </svg>
+  ),
+  belge: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M6 3h9l3 3v15H6z" />
+      <path d="M9 10h6M9 14h6M9 18h4" />
+    </svg>
+  ),
+  damla: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" />
+    </svg>
+  ),
+  gunes: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
+    </svg>
+  ),
+};

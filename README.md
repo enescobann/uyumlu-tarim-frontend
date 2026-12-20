@@ -1,17 +1,21 @@
 # Uyumlu Ekim: ön yüz
 
-Uyumlu Ekim backend'i ([uyumlu-ekim](https://github.com/DogukanDursoy/uyumlu-ekim)) için web arayüzü. React 19, Vite 6 ve
-TypeScript ile yazıldı. Mobil uyumludur ve açık/koyu temayı destekler. Hiçbir arayüz kütüphanesi kullanılmaz; grafikler
-elle çizilmiş SVG'dir.
+Uyumlu Ekim backend'i ([uyumlu-ekim](https://github.com/DogukanDursoy/uyumlu-ekim), `panel-destegi` dalı ve sonrası)
+için rol bazlı web paneli. React 19, Vite 6 ve TypeScript ile yazıldı. Arayüz kütüphanesi kullanılmaz; grafikler elle
+çizilmiş SVG'dir. Tasarım dili kamu portalı biçimindedir: koyu üst şerit, kırmızı vurgu, sekmeler, istatistik kartları.
+Mobilde sekmeler alt çubuğa iner, tablolar karta dönüşür.
 
-| Ekran | Yol | Kim için | Uç noktalar |
-|---|---|---|---|
-| Ne eksem? | `#/?il=&profil=&dekar=` | çiftçi (girişsiz) | `/v1/uygunluk`, `/v1/urunler` |
-| Ürün ayrıntısı | `#/urun/{kod}?il=` | çiftçi (girişsiz) | `/v1/tahmin`, `/v1/fiyatlar`, `/v1/oneriler`, `/v1/ekim-takvimi`, `/v1/duyurular` |
-| Niyet bildir | `#/niyet` | çiftçi (telefonla giriş) | `/v1/ciftci/*` |
-| İl komitesi | `#/komite` | komite üyesi | `/v1/komite/*` (teşvik önerileri, özet, ürün ayrıntısı, duyurular) |
-| Kurumsal | `#/ticari` | API anahtarlı müşteri | `/v1/ticari/uretim-gorunumu` |
-| Nasıl çalışır | `#/nasil` | jüri, ziyaretçi | yok (geriye dönük test sonuçları) |
+Tek giriş ekranında hesap türü seçilir. Site hesap türüne göre ilgili panele yönlenir ve her rol yalnızca kendi
+sekmelerini görür.
+
+| Rol | Giriş | Sekmeler |
+|---|---|---|
+| Üretici | telefon + SMS kodu | **Ana Sayfa** (bölge iklimi ve yağış grafikleri, il tarım alanı, arazi özeti, duyurular) · **Ekim Talebi** (13 ürünün canlı uygunluk katsayısı, bileşenleri, doygunluk eğrisi, verim, tarla fiyatı, net gelir, su ihtiyacı, ilde talep; satır ayrıntısında maliyet, uyarılar ve hal fiyatı; 3 adımlı talep gönderme: dönüm seçimi, onay kutuları, önce/sonra sonucu) · **Üretim Geçmişim** (hasatlar, talepler, araziler) · **Bilgilerim** (ad, il, ilçe, ikamet, araziler, hesap silme) |
+| İl komisyonu | kullanıcı adı + şifre | **Genel Bakış** (il özeti, teşvik önerileri, ürün bazında yönelim, duyuru yayımlama) · **Ürün Analizi** (üreticinin gördüğü tablo, il seçilebilir) · **Ulusal Üretim**, **İl Bazında Arz**, **Fiyat ve Takvim**, **Gerçekleşen Verim** (ticari müşterinin gördüğü tüm veriler) |
+| Kurumsal | API anahtarı | Ulusal Üretim · İl Bazında Arz · Fiyat ve Takvim · Gerçekleşen Verim · İl Ürün Analizi · API Kullanımı |
+
+Komisyon üretici verilerini toplam olarak görür (en az 3 üretici). Üreticinin adı, telefonu ve adresi kişisel verilerin
+korunması gereği hiçbir rolde gösterilmez.
 
 ## Çalıştırma
 
@@ -61,9 +65,12 @@ npx tsc -b             # kırılan yerleri gösterir
 
 ## Dikkat edilenler
 
-- **İki ayrı fiyat gösterilir.** "Ne eksem?" ekranındaki fiyat tarladan çıkış (üretici) fiyatıdır ve TÜİK'ten
-  gelir. Ürün ayrıntısındaki fiyat İzmir hal (toptan) fiyatıdır. Ekranda ikisi etiketleriyle ayrılır.
-- **Belirteçler `sessionStorage`'da tutulur.** Çiftçi, komite ve API anahtarı sekme kapanınca silinir. URL'ye ya
+- **İki ayrı fiyat gösterilir.** Ekim Talebi tablosundaki fiyat tarladan çıkış (üretici) fiyatıdır; KODROTA ulusal
+  fiyat modelinden gelir. Satır ayrıntısındaki grafik ve Fiyat ve Takvim sekmesindeki "hal" fiyatı İzmir hal
+  (toptan) fiyatıdır. Ekranda ikisi etiketleriyle ayrılır.
+- **Talep, araziyi aşamaz.** Talep ekranı toplamı kayıtlı araziyle sınırlar. Bir üründe ilde en az 3 üretici
+  bildirmeden talep hesaba katılmaz; sonuç ekranı bunu açıkça yazar.
+- **Belirteçler `sessionStorage`'da tutulur.** Oturum (rol, belirteç ya da API anahtarı) sekme kapanınca silinir. URL'ye ya
   da günlüğe yazılmaz.
 - **Kullanıcı metni HTML olarak basılmaz.** Duyurular ve ilçe adları düz metin olarak gösterilir; `innerHTML`
   kullanılmaz.

@@ -1,71 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ApiHatasi, api, type DuyuruGirdisi, type TesvikOnerisi } from "../api";
 import { ayAdi, duyuruE, durumE, guvenE, isaretliYuzde, oneriE, sayi, tarih, yuzde } from "../bicim";
-import { CizgiGrafik, HataKutusu, Kutucuk, Rozet, YatayCubuklar, Yukleniyor, useBelirtec, useVeri } from "../ortak";
+import { CizgiGrafik, HataKutusu, Kutucuk, Rozet, YatayCubuklar, Yukleniyor, useVeri } from "../ortak";
 
-export default function Komite() {
-  const [belirtec, setBelirtec] = useBelirtec("ue_komite");
-  if (!belirtec) return <Giris onGiris={setBelirtec} />;
-  return (
-    <Panel
-      belirtec={belirtec}
-      cikis={() => {
-        api.komiteCikis(belirtec).catch(() => undefined);
-        setBelirtec(null);
-      }}
-      oturumBitti={() => setBelirtec(null)}
-    />
-  );
-}
-
-function Giris({ onGiris }: { onGiris: (b: string) => void }) {
-  const [ad, setAd] = useState("");
-  const [sifre, setSifre] = useState("");
-  const [hata, setHata] = useState<ApiHatasi | null>(null);
-  const [bekle, setBekle] = useState(false);
-  const gir = async (e: FormEvent) => {
-    e.preventDefault();
-    setBekle(true);
-    setHata(null);
-    try {
-      onGiris((await api.komiteGiris(ad, sifre)).belirtec);
-    } catch (e) {
-      setHata(e as ApiHatasi);
-    } finally {
-      setBekle(false);
-    }
-  };
-  return (
-    <section className="kart dar">
-      <h1>İl komitesi paneli</h1>
-      <p>İldeki ekim yönelimini izleyin, ürün bazında teşvik ve caydırma önerilerini görün, çiftçilere duyuru yayımlayın.</p>
-      <HataKutusu hata={hata} />
-      <form onSubmit={gir} className="form">
-        <label>
-          Kullanıcı adı
-          <input value={ad} onChange={(e) => setAd(e.target.value)} autoComplete="username" required />
-        </label>
-        <label>
-          Şifre
-          <input type="password" value={sifre} onChange={(e) => setSifre(e.target.value)} autoComplete="current-password" required />
-        </label>
-        <button className="dugme" disabled={bekle}>
-          Giriş yap
-        </button>
-      </form>
-      {import.meta.env.DEV && (
-        <p className="bilgi">
-          Yerel demo hesabı: <code>burdur-demo</code> / <code>burdur-demo-sifre</code>{" "}
-          <button className="metin-dugme" onClick={() => (setAd("burdur-demo"), setSifre("burdur-demo-sifre"))}>
-            doldur
-          </button>
-        </p>
-      )}
-    </section>
-  );
-}
-
-function Panel({ belirtec, cikis, oturumBitti }: { belirtec: string; cikis: () => void; oturumBitti: () => void }) {
+/** Komisyon genel bakış: il özeti, teşvik önerileri, ürün bazında yönelim, duyurular */
+export function KomisyonGenel({ belirtec, oturumBitti }: { belirtec: string; oturumBitti: () => void }) {
   const ozet = useVeri(() => api.komiteOzet(belirtec), [belirtec]);
   const tesvik = useVeri(() => api.komiteTesvik(belirtec), [belirtec]);
   const urunler = useVeri(() => api.urunler(), []);
@@ -102,15 +41,6 @@ function Panel({ belirtec, cikis, oturumBitti }: { belirtec: string; cikis: () =
 
   return (
     <>
-      <div className="baslik-satiri">
-        <h1>{o ? `${o.il} il komitesi` : "İl komitesi"}</h1>
-        <span className="sessiz">
-          {o && `${o.sezon} sezonu · `}
-          <button className="metin-dugme" onClick={cikis}>
-            Çıkış
-          </button>
-        </span>
-      </div>
       <HataKutusu hata={ozet.hata} yenile={ozet.yenile} />
       {ozet.yukleniyor && !o && <Yukleniyor />}
 
@@ -271,7 +201,7 @@ function UrunDetayi({ belirtec, urun, ad }: { belirtec: string; urun: string; ad
   );
 }
 
-function Duyurular({
+export function Duyurular({
   belirtec,
   urunler,
   taslak,

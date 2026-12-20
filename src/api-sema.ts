@@ -24,6 +24,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bolge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * İlin bölgesi: iklim normalleri, son yıl durumu, tarım alanı
+         * @description Bölge (TR-Düzey 2) iklimi: 1991–2020 aylık normaller, son tam yıl ve bu yılın yağış sapması; ilin TÜİK 2025
+         *     tarım alanı; bölgenin öne çıkan ürünleri (ulusal üretim payına göre).
+         */
+        get: operations["bolge"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ciftci/cikis": {
         parameters: {
             query?: never;
@@ -658,6 +679,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/uygunluk/egri": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Doygunluk eğrisi: ülkede ekim alanı değişirse bu ürünün ildeki katsayısı ve fiyatı
+         * @description Ülke genelindeki ekim alanı geçen yılın %70'i ile %130'u arasında değişirse katsayı, beklenen fiyat ve net
+         *     gelir. `bugun_ulusal_alan_orani` bugünkü niyetlere göre nerede olunduğunu gösterir.
+         */
+        get: operations["uygunluk_egrisi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/yonetim/komite-uyeleri": {
         parameters: {
             query?: never;
@@ -788,6 +830,63 @@ export interface components {
             /** Urun */
             urun: string;
         };
+        /** BolgeBilgisi */
+        BolgeBilgisi: {
+            /** Bolge */
+            bolge: string;
+            /** Bolge Kodu */
+            bolge_kodu: string;
+            iklim: components["schemas"]["BolgeIklimi"] | null;
+            /** Il */
+            il: string;
+            /** @description TÜİK 2025 il tarım alanı (çayır-mera hariç) */
+            tarim_alani: components["schemas"]["IlTarimAlani"] | null;
+            /** Urunler */
+            urunler: components["schemas"]["BolgeUrunu"][];
+        };
+        /** BolgeIklimi */
+        BolgeIklimi: {
+            /** Aylik */
+            aylik: components["schemas"]["IklimAyi"][];
+            /** Bolge */
+            bolge: string;
+            /** Bu Yil */
+            bu_yil: number;
+            /** Bu Yil Son Ay */
+            bu_yil_son_ay: number;
+            /** Bu Yil Yagis Mm */
+            bu_yil_yagis_mm: number;
+            /** Bu Yil Yagis Sapma */
+            bu_yil_yagis_sapma: number;
+            /** Kaynak */
+            kaynak: string;
+            /**
+             * Kuraklik Indeksi
+             * @description Yağış / buharlaşma; 0,5'in altı yarı kurak
+             */
+            kuraklik_indeksi: number | null;
+            /** Normal Donemi */
+            normal_donemi: string;
+            /** Sicak Gun Normal */
+            sicak_gun_normal: number;
+            /** Son Tam Yil */
+            son_tam_yil: number;
+            /** Son Yil T Ort */
+            son_yil_t_ort: number;
+            /** Son Yil Yagis Mm */
+            son_yil_yagis_mm: number;
+            /**
+             * Son Yil Yagis Sapma
+             * @description Normale göre oran farkı (-0,35 = %35 az)
+             */
+            son_yil_yagis_sapma: number;
+            /** Yillik Et0 Normal Mm */
+            yillik_et0_normal_mm: number;
+            /** Yillik T Ort Normal */
+            yillik_t_ort_normal: number;
+            /** Yillik Yagis Normal Mm */
+            yillik_yagis_normal_mm: number;
+        };
         /** BolgeUretimi */
         BolgeUretimi: {
             /** Bolge */
@@ -808,6 +907,25 @@ export interface components {
              * @description 2020-2025 ortalama verim
              */
             verim_kg_da: number;
+        };
+        /** BolgeUrunu */
+        BolgeUrunu: {
+            /** Ad */
+            ad: string;
+            /**
+             * Bolge Uretim Payi
+             * @description Bölgenin ulusal üretimdeki payı
+             */
+            bolge_uretim_payi: number | null;
+            /**
+             * Il Tahmini Alan Da
+             * @description İlde tahmini ekim alanı (bölge alanı × il payı)
+             */
+            il_tahmini_alan_da: number | null;
+            /** Urun */
+            urun: string;
+            /** Verim Kg Da */
+            verim_kg_da: number | null;
         };
         /** DogrulamaIstegi */
         DogrulamaIstegi: {
@@ -865,6 +983,23 @@ export interface components {
             tur: "bilgi" | "uyari" | "tesvik";
             /** Urun */
             urun?: string | null;
+        };
+        /** EgriNoktasi */
+        EgriNoktasi: {
+            /**
+             * Fiyat Tl Kg
+             * @description Beklenen üretici fiyatı (orta)
+             */
+            fiyat_tl_kg: number;
+            /** Katsayi */
+            katsayi: number | null;
+            /** Net Gelir Tl Da */
+            net_gelir_tl_da: number | null;
+            /**
+             * Ulusal Alan Orani
+             * @description Ülke genelinde ekim alanı / geçen yıl (1.0 = değişmez)
+             */
+            ulusal_alan_orani: number;
         };
         /** EkimTakvimi */
         EkimTakvimi: {
@@ -1072,6 +1207,37 @@ export interface components {
         HataCevabi: {
             hata: components["schemas"]["Hata"];
         };
+        /** IklimAyi */
+        IklimAyi: {
+            /** Ay */
+            ay: number;
+            /**
+             * Et0 Mm
+             * @description Referans buharlaşma-terleme (FAO-56)
+             */
+            et0_mm?: number | null;
+            /**
+             * Sicak Gun
+             * @description En yüksek sıcaklığın 32 °C'yi aştığı gün sayısı
+             */
+            sicak_gun?: number | null;
+            /** Son Yil T Ort */
+            son_yil_t_ort?: number | null;
+            /** Son Yil Yagis Mm */
+            son_yil_yagis_mm?: number | null;
+            /** T Max Ort */
+            t_max_ort?: number | null;
+            /**
+             * T Ort
+             * @description 1991–2020 aylık ortalama sıcaklık (°C)
+             */
+            t_ort: number | null;
+            /**
+             * Yagis Mm
+             * @description 1991–2020 aylık ortalama yağış
+             */
+            yagis_mm: number | null;
+        };
         /** IlOzeti */
         IlOzeti: {
             /** Il */
@@ -1104,6 +1270,19 @@ export interface components {
              * @description Kalabalık ürünler için hazır metinler
              */
             uyarilar: string[];
+        };
+        /** IlTarimAlani */
+        IlTarimAlani: {
+            /** Ekili Da */
+            ekili_da: number;
+            /** Meyve Da */
+            meyve_da?: number | null;
+            /** Nadas Da */
+            nadas_da: number;
+            /** Sebze Da */
+            sebze_da: number;
+            /** Toplam Da */
+            toplam_da: number;
         };
         /** IlceSatiri */
         IlceSatiri: {
@@ -1415,6 +1594,18 @@ export interface components {
          * @description Güncellemede yalnızca gönderilen alanlar değişir.
          */
         Profil: {
+            /**
+             * Ad Soyad
+             * @description İsteğe bağlı; yalnızca çiftçinin kendisine gösterilir
+             * @example Ayşe Yılmaz
+             */
+            ad_soyad?: string | null;
+            /**
+             * Ikamet
+             * @description İsteğe bağlı köy/mahalle ya da adres; yalnızca çiftçinin kendisine gösterilir
+             * @example Kocapınar köyü
+             */
+            ikamet?: string | null;
             /** Il */
             il?: string | null;
             /**
@@ -1766,6 +1957,34 @@ export interface components {
              */
             yer_su: number | null;
         };
+        /**
+         * UygunlukEgrisi
+         * @description Doygunluk eğrisi: bu ürünü ülkede ne kadar çok kişi ekerse ildeki uygunluk katsayısı o kadar düşer.
+         */
+        UygunlukEgrisi: {
+            /** Ad */
+            ad: string;
+            /** Bugun Katsayi */
+            bugun_katsayi: number | null;
+            /**
+             * Bugun Ulusal Alan Orani
+             * @description Bugünkü niyetlere göre ulusal üretim / geçen yıl
+             */
+            bugun_ulusal_alan_orani: number;
+            /**
+             * Esneklik
+             * @description Ulusal üretim %1 artınca fiyattaki % değişim
+             */
+            esneklik: number;
+            /** Il */
+            il: string;
+            /** Noktalar */
+            noktalar: components["schemas"]["EgriNoktasi"][];
+            /** Profil */
+            profil: string;
+            /** Urun */
+            urun: string;
+        };
         /** UygunlukOgesi */
         UygunlukOgesi: {
             /** Ad */
@@ -1960,6 +2179,82 @@ export interface operations {
             };
             /** @description Veritabanına ulaşılamıyor */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    bolge: {
+        parameters: {
+            query: {
+                il: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BolgeBilgisi"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5062,6 +5357,86 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Sayfa_UygunlukOgesi_"];
+                };
+            };
+            /** @description Giriş gerekli ya da kimlik geçersiz */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Bulunamadı */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Çakışma */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description İstek gövdesi çok büyük */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Doğrulama hatası */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+            /** @description Hız sınırı */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HataCevabi"];
+                };
+            };
+        };
+    };
+    uygunluk_egrisi: {
+        parameters: {
+            query: {
+                il: string;
+                /** @description /urunler listesindeki kod */
+                urun: string;
+                /** @description dengeli, ekonomi ya da su */
+                profil?: "dengeli" | "ekonomi" | "su";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UygunlukEgrisi"];
                 };
             };
             /** @description Giriş gerekli ya da kimlik geçersiz */

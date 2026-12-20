@@ -147,6 +147,165 @@
     "title": "ArzSatiri",
     "type": "object"
    },
+   "BolgeBilgisi": {
+    "properties": {
+     "bolge": {
+      "title": "Bolge",
+      "type": "string"
+     },
+     "bolge_kodu": {
+      "title": "Bolge Kodu",
+      "type": "string"
+     },
+     "iklim": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BolgeIklimi"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "tarim_alani": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/IlTarimAlani"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "TÜİK 2025 il tarım alanı (çayır-mera hariç)"
+     },
+     "urunler": {
+      "items": {
+       "$ref": "#/components/schemas/BolgeUrunu"
+      },
+      "title": "Urunler",
+      "type": "array"
+     }
+    },
+    "required": [
+     "il",
+     "bolge_kodu",
+     "bolge",
+     "tarim_alani",
+     "iklim",
+     "urunler"
+    ],
+    "title": "BolgeBilgisi",
+    "type": "object"
+   },
+   "BolgeIklimi": {
+    "properties": {
+     "aylik": {
+      "items": {
+       "$ref": "#/components/schemas/IklimAyi"
+      },
+      "title": "Aylik",
+      "type": "array"
+     },
+     "bolge": {
+      "title": "Bolge",
+      "type": "string"
+     },
+     "bu_yil": {
+      "title": "Bu Yil",
+      "type": "integer"
+     },
+     "bu_yil_son_ay": {
+      "title": "Bu Yil Son Ay",
+      "type": "integer"
+     },
+     "bu_yil_yagis_mm": {
+      "title": "Bu Yil Yagis Mm",
+      "type": "number"
+     },
+     "bu_yil_yagis_sapma": {
+      "title": "Bu Yil Yagis Sapma",
+      "type": "number"
+     },
+     "kaynak": {
+      "title": "Kaynak",
+      "type": "string"
+     },
+     "kuraklik_indeksi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Yağış / buharlaşma; 0,5'in altı yarı kurak",
+      "title": "Kuraklik Indeksi"
+     },
+     "normal_donemi": {
+      "title": "Normal Donemi",
+      "type": "string"
+     },
+     "sicak_gun_normal": {
+      "title": "Sicak Gun Normal",
+      "type": "number"
+     },
+     "son_tam_yil": {
+      "title": "Son Tam Yil",
+      "type": "integer"
+     },
+     "son_yil_t_ort": {
+      "title": "Son Yil T Ort",
+      "type": "number"
+     },
+     "son_yil_yagis_mm": {
+      "title": "Son Yil Yagis Mm",
+      "type": "number"
+     },
+     "son_yil_yagis_sapma": {
+      "description": "Normale göre oran farkı (-0,35 = %35 az)",
+      "title": "Son Yil Yagis Sapma",
+      "type": "number"
+     },
+     "yillik_et0_normal_mm": {
+      "title": "Yillik Et0 Normal Mm",
+      "type": "number"
+     },
+     "yillik_t_ort_normal": {
+      "title": "Yillik T Ort Normal",
+      "type": "number"
+     },
+     "yillik_yagis_normal_mm": {
+      "title": "Yillik Yagis Normal Mm",
+      "type": "number"
+     }
+    },
+    "required": [
+     "bolge",
+     "normal_donemi",
+     "aylik",
+     "yillik_yagis_normal_mm",
+     "yillik_et0_normal_mm",
+     "yillik_t_ort_normal",
+     "sicak_gun_normal",
+     "kuraklik_indeksi",
+     "son_tam_yil",
+     "son_yil_yagis_mm",
+     "son_yil_yagis_sapma",
+     "son_yil_t_ort",
+     "bu_yil",
+     "bu_yil_son_ay",
+     "bu_yil_yagis_mm",
+     "bu_yil_yagis_sapma",
+     "kaynak"
+    ],
+    "title": "BolgeIklimi",
+    "type": "object"
+   },
    "BolgeUretimi": {
     "properties": {
      "bolge": {
@@ -199,6 +358,62 @@
      "kurak_yil_kaybi"
     ],
     "title": "BolgeUretimi",
+    "type": "object"
+   },
+   "BolgeUrunu": {
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "bolge_uretim_payi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Bölgenin ulusal üretimdeki payı",
+      "title": "Bolge Uretim Payi"
+     },
+     "il_tahmini_alan_da": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İlde tahmini ekim alanı (bölge alanı × il payı)",
+      "title": "Il Tahmini Alan Da"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     },
+     "verim_kg_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verim Kg Da"
+     }
+    },
+    "required": [
+     "urun",
+     "ad",
+     "bolge_uretim_payi",
+     "il_tahmini_alan_da",
+     "verim_kg_da"
+    ],
+    "title": "BolgeUrunu",
     "type": "object"
    },
    "DogrulamaIstegi": {
@@ -360,6 +575,50 @@
      "metin"
     ],
     "title": "DuyuruGirdisi",
+    "type": "object"
+   },
+   "EgriNoktasi": {
+    "properties": {
+     "fiyat_tl_kg": {
+      "description": "Beklenen üretici fiyatı (orta)",
+      "title": "Fiyat Tl Kg",
+      "type": "number"
+     },
+     "katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Katsayi"
+     },
+     "net_gelir_tl_da": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Net Gelir Tl Da"
+     },
+     "ulusal_alan_orani": {
+      "description": "Ülke genelinde ekim alanı / geçen yıl (1.0 = değişmez)",
+      "title": "Ulusal Alan Orani",
+      "type": "number"
+     }
+    },
+    "required": [
+     "ulusal_alan_orani",
+     "katsayi",
+     "fiyat_tl_kg",
+     "net_gelir_tl_da"
+    ],
+    "title": "EgriNoktasi",
     "type": "object"
    },
    "EkimTakvimi": {
@@ -874,6 +1133,102 @@
     "title": "HataCevabi",
     "type": "object"
    },
+   "IklimAyi": {
+    "properties": {
+     "ay": {
+      "title": "Ay",
+      "type": "integer"
+     },
+     "et0_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Referans buharlaşma-terleme (FAO-56)",
+      "title": "Et0 Mm"
+     },
+     "sicak_gun": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "En yüksek sıcaklığın 32 °C'yi aştığı gün sayısı",
+      "title": "Sicak Gun"
+     },
+     "son_yil_t_ort": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Son Yil T Ort"
+     },
+     "son_yil_yagis_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Son Yil Yagis Mm"
+     },
+     "t_max_ort": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T Max Ort"
+     },
+     "t_ort": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "1991–2020 aylık ortalama sıcaklık (°C)",
+      "title": "T Ort"
+     },
+     "yagis_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "1991–2020 aylık ortalama yağış",
+      "title": "Yagis Mm"
+     }
+    },
+    "required": [
+     "ay",
+     "yagis_mm",
+     "t_ort"
+    ],
+    "title": "IklimAyi",
+    "type": "object"
+   },
    "IlOzeti": {
     "properties": {
      "il": {
@@ -956,6 +1311,45 @@
      "urunler"
     ],
     "title": "IlOzeti",
+    "type": "object"
+   },
+   "IlTarimAlani": {
+    "properties": {
+     "ekili_da": {
+      "title": "Ekili Da",
+      "type": "integer"
+     },
+     "meyve_da": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Meyve Da"
+     },
+     "nadas_da": {
+      "title": "Nadas Da",
+      "type": "integer"
+     },
+     "sebze_da": {
+      "title": "Sebze Da",
+      "type": "integer"
+     },
+     "toplam_da": {
+      "title": "Toplam Da",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "toplam_da",
+     "ekili_da",
+     "nadas_da",
+     "sebze_da"
+    ],
+    "title": "IlTarimAlani",
     "type": "object"
    },
    "IlceSatiri": {
@@ -1722,6 +2116,38 @@
    "Profil": {
     "description": "Güncellemede yalnızca gönderilen alanlar değişir.",
     "properties": {
+     "ad_soyad": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İsteğe bağlı; yalnızca çiftçinin kendisine gösterilir",
+      "examples": [
+       "Ayşe Yılmaz"
+      ],
+      "title": "Ad Soyad"
+     },
+     "ikamet": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "İsteğe bağlı köy/mahalle ya da adres; yalnızca çiftçinin kendisine gösterilir",
+      "examples": [
+       "Kocapınar köyü"
+      ],
+      "title": "Ikamet"
+     },
      "il": {
       "anyOf": [
        {
@@ -2702,6 +3128,67 @@
     "title": "UygunlukBilesenleri",
     "type": "object"
    },
+   "UygunlukEgrisi": {
+    "description": "Doygunluk eğrisi: bu ürünü ülkede ne kadar çok kişi ekerse ildeki uygunluk katsayısı o kadar düşer.",
+    "properties": {
+     "ad": {
+      "title": "Ad",
+      "type": "string"
+     },
+     "bugun_katsayi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bugun Katsayi"
+     },
+     "bugun_ulusal_alan_orani": {
+      "description": "Bugünkü niyetlere göre ulusal üretim / geçen yıl",
+      "title": "Bugun Ulusal Alan Orani",
+      "type": "number"
+     },
+     "esneklik": {
+      "description": "Ulusal üretim %1 artınca fiyattaki % değişim",
+      "title": "Esneklik",
+      "type": "number"
+     },
+     "il": {
+      "title": "Il",
+      "type": "string"
+     },
+     "noktalar": {
+      "items": {
+       "$ref": "#/components/schemas/EgriNoktasi"
+      },
+      "title": "Noktalar",
+      "type": "array"
+     },
+     "profil": {
+      "title": "Profil",
+      "type": "string"
+     },
+     "urun": {
+      "title": "Urun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "il",
+     "urun",
+     "ad",
+     "profil",
+     "esneklik",
+     "bugun_ulusal_alan_orani",
+     "bugun_katsayi",
+     "noktalar"
+    ],
+    "title": "UygunlukEgrisi",
+    "type": "object"
+   },
    "UygunlukOgesi": {
     "properties": {
      "ad": {
@@ -3093,6 +3580,103 @@
     "summary": "Servis ve veritabanı ayakta mı; hangi sezon ve hangi fiyat modeli",
     "tags": [
      "Sistem"
+    ]
+   }
+  },
+  "/v1/bolge": {
+   "get": {
+    "description": "Bölge (TR-Düzey 2) iklimi: 1991–2020 aylık normaller, son tam yıl ve bu yılın yağış sapması; ilin TÜİK 2025\ntarım alanı; bölgenin öne çıkan ürünleri (ulusal üretim payına göre).",
+    "operationId": "bolge",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BolgeBilgisi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "İlin bölgesi: iklim normalleri, son yıl durumu, tarım alanı",
+    "tags": [
+     "Piyasa (herkese açık)"
     ]
    }
   },
@@ -6559,6 +7143,9 @@
     "security": [
      {
       "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
      }
     ],
     "summary": "İl bazında tahmini ekim alanı ve beklenen üretim (ton aralığı)",
@@ -6675,6 +7262,9 @@
     "security": [
      {
       "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
      }
     ],
     "summary": "Niyet alanının ekim aylarına dağılımı",
@@ -6791,6 +7381,9 @@
     "security": [
      {
       "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
      }
     ],
     "summary": "Beklenen fiyat aralığı ve gösterge",
@@ -6914,6 +7507,9 @@
     "security": [
      {
       "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
      }
     ],
     "summary": "Onay veren çiftçilerin hasat kayıtlarından ortalama verim ve satış fiyatı",
@@ -7000,6 +7596,9 @@
     "security": [
      {
       "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
      }
     ],
     "summary": "API kullanımım (faturalama için; bu çağrı da sayılır)",
@@ -7104,6 +7703,9 @@
     "security": [
      {
       "Ticari API anahtarı": []
+     },
+     {
+      "Komite oturumu": []
      }
     ],
     "summary": "Ulusal üretim ve fiyat tahmini (KODROTA), niyet düzeltmesi ve bölge dağılımı",
@@ -7323,6 +7925,135 @@
      }
     },
     "summary": "Canlı uygunluk katsayısı: ildeki ürünler, en uygundan başlayarak",
+    "tags": [
+     "Piyasa (herkese açık)"
+    ]
+   }
+  },
+  "/v1/uygunluk/egri": {
+   "get": {
+    "description": "Ülke genelindeki ekim alanı geçen yılın %70'i ile %130'u arasında değişirse katsayı, beklenen fiyat ve net\ngelir. `bugun_ulusal_alan_orani` bugünkü niyetlere göre nerede olunduğunu gösterir.",
+    "operationId": "uygunluk_egrisi",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "il",
+      "required": true,
+      "schema": {
+       "examples": [
+        "Burdur"
+       ],
+       "maxLength": 64,
+       "title": "Il",
+       "type": "string"
+      }
+     },
+     {
+      "description": "/urunler listesindeki kod",
+      "in": "query",
+      "name": "urun",
+      "required": true,
+      "schema": {
+       "description": "/urunler listesindeki kod",
+       "examples": [
+        "patates"
+       ],
+       "maxLength": 32,
+       "title": "Urun",
+       "type": "string"
+      }
+     },
+     {
+      "description": "dengeli, ekonomi ya da su",
+      "in": "query",
+      "name": "profil",
+      "required": false,
+      "schema": {
+       "default": "dengeli",
+       "description": "dengeli, ekonomi ya da su",
+       "enum": [
+        "dengeli",
+        "ekonomi",
+        "su"
+       ],
+       "title": "Profil",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UygunlukEgrisi"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Giriş gerekli ya da kimlik geçersiz"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Bulunamadı"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Çakışma"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "İstek gövdesi çok büyük"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Doğrulama hatası"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HataCevabi"
+        }
+       }
+      },
+      "description": "Hız sınırı"
+     }
+    },
+    "summary": "Doygunluk eğrisi: ülkede ekim alanı değişirse bu ürünün ildeki katsayısı ve fiyatı",
     "tags": [
      "Piyasa (herkese açık)"
     ]
